@@ -1,0 +1,71 @@
+{
+  "task": "goemotions",
+  "source": {
+    "repo": "google-research-datasets/go_emotions",
+    "subset": "simplified",
+    "revision": "add492243ff905527e67aeb8b80c082af02207c3",
+    "sha256": {
+      "train": "b7d74279616ae7c9b8374ab62ea9f9d6504d36a577bb17f745d720dc2b0d4e76",
+      "validation": "d46ad5633c4fa41829d22d549743a7bf858d94129536a02af7280c281db5e63a",
+      "test": "fd0953e535ba2569edc6a1daaa1133f8e4b9071691d540c9bab812fda132bc26"
+    },
+    "splits": {
+      "train": {
+        "rows": 43410,
+        "distinct_texts": 43227,
+        "distinct_text_overlap": {}
+      },
+      "validation": {
+        "rows": 5426,
+        "distinct_texts": 5423,
+        "distinct_text_overlap": {
+          "train": 41
+        }
+      },
+      "test": {
+        "rows": 5427,
+        "distinct_texts": 5421,
+        "distinct_text_overlap": {
+          "train": 32,
+          "validation": 10
+        }
+      }
+    }
+  },
+  "model": "tfidf_linear_svc",
+  "sklearn": "1.7.0",
+  "features": 58338,
+  "validation_grid": [
+    -0.9,
+    -0.8,
+    -0.7,
+    -0.6,
+    -0.5,
+    -0.4,
+    -0.3,
+    -0.2,
+    -0.1,
+    0.0,
+    0.1
+  ],
+  "validation": {
+    "n": 5426,
+    "threshold": -0.5,
+    "macro_f1": 0.4572241128100373,
+    "micro_f1": 0.5263228850690934,
+    "exact_match": 0.3002211573903428,
+    "mean_true_labels": 1.1758201122283936,
+    "mean_predicted_labels": 1.5582381127902691,
+    "constant_prediction": false
+  },
+  "test": {
+    "n": 5427,
+    "threshold": -0.5,
+    "macro_f1": 0.44145954175512525,
+    "micro_f1": 0.527139037433155,
+    "exact_match": 0.2972176156255758,
+    "mean_true_labels": 1.1662060022354126,
+    "mean_predicted_labels": 1.5903814262023217,
+    "constant_prediction": false
+  }
+}

@@ -1,0 +1,462 @@
+{
+  "scope": "Forward inference on unpadded synthetic tokens with random weights. Performance only.",
+  "timing": "Wall time per batch, excluding input preparation and warmup. CUDA synchronized.",
+  "memory": "Peak CUDA allocated bytes including resident model and inputs. Null on CPU.",
+  "config": {
+    "device": "cpu",
+    "variants": [
+      "dense",
+      "self",
+      "local",
+      "knn"
+    ],
+    "lengths": [
+      128,
+      512,
+      1024,
+      2048,
+      4096
+    ],
+    "batch_size": 1,
+    "dim": 64,
+    "heads": 4,
+    "layers": 1,
+    "k": 8,
+    "vocab_size": 30522,
+    "num_labels": 28,
+    "threads": 2,
+    "warmup": 3,
+    "iterations": 10,
+    "seed": 42
+  },
+  "environment": {
+    "python": "3.13.3",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "torch": "2.13.0+cpu",
+    "cuda_build": null,
+    "hardware": "Intel64 Family 6 Model 94 Stepping 3, GenuineIntel",
+    "dtype": "torch.float32"
+  },
+  "results": [
+    {
+      "variant": "dense",
+      "length": 128,
+      "status": "ok",
+      "parameters": 2267356,
+      "median_ms": 2.25705,
+      "tokens_per_second": 56711.193814935425,
+      "peak_cuda_allocated_bytes": null,
+      "samples_ms": [
+        2.6576,
+        2.8182,
+        2.5694,
+        3.103,
+        2.2332,
+        2.231,
+        1.8379,
+        2.2809,
+        1.5865,
+        1.5298
+      ]
+    },
+    {
+      "variant": "dense",
+      "length": 512,
+      "status": "ok",
+      "parameters": 2267356,
+      "median_ms": 9.875399999999999,
+      "tokens_per_second": 51846.00117463597,
+      "peak_cuda_allocated_bytes": null,
+      "samples_ms": [
+        12.745,
+        12.5794,
+        11.7237,
+        7.7419,
+        8.5646,
+        11.1381,
+        10.7204,
+        7.1892,
+        9.0304,
+        7.6537
+      ]
+    },
+    {
+      "variant": "dense",
+      "length": 1024,
+      "status": "ok",
+      "parameters": 2267356,
+      "median_ms": 34.626999999999995,
+      "tokens_per_second": 29572.299072977738,
+      "peak_cuda_allocated_bytes": null,
+      "samples_ms": [
+        33.2444,
+        42.4821,
+        35.0333,
+        31.4232,
+        47.4758,
+        34.2207,
+        33.462,
+        39.7665,
+        32.9404,
+        39.6544
+      ]
+    },
+    {
+      "variant": "dense",
+      "length": 2048,
+      "status": "ok",
+      "parameters": 2267356,
+      "median_ms": 173.3707,
+      "tokens_per_second": 11812.838040107123,
+      "peak_cuda_allocated_bytes": null,
+      "samples_ms": [
+        172.4066,
+        174.0972,
+        177.4721,
+        178.8587,
+        179.4354,
+        176.8899,
+        172.6442,
+        167.8384,
+        153.3489,
+        159.8931
+      ]
+    },
+    {
+      "variant": "dense",
+      "length": 4096,
+      "status": "ok",
+      "parameters": 2267356,
+      "median_ms": 747.4214999999999,
+      "tokens_per_second": 5480.174172137142,
+      "peak_cuda_allocated_bytes": null,
+      "samples_ms": [
+        712.7613,
+        810.0171,
+        767.6096,
+        874.5543,
+        932.883,
+        819.05,
+        727.2334,
+        696.6318,
+        686.6218,
+        607.9519
+      ]
+    },
+    {
+      "variant": "self",
+      "length": 128,
+      "status": "ok",
+      "parameters": 2279932,
+      "median_ms": 2.06405,
+      "tokens_per_second": 62014.00159879848,
+      "peak_cuda_allocated_bytes": null,
+      "samples_ms": [
+        1.3509,
+        1.3616,
+        1.6212,
+        2.91,
+        2.1667,
+        2.0789,
+        2.0714,
+        2.0567,
+        2.073,
+        2.0536
+      ]
+    },
+    {
+      "variant": "self",
+      "length": 512,
+      "status": "ok",
+      "parameters": 2279932,
+      "median_ms": 10.20825,
+      "tokens_per_second": 50155.51147356305,
+      "peak_cuda_allocated_bytes": null,
+      "samples_ms": [
+        10.7421,
+        13.3873,
+        8.6507,
+        10.8925,
+        11.9817,
+        7.6445,
+        9.1045,
+        8.6908,
+        9.6744,
+        13.3433
+      ]
+    },
+    {
+      "variant": "self",
+      "length": 1024,
+      "status": "ok",
+      "parameters": 2279932,
+      "median_ms": 41.802949999999996,
+      "tokens_per_second": 24495.878879361386,
+      "peak_cuda_allocated_bytes": null,
+      "samples_ms": [
+        47.7645,
+        36.493,
+        44.5974,
+        42.0724,
+        36.6312,
+        36.4402,
+        41.5335,
+        40.1861,
+        45.2856,
+        45.2443
+      ]
+    },
+    {
+      "variant": "self",
+      "length": 2048,
+      "status": "ok",
+      "parameters": 2279932,
+      "median_ms": 160.39875,
+      "tokens_per_second": 12768.179303142948,
+      "peak_cuda_allocated_bytes": null,
+      "samples_ms": [
+        163.0294,
+        152.1716,
+        157.7681,
+        175.9089,
+        179.4871,
+        164.4064,
+        176.7782,
+        141.5253,
+        150.49,
+        155.9926
+      ]
+    },
+    {
+      "variant": "self",
+      "length": 4096,
+      "status": "ok",
+      "parameters": 2279932,
+      "median_ms": 582.6141,
+      "tokens_per_second": 7030.38254652608,
+      "peak_cuda_allocated_bytes": null,
+      "samples_ms": [
+        713.9113,
+        588.0638,
+        580.1475,
+        582.6976,
+        564.6317,
+        568.4044,
+        582.5306,
+        572.2971,
+        722.3456,
+        639.9923
+      ]
+    },
+    {
+      "variant": "local",
+      "length": 128,
+      "status": "ok",
+      "parameters": 2279932,
+      "median_ms": 4.5032499999999995,
+      "tokens_per_second": 28423.916060622887,
+      "peak_cuda_allocated_bytes": null,
+      "samples_ms": [
+        4.0721,
+        2.7871,
+        2.7622,
+        4.0019,
+        5.1231,
+        4.4568,
+        4.9341,
+        10.2118,
+        6.191,
+        4.5497
+      ]
+    },
+    {
+      "variant": "local",
+      "length": 512,
+      "status": "ok",
+      "parameters": 2279932,
+      "median_ms": 22.879399999999997,
+      "tokens_per_second": 22378.209218773223,
+      "peak_cuda_allocated_bytes": null,
+      "samples_ms": [
+        23.6275,
+        22.6676,
+        22.8648,
+        21.2129,
+        18.6509,
+        23.2251,
+        23.3259,
+        20.3761,
+        23.9111,
+        22.894
+      ]
+    },
+    {
+      "variant": "local",
+      "length": 1024,
+      "status": "ok",
+      "parameters": 2279932,
+      "median_ms": 83.6915,
+      "tokens_per_second": 12235.4121983714,
+      "peak_cuda_allocated_bytes": null,
+      "samples_ms": [
+        80.2288,
+        66.5499,
+        78.2196,
+        95.7352,
+        74.6839,
+        67.7367,
+        96.2242,
+        87.1542,
+        90.5967,
+        94.1195
+      ]
+    },
+    {
+      "variant": "local",
+      "length": 2048,
+      "status": "ok",
+      "parameters": 2279932,
+      "median_ms": 380.11064999999996,
+      "tokens_per_second": 5387.904811401628,
+      "peak_cuda_allocated_bytes": null,
+      "samples_ms": [
+        373.1422,
+        368.0445,
+        387.0791,
+        486.9597,
+        314.1533,
+        327.1963,
+        446.5447,
+        473.9588,
+        428.9325,
+        351.3303
+      ]
+    },
+    {
+      "variant": "local",
+      "length": 4096,
+      "status": "ok",
+      "parameters": 2279932,
+      "median_ms": 1371.0348,
+      "tokens_per_second": 2987.5244596271373,
+      "peak_cuda_allocated_bytes": null,
+      "samples_ms": [
+        1477.5907,
+        1292.5651,
+        1371.0758,
+        1288.7445,
+        1308.7102,
+        1286.5766,
+        1573.2607,
+        1477.5718,
+        1421.8197,
+        1370.9938
+      ]
+    },
+    {
+      "variant": "knn",
+      "length": 128,
+      "status": "ok",
+      "parameters": 2279932,
+      "median_ms": 4.17075,
+      "tokens_per_second": 30689.92387460289,
+      "peak_cuda_allocated_bytes": null,
+      "samples_ms": [
+        5.6039,
+        3.9362,
+        3.8176,
+        3.8269,
+        4.4299,
+        3.9717,
+        5.1933,
+        4.3698,
+        4.7702,
+        3.8247
+      ]
+    },
+    {
+      "variant": "knn",
+      "length": 512,
+      "status": "ok",
+      "parameters": 2279932,
+      "median_ms": 16.9944,
+      "tokens_per_second": 30127.571435296333,
+      "peak_cuda_allocated_bytes": null,
+      "samples_ms": [
+        19.2064,
+        17.1821,
+        17.9227,
+        18.2715,
+        16.8067,
+        16.2503,
+        16.1722,
+        16.6637,
+        16.5496,
+        17.2835
+      ]
+    },
+    {
+      "variant": "knn",
+      "length": 1024,
+      "status": "ok",
+      "parameters": 2279932,
+      "median_ms": 57.98595,
+      "tokens_per_second": 17659.45026338277,
+      "peak_cuda_allocated_bytes": null,
+      "samples_ms": [
+        57.3523,
+        59.6445,
+        54.1309,
+        59.0516,
+        56.1107,
+        47.9419,
+        66.7677,
+        65.7342,
+        58.6196,
+        56.3903
+      ]
+    },
+    {
+      "variant": "knn",
+      "length": 2048,
+      "status": "ok",
+      "parameters": 2279932,
+      "median_ms": 218.6783,
+      "tokens_per_second": 9365.355410207598,
+      "peak_cuda_allocated_bytes": null,
+      "samples_ms": [
+        199.9361,
+        223.3446,
+        271.5956,
+        401.1201,
+        234.8373,
+        194.3921,
+        225.003,
+        189.7816,
+        198.3994,
+        214.012
+      ]
+    },
+    {
+      "variant": "knn",
+      "length": 4096,
+      "status": "ok",
+      "parameters": 2279932,
+      "median_ms": 958.10655,
+      "tokens_per_second": 4275.098630731624,
+      "peak_cuda_allocated_bytes": null,
+      "samples_ms": [
+        1484.4077,
+        1237.2989,
+        1149.9667,
+        1028.3883,
+        1114.6349,
+        862.7707,
+        815.4315,
+        766.2909,
+        887.8248,
+        883.5817
+      ]
+    }
+  ]
+}

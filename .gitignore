@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.env
+.env.*
+.cache/
+runs/
+*.log
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.npz
+*.parquet
+.ipynb_checkpoints/
+.DS_Store

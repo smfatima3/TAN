@@ -1,0 +1,55 @@
+{
+  "task": "ledgar",
+  "source": {
+    "repo": "coastalcph/lex_glue",
+    "subset": "ledgar",
+    "revision": "c23fdff1a6bf74e0e1a71cb86f1e781d37da888c",
+    "sha256": {
+      "train": "e2901d9e019f5652dadda839d488155c681e50b90bd33f00574949418827867d",
+      "validation": "55ef0deada1ed75bbf13c68fdd1c1a1ebfa5b09176d5e68b92499234f51d6c9f",
+      "test": "af9ed0ec09545d39449ffddca3996a1a7774e2bd0a9d6fc09d4e9dd067892a7a"
+    },
+    "splits": {
+      "train": {
+        "rows": 60000,
+        "distinct_texts": 60000,
+        "distinct_text_overlap": {}
+      },
+      "validation": {
+        "rows": 10000,
+        "distinct_texts": 10000,
+        "distinct_text_overlap": {
+          "train": 0
+        }
+      },
+      "test": {
+        "rows": 10000,
+        "distinct_texts": 10000,
+        "distinct_text_overlap": {
+          "train": 0,
+          "validation": 0
+        }
+      }
+    }
+  },
+  "model": "tfidf_linear_svc",
+  "sklearn": "1.7.0",
+  "features": 100000,
+  "validation_grid": [
+    null
+  ],
+  "validation": {
+    "n": 10000,
+    "threshold": null,
+    "macro_f1": 0.8179648656871599,
+    "micro_f1": 0.8831,
+    "exact_match": 0.8831
+  },
+  "test": {
+    "n": 10000,
+    "threshold": null,
+    "macro_f1": 0.8266682650664481,
+    "micro_f1": 0.8801,
+    "exact_match": 0.8801
+  }
+}
