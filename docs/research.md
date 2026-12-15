@@ -42,6 +42,21 @@ An illustrative CPU run with random weights and synthetic unpadded inputs gave t
 
 The kNN path was slower than dense in this sweep. Results depend on hardware, operating system load and kernel selection. The benchmark excludes data preparation, backward and optimizer work. It synchronizes CUDA when used and reports peak allocated CUDA bytes. CPU memory is unmeasured. These timings do not test language understanding.
 
+## Paragraph retrieval check
+
+The [QASPER validation check](../results/qasper-validation.json) ranks the paragraphs of each paper using a separate TF-IDF vocabulary. It scored 888 of 1,005 questions, including 166 with only part of the annotated evidence matched. Unmatched questions and those without usable text evidence are counted in the output. Run it from the repository root with the following command.
+
+```sh
+python -c "from tan.qasper import evaluate; print(evaluate('.cache'))"
+```
+
+| Recall at three paragraphs | Body only | With headings | Shuffled headings |
+|---|---:|---:|---:|
+| All scored questions | 29.72% | 30.55% | 29.07% |
+| Body over 4,096 tokens | 28.12% | 27.92% | 26.64% |
+
+Heading text gave a small descriptive gain overall that did not persist in the longest bin. This diagnostic uses a single shuffle and no TAN weights. The [notebook](../notebooks/TAN_experiments.ipynb) runs it alongside a separate synthetic H₀ check and matched classification experiments. The recent-model manifest records the pinned revision timestamps, which may be later than the first weight upload.
+
 ## Open experiments, in order
 
 1. **Isolate the neighborhood effect.** Retrain all four variants with matched token budgets and seeds. Predefine kNN minus self as the main comparison. Track per-class support, threshold, prediction density, train loss and the number of distinct examples. Include a constant predictor and the full-text linear baseline. Report failures and raw per-seed scores.

@@ -1,0 +1,113 @@
+{
+  "split": "validation",
+  "sha256": "089781b91c337d348dd9e8b57cc8adc100ed2d9cab84a6127402bcccf1559222",
+  "revision": "06806e4608976fc2fac0a090ac425d5b2b29caf4",
+  "seed": 42,
+  "papers": 281,
+  "coverage": {
+    "questions": 1005,
+    "no_text_evidence": 78,
+    "unmatched": 39,
+    "partly_matched": 166,
+    "scored": 888
+  },
+  "results": [
+    {
+      "body_tokens": "all",
+      "method": "body",
+      "papers": 281,
+      "questions": 888,
+      "recall_at_3": 0.2971653856522277,
+      "f1_at_3": 0.18735167264579078
+    },
+    {
+      "body_tokens": "all",
+      "method": "headings",
+      "papers": 281,
+      "questions": 888,
+      "recall_at_3": 0.3055079387316229,
+      "f1_at_3": 0.19422345451757267
+    },
+    {
+      "body_tokens": "all",
+      "method": "shuffled_headings",
+      "papers": 281,
+      "questions": 888,
+      "recall_at_3": 0.2907056364293206,
+      "f1_at_3": 0.18420718825130628
+    },
+    {
+      "body_tokens": "513-2048",
+      "method": "body",
+      "papers": 25,
+      "questions": 66,
+      "recall_at_3": 0.3716089466089466,
+      "f1_at_3": 0.24523809523809526
+    },
+    {
+      "body_tokens": "513-2048",
+      "method": "headings",
+      "papers": 25,
+      "questions": 66,
+      "recall_at_3": 0.3716089466089466,
+      "f1_at_3": 0.24523809523809526
+    },
+    {
+      "body_tokens": "513-2048",
+      "method": "shuffled_headings",
+      "papers": 25,
+      "questions": 66,
+      "recall_at_3": 0.35898268398268396,
+      "f1_at_3": 0.23412698412698416
+    },
+    {
+      "body_tokens": "2049-4096",
+      "method": "body",
+      "papers": 117,
+      "questions": 386,
+      "recall_at_3": 0.3024494526471619,
+      "f1_at_3": 0.19052776526869789
+    },
+    {
+      "body_tokens": "2049-4096",
+      "method": "headings",
+      "papers": 117,
+      "questions": 386,
+      "recall_at_3": 0.3239732535137498,
+      "f1_at_3": 0.2037598268168216
+    },
+    {
+      "body_tokens": "2049-4096",
+      "method": "shuffled_headings",
+      "papers": 117,
+      "questions": 386,
+      "recall_at_3": 0.30650059951259834,
+      "f1_at_3": 0.19474387155734307
+    },
+    {
+      "body_tokens": "4097+",
+      "method": "body",
+      "papers": 139,
+      "questions": 436,
+      "recall_at_3": 0.28121831023207167,
+      "f1_at_3": 0.17577718722483957
+    },
+    {
+      "body_tokens": "4097+",
+      "method": "headings",
+      "papers": 139,
+      "questions": 436,
+      "recall_at_3": 0.27915409004858543,
+      "f1_at_3": 0.1780583031527445
+    },
+    {
+      "body_tokens": "4097+",
+      "method": "shuffled_headings",
+      "papers": 139,
+      "questions": 436,
+      "recall_at_3": 0.2663865059507261,
+      "f1_at_3": 0.16732217383863363
+    }
+  ],
+  "scope": "Paragraph retrieval only. Union of matched evidence from answerable annotations. Macro average over scored questions. Body lengths use TAN regex tokens."
+}

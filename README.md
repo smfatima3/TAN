@@ -6,6 +6,16 @@ This is a corrected research implementation of the gated neighborhood idea from 
 
 The [reference model](tan/model.py) uses full self-attention and exact nearest neighbors. Both take quadratic work in sequence length. It implements neither persistent homology nor sparse LSH routing. The [research plan](docs/research.md) separates those hypotheses from the current implementation.
 
+## Run the experiment notebook
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/smfatima3/TAN/blob/main/notebooks/TAN_experiments.ipynb)
+
+Start with **Runtime → Run all** in the [notebook](notebooks/TAN_experiments.ipynb). The default `smoke` mode checks the pipeline on small validation subsets. Use `pilot` to inspect learning curves and `full` for the five-seed study. Keep `EVALUATE_TEST` off until the choices are fixed. The two-task full plan has 40 main fits or 180 fits with extended controls. Select one task at a time and enable Drive to reuse completed fits across sessions.
+
+The notebook covers data checks, constant and linear controls, gated ablations, few-shot subsets, paired comparisons, attention diagnostics, timings, synthetic H₀ and a separate QASPER lexical retrieval check. It exports aggregate results. Smoke scores are for debugging only.
+
+With `RELEASES_2026="auto"`, full mode also requests six [pinned classifiers from June through November 2026](results/2026-checkpoints.json) across the two tasks. These are checkpoint dates. The models have different pretraining and potentially unknown test exposure. Report them separately. Three additional frozen encoders require explicit opt-in to third-party code and a fresh runtime without Drive. Inspect the pinned code first. The export lists failed comparisons.
+
 ## Run locally
 
 Use Python 3.11–3.13 in a fresh virtual environment. Install a build of PyTorch suitable for your system. The checks below work on CPU without downloading datasets or model weights.

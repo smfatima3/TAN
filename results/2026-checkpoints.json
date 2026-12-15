@@ -1,0 +1,83 @@
+{
+  "Jun-RoBERTa": {
+    "task": "goemotions",
+    "kind": "classifier",
+    "model": "LXDaugh/goemotions-28-emotion-model",
+    "revision": "d00a746388d8911b2526f96ebaea104588fce455",
+    "revision_utc": "2026-06-13T11:49:58.000Z",
+    "verified_class_names": 28,
+    "url": "https://huggingface.co/LXDaugh/goemotions-28-emotion-model/tree/d00a746388d8911b2526f96ebaea104588fce455"
+  },
+  "Jul-DeBERTa": {
+    "task": "goemotions",
+    "kind": "classifier",
+    "model": "dev-abdullah-0909/goemotions-deberta-v3-asl",
+    "revision": "7b6c1b519007c540cb0980ee77cf5ef6b87ba2e1",
+    "revision_utc": "2026-07-24T16:28:10.000Z",
+    "verified_class_names": 28,
+    "url": "https://huggingface.co/dev-abdullah-0909/goemotions-deberta-v3-asl/tree/7b6c1b519007c540cb0980ee77cf5ef6b87ba2e1"
+  },
+  "Aug-BERT-mini": {
+    "task": "ledgar",
+    "kind": "classifier",
+    "model": "SanskarKosare/bert-mini-ledgar-legal-classifier",
+    "revision": "7db194af1eedb6a7e872979cd6628795518af298",
+    "revision_utc": "2026-08-07T09:06:43.000Z",
+    "verified_class_names": 100,
+    "url": "https://huggingface.co/SanskarKosare/bert-mini-ledgar-legal-classifier/tree/7db194af1eedb6a7e872979cd6628795518af298"
+  },
+  "Sep-DeBERTa": {
+    "task": "ledgar",
+    "kind": "onnx",
+    "model": "sidharthjatt/deberta-v3-base-ledgar",
+    "revision": "c3aeab024b6b96507986b6bbc23e54516b6c2163",
+    "revision_utc": "2026-11-29T16:05:05.000Z",
+    "verified_class_names": 100,
+    "url": "https://huggingface.co/sidharthjatt/deberta-v3-base-ledgar/tree/c3aeab024b6b96507986b6bbc23e54516b6c2163"
+  },
+  "Oct-OpenEmotions": {
+    "task": "goemotions",
+    "kind": "classifier",
+    "model": "mts-the-architect/open-emotions-roberta-125m-fp32",
+    "revision": "66d6e6733f355b62f0897356017c0a78e9e62887",
+    "revision_utc": "2026-10-04T04:37:43.000Z",
+    "verified_class_names": 28,
+    "url": "https://huggingface.co/mts-the-architect/open-emotions-roberta-125m-fp32/tree/66d6e6733f355b62f0897356017c0a78e9e62887"
+  },
+  "Nov-RoBERTa": {
+    "task": "goemotions",
+    "kind": "classifier",
+    "model": "jeffespejo/roberta-base-goemotions-udea",
+    "revision": "db1937b21f272cd1ad0c7a67740bcc31440edd7d",
+    "revision_utc": "2026-11-23T01:15:38.000Z",
+    "verified_class_names": 28,
+    "url": "https://huggingface.co/jeffespejo/roberta-base-goemotions-udea/tree/db1937b21f272cd1ad0c7a67740bcc31440edd7d"
+  },
+  "Jul-LFM2.5": {
+    "task": "both",
+    "kind": "probe",
+    "model": "LiquidAI/LFM2.5-Encoder-230M",
+    "revision": "0b649ad0c684378b03d4d8304f7577a662ab89bc",
+    "revision_utc": "2026-07-28T13:36:25.000Z",
+    "verified_class_names": 0,
+    "url": "https://huggingface.co/LiquidAI/LFM2.5-Encoder-230M/tree/0b649ad0c684378b03d4d8304f7577a662ab89bc"
+  },
+  "Oct-UltraBERT": {
+    "task": "both",
+    "kind": "probe",
+    "model": "dmis-lab/UltraBERT-150M",
+    "revision": "545ac9d9c7aece444f014ada5a1e9818132b4d35",
+    "revision_utc": "2026-10-16T18:11:30.000Z",
+    "verified_class_names": 0,
+    "url": "https://huggingface.co/dmis-lab/UltraBERT-150M/tree/545ac9d9c7aece444f014ada5a1e9818132b4d35"
+  },
+  "Nov-NandiBERT": {
+    "task": "both",
+    "kind": "probe",
+    "model": "FrontiersMind/NandiBERT-150M",
+    "revision": "d5b5f366e3fd12279613bb5333b0ba37699743a3",
+    "revision_utc": "2026-11-27T18:50:47.000Z",
+    "verified_class_names": 0,
+    "url": "https://huggingface.co/FrontiersMind/NandiBERT-150M/tree/d5b5f366e3fd12279613bb5333b0ba37699743a3"
+  }
+}
