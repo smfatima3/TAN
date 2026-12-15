@@ -37,6 +37,39 @@ def positive_weights(train_rows):
     return (len(train_rows) - counts + 1) / (counts + 1)
 
 
+def support_indices(rows, task, shots, seed):
+    """Sample k positives per class, then take their deduplicated union."""
+    if shots < 1:
+        raise ValueError("shots must be positive")
+    buckets = [[] for _ in range(N_LABELS[task])]
+    for index, row in enumerate(rows):
+        labels = row["labels"] if task == "goemotions" else [row["label"]]
+        for label in set(labels):
+            buckets[label].append(index)
+    minimum = min(map(len, buckets))
+    if minimum < shots:
+        raise ValueError(f"Requested {shots} positives per label but the rarest has {minimum}")
+    rng = random.Random(seed)
+    return sorted({i for bucket in buckets for i in rng.sample(bucket, shots)})
+
+
+def subset_indices(n, limit, seed):
+    if limit is None:
+        return list(range(n))
+    if not 1 <= limit <= n:
+        raise ValueError(f"Requested subset must be between 1 and {n} rows")
+    return sorted(random.Random(seed).sample(range(n), limit))
+
+
+def indices_hash(indices):
+    return hashlib.sha256(np.asarray(indices, dtype="<i8").tobytes()).hexdigest()
+
+
+def source_hashes():
+    return {p.name: hashlib.sha256(p.read_bytes()).hexdigest()
+            for p in sorted(Path(__file__).parent.glob("*.py"))}
+
+
 def collate(examples):
     ids, labels = zip(*examples)
     tokens = pad_sequence(ids, batch_first=True, padding_value=0)
@@ -71,20 +104,22 @@ def train(args, rows, manifest):
     random.seed(args.seed)
     np.random.seed(args.seed)
     multi = args.task == "goemotions"
-    train_rows = rows["train"]
-    if args.train_limit:
-        if args.train_limit > len(train_rows):
-            raise ValueError("Requested more training examples than available")
-        # Independent of model seed for paired small-data comparisons.
-        indices = sorted(random.Random(args.subset_seed).sample(range(len(train_rows)), args.train_limit))
-        train_rows = [train_rows[i] for i in indices]
+    if args.validation_limit is not None and args.test:
+        raise ValueError("Validation subsets are for smoke checks only. Test is disabled.")
+    if args.shots is not None:
+        indices = support_indices(rows["train"], args.task, args.shots, args.subset_seed)
+    else:
+        indices = subset_indices(len(rows["train"]), args.train_limit, args.subset_seed)
+    val_indices = subset_indices(len(rows["validation"]), args.validation_limit, args.subset_seed)
+    train_rows = [rows["train"][i] for i in indices]
+    val_rows = [rows["validation"][i] for i in val_indices]
     vocab = vocabulary(train_rows, args.vocab_size)
 
     def make_loader(data, shuffle=False):
         return loader(data, args.task, vocab, args.max_length, args.batch_size, shuffle, args.seed)
 
     train_batches = make_loader(train_rows, True)
-    val_batches = make_loader(rows["validation"])
+    val_batches = make_loader(val_rows)
     config = dict(vocab_size=len(vocab) + 2, num_labels=N_LABELS[args.task], dim=args.dim,
                   heads=args.heads, layers=args.layers, max_length=args.max_length,
                   dropout=args.dropout, k=args.k, variant=args.variant)
@@ -102,10 +137,18 @@ def train(args, rows, manifest):
         "lr": args.lr, "batch_size": args.batch_size, "device": str(device),
         "versions": {"torch": str(torch.__version__), "numpy": np.__version__,
                      "python": platform.python_version(), "sklearn": sklearn.__version__},
-        "source_sha256": {p.name: hashlib.sha256(p.read_bytes()).hexdigest()
-                          for p in sorted(Path(__file__).parent.glob("*.py"))},
+        "source_sha256": source_hashes(),
+        "accelerator": torch.cuda.get_device_name(device) if device.type == "cuda" else device.type,
+        "cuda_build": torch.version.cuda, "precision": str(torch.get_default_dtype()),
+        "shots": args.shots, "train_indices_sha256": indices_hash(indices),
+        "validation_rows": len(val_indices), "validation_indices_sha256": indices_hash(val_indices),
+        "selection": "validation macro F1, first threshold and epoch on ties",
         "validation_grid": grid, "balance": args.balance, "history": [],
     }
+    if args.shots:
+        y = targets(train_rows, args.task)
+        report["support_counts"] = (y.sum(0).astype(int) if multi else
+                                    np.bincount(y, minlength=100)).tolist()
     args.out.mkdir(parents=True, exist_ok=False)
     best = None
     for epoch in range(1, args.epochs + 1):
@@ -130,6 +173,7 @@ def train(args, rows, manifest):
             np.savez_compressed(args.out / "validation.npz", truth=y_val, scores=p_val)
 
     report["validation"] = best
+    report["checkpoint_sha256"] = hashlib.sha256((args.out / "best.pt").read_bytes()).hexdigest()
     if args.test:
         checkpoint = torch.load(args.out / "best.pt", map_location="cpu", weights_only=True)
         model.load_state_dict(checkpoint["model"], strict=True)
@@ -148,7 +192,10 @@ def parser():
     p.add_argument("--out", required=True, type=Path, help="A new directory, e.g. runs/knn-42")
     p.add_argument("--cache", type=Path, default=Path(".cache"))
     p.add_argument("--seed", type=int, default=42)
-    p.add_argument("--train-limit", type=int, help="Pilot on a random subset of train only")
+    subset = p.add_mutually_exclusive_group()
+    subset.add_argument("--train-limit", type=int, help="Pilot on a random subset of train only")
+    subset.add_argument("--shots", type=int, help="Union of k positives drawn per label from train")
+    p.add_argument("--validation-limit", type=int, help="Validation sample size for smoke checks only")
     p.add_argument("--balance", action="store_true", help="Weight GoEmotions positives by smoothed train odds")
     p.add_argument("--subset-seed", type=int, default=123)
     p.add_argument("--vocab-size", type=int, default=30000)

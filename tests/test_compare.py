@@ -5,7 +5,7 @@ import unittest
 
 import numpy as np
 
-from tan.compare import compare
+from tan.compare import compare, _sign_flip_p, _holm
 
 
 class ComparisonTests(unittest.TestCase):
@@ -44,3 +44,22 @@ class ComparisonTests(unittest.TestCase):
         np.savez(self.paths[0] / "test.npz", truth=np.arange(300) % 100, scores=np.zeros((300, 100)))
         with self.assertRaisesRegex(ValueError, "differs"):
             compare(self.paths, "test", "self")
+
+    def test_reject_permuted_truth_even_with_perfect_predictions(self):
+        y = np.arange(300)[::-1] % 100
+        np.savez(self.paths[1] / "test.npz", truth=y, scores=np.eye(100)[y])
+        with self.assertRaisesRegex(ValueError, "Ordered ground truth"):
+            compare(self.paths, "test", "self")
+
+    def test_reject_inconsistent_threshold(self):
+        p = self.paths[0] / "metrics.json"
+        d = json.loads(p.read_text(encoding="utf-8"))
+        d["test"]["threshold"] = 0.5
+        p.write_text(json.dumps(d), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "threshold"):
+            compare(self.paths, "test", "self")
+
+    def test_sign_flip_and_holm(self):
+        self.assertEqual(_sign_flip_p([0.1] * 5), 2 / 32)
+        self.assertEqual(_sign_flip_p([0, 0, 0]), 1)
+        self.assertEqual(_holm({"a": 0.02, "b": 0.03}), {"a": 0.04, "b": 0.04})
