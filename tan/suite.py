@@ -43,7 +43,9 @@ def schedule(profile, task, seeds, extended=True):
                 add("weighted", variant, seed, balance=True)
         for k in ([4] if smoke else [4, 16, 32, 64]):
             add("k" + str(k), "knn", seed, k=k)
-        for shots in ([1] if smoke else [1, 5, 10, 25, 50]):
+        # The rarest LEDGAR training class has 23 examples, GoEmotions has 77.
+        shot_grid = [1, 5, 10, 25, 50] if go else [1, 5, 10, 20]
+        for shots in ([1] if smoke else shot_grid):
             for variant in ("self", "knn"):
                 add(f"shots{shots}", variant, seed, shots=shots, train_limit=None)
     return runs

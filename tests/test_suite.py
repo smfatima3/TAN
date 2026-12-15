@@ -12,6 +12,8 @@ class SuiteTests(unittest.TestCase):
         specs = schedule("full", "goemotions", [1])
         self.assertEqual(sum(s["group"] == "main" for s in specs), 4)
         self.assertFalse(any(s["shots"] and s["train_limit"] for s in specs))
+        legal = schedule("full", "ledgar", [42])
+        self.assertEqual({s["shots"] for s in legal if s["shots"]}, {1, 5, 10, 20})
         rows = [{"labels": [i]} for i in range(28)]
         self.assertEqual(len(support_indices(rows, "goemotions", 1, 19)), 28)
         with self.assertRaises(ValueError):
