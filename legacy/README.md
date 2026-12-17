@@ -2,6 +2,12 @@
 
 The active implementation and runnable experiment commands are in the [project README](../README.md). These snapshots are kept for inspection and do not participate in training or tests. Historical dependencies, device requirements and checkpoint formats vary.
 
+## Why the earlier results are retired
+
+The [historical aggregate observations](observations.json) preserve the numeric records behind the evaluation audit. Treat every entry as unvalidated. The saved TAN GoEmotions prediction count divided by predictions per example gives 43,410 examples. That matches the training split. The test split has 5,427 examples. The [old loader](submission/train_tan_goemotions.py#L348-L356) requested training examples for evaluation. The two few-shot series contain different observations and are identified by their number of settings. An empty comparison file was omitted.
+
+From the repository root, run `python tools/check_legacy.py` with the classification requirements installed. This checks the denominator, reproduces the query-only gather with random inputs and exercises the failing LEDGAR contraction. No trained weights or corpus downloads are required. The [current experiments](../results/retrieval/README.md) have a separate evaluation protocol.
+
 ## Submission snapshot
 
 The six Python files and MIT license in [submission](submission/) are byte-for-byte copies from revision `f46699202fc9d95b70951f2953a4f7cbb28db41d`. The empty model directory placeholder and two-line README are omitted.

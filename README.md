@@ -1,14 +1,43 @@
 # TAN · Topological Attention Networks
 
-**Research in progress** · Does a learned token neighborhood improve text classification beyond dense attention, a token-wise gate or a local window?
+**Do learned neighbors improve retrieval beyond a matched gate?** This repository contains experiments on paragraph evidence retrieval and text classification. The [retrieval results](results/retrieval/README.md) include five-seed comparisons, aggregate scores, timing trials and reproducibility checks.
+
+## Start here
+
+Choose the notebook for the experiment you want to run. The default smoke profiles use small samples to check the pipeline. Use a GPU runtime for full retrieval experiments.
+
+| Study | Notebook | Full development workload |
+|---|---|---|
+| [Paragraph retrieval](notebooks/TAN_retrieval.ipynb) | [Open in Colab](https://colab.research.google.com/github/smfatima3/TAN/blob/main/notebooks/TAN_retrieval.ipynb) | 72 fits with MiniLM, heading and body controls. Set `RECENT = "all"` to include Ettin. |
+| [Adaptive routing and efficiency](notebooks/TAN_routing.ipynb) | [Open in Colab](https://colab.research.google.com/github/smfatima3/TAN/blob/main/notebooks/TAN_routing.ipynb) | 30 additional seeded runs with UltraBERT and an independent HQDR implementation. No previous training is required. |
+| [GoEmotions and LEDGAR](notebooks/TAN_experiments.ipynb) | [Open in Colab](https://colab.research.google.com/github/smfatima3/TAN/blob/main/notebooks/TAN_experiments.ipynb) | 40 main classification fits, or 180 with extended controls. |
+
+The retrieval notebooks fetch [one shared revision](https://github.com/smfatima3/TAN/tree/48880d39d8c6404aaabfe478e9fc143891346499/retrieval). For a local run, see [installation and commands](retrieval/README.md). For an offline check of the three retrieval studies, use Python 3.11 or newer from the repository root.
+
+```sh
+python tools/verify_results.py
+```
+
+## Retrieval findings
+
+| Model | QASPER validation F1@3 | SQuAD development MRR |
+|---|---:|---:|
+| Raw UltraBERT cosine | 28.61 | 88.96 |
+| UltraBERT + Self | 30.83 | 90.56 |
+| UltraBERT + fixed TAN | 30.87 | 90.31 |
+| UltraBERT + adaptive TAN | 30.81 | 90.15 |
+
+The rankers use frozen encoder similarity scores and lexical features. Fixed TAN gained 2.25 F1 points over raw cosine on QASPER. Its difference from Self was +0.04 points with a paired 95% document interval of [−0.31, +0.38]. The adaptive rule retained about 1.60 neighbors instead of three and gave no clear end-to-end speed gain. The [full tables](results/retrieval/README.md) separate the earlier lexical test evaluation, MiniLM development study and UltraBERT extension.
+
+These tasks rank paragraphs in a supplied document. QASPER scores the union of aligned evidence. The SQuAD adaptation ranks the source paragraph within a known article. Both scores above are on a 0–100 scale. The [data manifests and code](retrieval/) specify revisions and file hashes. Raw text, per-question predictions and model weights stay outside Git.
+
+## Text classification and historical results
 
 This is a corrected research implementation of the gated neighborhood idea from [TAN: Topological Attention Networks for Hierarchical Document Understanding](https://openreview.net/forum?id=P9EHHOI1Br). The original experiments are archived in [legacy](legacy/). The historical GoEmotions evaluation reused training examples for validation. **Do not use the submitted GoEmotions score or significance claims as held-out results.** No replacement TAN test score has been established here.
 
 The [reference model](tan/model.py) uses full self-attention and exact nearest neighbors. Both take quadratic work in sequence length. It implements neither persistent homology nor sparse LSH routing. The [research plan](docs/research.md) separates those hypotheses from the current implementation.
 
-## Run the experiment notebook
-
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/smfatima3/TAN/blob/main/notebooks/TAN_experiments.ipynb)
+### Classification notebook
 
 Start with **Runtime → Run all** in the [notebook](notebooks/TAN_experiments.ipynb). The default `smoke` mode checks the pipeline on small validation subsets. Use `pilot` to inspect learning curves and `full` for the five-seed study. Keep `EVALUATE_TEST` off until the choices are fixed. The two-task full plan has 40 main fits or 180 fits with extended controls. Select one task at a time and enable Drive to reuse completed fits across sessions.
 
@@ -16,7 +45,7 @@ The notebook covers data checks, constant and linear controls, gated ablations, 
 
 With `RELEASES_2026="auto"`, full mode also requests six [pinned classifiers from June through November 2026](results/2026-checkpoints.json) across the two tasks. These are checkpoint dates. The models have different pretraining and potentially unknown test exposure. Report them separately. Three additional frozen encoders require explicit opt-in to third-party code and a fresh runtime without Drive. Inspect the pinned code first. The export lists failed comparisons.
 
-## Run locally
+### Run the classifier locally
 
 Use Python 3.11–3.13 in a fresh virtual environment. Install a build of PyTorch suitable for your system. The checks below work on CPU without downloading datasets or model weights.
 
@@ -36,7 +65,7 @@ python -m tan.data ledgar
 python -m tan.train goemotions --variant knn --train-limit 2048 --dim 32 --layers 1 --max-length 48 --epochs 2 --batch-size 32 --out runs/pilot
 ```
 
-A pilot checks the pipeline. Inspect `constant_prediction`, mean predicted label count and exact match alongside F1. A constant predictor can score above zero. In this small configuration both kNN and self predicted every label in a two-seed check. For a separate experiment, use `--balance` on all GoEmotions variants. It weights positive terms by (negative count + 1) / (positive count + 1) from the training subset alone. Choose a new output directory for every run.
+The [recorded pilots](results/pilots/README.md) check the pipeline. Inspect `constant_prediction`, mean predicted label count and exact match alongside F1. A constant predictor can score above zero. In this small configuration both kNN and self predicted every label in a two-seed check. For a separate experiment, use `--balance` on all GoEmotions variants. It weights positive terms by (negative count + 1) / (positive count + 1) from the training subset alone. Choose a new output directory for every run.
 
 ### Train matched controls
 
@@ -87,6 +116,6 @@ One run per dataset with scikit-learn 1.7.0. The baseline uses full-text word un
 
 ## Contribute
 
-See the [method, benchmark protocol and open experiments](docs/research.md). Useful contributions include a paired result with configurations, a failing regression test, or a measured routing implementation. Please omit raw text, user IDs and checkpoints from issues and pull requests.
+See the [retrieval protocol](retrieval/README.md) and [classification methods and open experiments](docs/research.md). Useful contributions include a paired result with configurations, a failing regression test, or a measured routing implementation. Please omit raw text, user IDs and checkpoints from issues and pull requests.
 
 The original official repository retains its [CC0 dedication](LICENSE). The imported scripts and the adapted [model](tan/model.py) retain the [MIT notice](legacy/submission/LICENSE). Upstream datasets have their own terms.

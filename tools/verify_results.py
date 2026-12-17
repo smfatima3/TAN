@@ -1,4 +1,4 @@
-"""Audit the two published development runs offline using Python's standard library.
+"""Audit the published retrieval studies offline using Python's standard library.
 
 Run python tools/verify_results.py from the repository root. An optional positional
 argument overrides results/retrieval. This script only reads aggregate data.
@@ -20,6 +20,7 @@ TRACKS = {"body": ("dense", "self", "local", "knn"),
           "hybrid": ("dense", "self", "local", "knn"),
           "paper": ("dense", "self", "local", "knn", "section", "point")}
 DIGESTS = {
+    "lexical": "d7a3a16d9b5bb986c26ed4350298a26110fbc87ab6367854fc0476d85a36194a",
     "development": "d26baf4e10762c1f5f985adc7891a1b358b645d9b18d834bd3049e4e49035e8d",
     "extension": "6a9b796ebc7fd8dd9c1d07b6bb223fff41638123f0952b101fc4275a0e4b5fbd",
 }
@@ -49,6 +50,25 @@ def check_digest(folder):
             digest.update(path.name.encode() + b"\0" + text.encode() + b"\0")
     require(digest.hexdigest() == DIGESTS[folder.name],
             f"{folder} CSV/JSON files differ from the published run")
+
+
+def check_lexical(folder):
+    check_digest(folder)
+    for split, counts in (("validation", (888, 276)), ("test", (1309, 408))):
+        data = json.loads((folder / (split + "-summary.json")).read_text(encoding="utf-8-sig"))
+        overall = data["groups"]["overall"]
+        require(data["seed_order"] == SEEDS and data["metrics"][0] == "f1", split + " lexical plan")
+        require((overall["n"], overall["papers"]) == counts, split + " lexical coverage")
+        scores = overall["scores"]
+        for name, row in scores.items():
+            key = f"lexical/{split} {name}"
+            close(row["mean"][0], stats.mean(row["f1_seeds"]), key + " mean F1")
+            if "f1_sd" in row:
+                close(row["f1_sd"], stats.stdev(row["f1_seeds"]), key + " F1 SD")
+            if "knn_minus_row_f1_ci" in row:
+                diff = scores["knn"]["mean"][0] - row["mean"][0]
+                close(row["knn_minus_row_f1_ci"][0], diff, key + " difference")
+        print(f"lexical/{split}: {len(scores)} overall F1 scores, {counts[0]} questions")
 
 
 def check_plans(dev, ext):
@@ -115,6 +135,17 @@ def check_effects(folder, split, diagnostics, vectors):
             close(r["seed_sd"], stats.stdev(values), f"{split} {field} {effect} SD")
 
 
+def check_sensitivity(root, split, expected):
+    data = [r for r in rows(root, "seed-sensitivity") if r["split"] == split]
+    require(len(data) == len(expected), split + " sensitivity row count")
+    for r in data:
+        key = (r["left"], r["right"], r["metric"], int(r["seed"]))
+        difference, omitted = expected.pop(key)
+        close(r["difference_points"], difference, f"{split} {key} seed difference")
+        close(r["mean_omitting_this_seed_points"], omitted, f"{split} {key} leave-one-out")
+    print(f"{split}: {len(data)} paired seed and leave-one-out comparisons")
+
+
 def check_scores(folder, split):
     questions, docs, main = SPLITS[split]
     dev = folder.name == "development"
@@ -156,6 +187,7 @@ def check_scores(folder, split):
     if dev:
         check_effects(folder, split, diag, vectors)
     contrasts = rows(folder, split + "-contrasts")
+    sensitivity = {}
     for r in contrasts:
         left, right = r["left"], r["right"]
         field = r["primary"] if dev else r["metric"]
@@ -169,6 +201,12 @@ def check_scores(folder, split):
             paired = [a - b for a, b in zip(vectors[left][field], vectors[right][field])]
             close(r["paired_seed_sd"], stats.stdev(paired), key + " paired SD")
             require(int(r["seeds_positive"]) == sum(v > 0 for v in paired), key + " seed wins")
+            if field == main:
+                for i, seed in enumerate(SEEDS):
+                    others = paired[:i] + paired[i + 1:]
+                    sensitivity[left, right, field, seed] = 100 * paired[i], 100 * stats.mean(others)
+    if not dev:
+        check_sensitivity(folder.parent, split, sensitivity)
     print(f"{tag}: {len(tab)} method means, {len(by_seed)} seed/fixed rows, {len(contrasts)} contrasts")
     return tab
 
@@ -194,13 +232,28 @@ def check_timings(folder):
         close(r["median_ms"], stats.median(values), f"median {key}")
         close(r["p95_ms"], stats.quantiles(values, n=100, method="inclusive")[94], f"p95 {key}")
         close(r["queries_per_second"], 1000 / stats.mean(values), f"throughput {key}")
-    print(f"Timings: {len(times)} observations, {len(summary)} summaries")
+    pairs = rows(folder.parent, "paired-timings")
+    expected = {(s, t, i) for s in SPLITS for t in ("end_to_end", "head_only", "graph_only")
+                for i in range(8)}
+    for r in pairs:
+        split, stage, sample = r["split"], r["stage"], int(r["sample"])
+        key = (split, stage, sample)
+        expected.remove(key)
+        require(int(r["candidates"]) == sizes[split, sample], f"paired candidates {key}")
+        fixed, adaptive = [stats.median(times[split, m, stage, sample, j] for j in range(3))
+                           for m in ("ultra_knn", "ultra_adaptive")]
+        close(r["fixed_ms"], fixed, f"fixed median {key}")
+        close(r["adaptive_ms"], adaptive, f"adaptive median {key}")
+        close(r["adaptive_minus_fixed_ms"], adaptive - fixed, f"timing difference {key}")
+    require(not expected, "missing timing pairs")
+    print(f"Timings: {len(times)} observations, {len(summary)} summaries, {len(pairs)} pairs")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path, nargs="?", default=Path("results/retrieval"))
     root = parser.parse_args().root
+    check_lexical(root / "lexical")
     dev, ext = root / "development", root / "extension"
     check_plans(dev, ext)
     for split in SPLITS:
@@ -211,7 +264,7 @@ def main():
     check_timings(ext)
     check_digest(dev)
     check_digest(ext)
-    print("PASS: both published exports match, including 72 development fits and 30 extension runs.")
+    print("PASS: lexical study, 72 development fits and 30 extension runs match published records.")
     print("Per-question rankings and bootstrap limits cannot be regenerated from aggregates alone.")
 
 
