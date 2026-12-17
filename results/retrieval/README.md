@@ -1,0 +1,49 @@
+# Retrieval results
+
+**What changed?** A supervised ranker on frozen UltraBERT features improved on raw cosine similarity. Using learned neighbors gave no clear additional gain over the matched Self control. Adaptive TAN selected about 1.60 neighbors on average and showed no clear latency advantage.
+
+These are within-document paragraph retrieval experiments. QASPER uses question-mean evidence F1 at three paragraphs. SQuAD uses mean reciprocal rank of the source paragraph in a supplied article. Tables below multiply the stored fractions by 100.
+
+| Method | QASPER validation F1@3 | SQuAD development MRR | Source run |
+|---|---:|---:|---|
+| BM25 | 20.04 | 84.18 | Both |
+| MiniLM cosine | 21.82 | 77.71 | Development |
+| MiniLM + fixed TAN | 26.81 | 86.73 | Development |
+| MiniLM + Self | 26.58 | 86.80 | Development |
+| Granite R2 | 23.21 | 77.30 | Development |
+| Bekko A8M | 25.48 | 84.44 | Development |
+| Ettin 32M | 31.36 | 94.06 | Development |
+| MPNet | 18.92 | — | Extension |
+| HQDR, our reimplementation | 22.23 | — | Extension |
+| UltraBERT cosine | 28.61 | 88.96 | Both |
+| UltraBERT + Dense | 30.80 | 90.37 | Extension |
+| UltraBERT + Self | 30.83 | 90.56 | Extension |
+| UltraBERT + Local | 30.87 | 89.95 | Extension |
+| UltraBERT + fixed TAN | 30.87 | 90.31 | Extension |
+| UltraBERT + adaptive TAN | 30.81 | 90.15 | Extension |
+
+## Reading the files
+
+| Directory | Contents |
+|---|---|
+| [development](development/) | [72-fit plan](development/plan.json), [QASPER scores](development/validation-retrieval.csv), [SQuAD scores](development/squad_dev-retrieval.csv), seed rows, paired contrasts, heading and graph diagnostics. The 14 neural configurations use five seeds. Two trees fit once each. Seven fixed methods use no training. |
+| [extension](extension/) | [30-run plan](extension/plan.json), [QASPER scores](extension/validation-retrieval.csv), [SQuAD scores](extension/squad_dev-retrieval.csv), [adaptive degree counts](extension/adaptive-degrees.csv), [training times](extension/training.csv) and [HQDR losses](extension/hqdr-losses.csv). Each of five HQDR runs includes two optimization stages. |
+| [lexical](lexical/) | [Original protocol](lexical/run.json), [validation](lexical/validation-summary.json) and [test](lexical/test-summary.json) for an earlier lexical study. The test summary covers 1,309 questions in 408 papers. Its fixed TAN versus Self difference was −0.03 F1 points with a 95% interval of [−0.22, +0.16]. |
+
+The separate validation summaries record different training runs. Keep their reported settings and seeds together. The two later studies have development results only. Neither includes new QASPER test scores. The MiniLM and UltraBERT comparisons across runs are descriptive.
+
+## Interpretation and uncertainty
+
+QASPER training uses 2,098 questions in 823 papers. Of 1,005 validation questions, 888 in 276 papers have matched evidence, including 166 with partial matches. The target is the union of aligned evidence paragraphs. It can contain alternative annotations. Complete coverage is impossible for 109 questions with more than three matched targets. The feasible multi-target diagnostic uses 293 questions with two or three targets, 178 of them spanning multiple sections.
+
+SQuAD v1.1 development covers 10,570 questions from 48 articles. The rankers use no SQuAD supervision. Prior exposure of frozen encoders to SQuAD material is possible. This measures transfer of the downstream ranker.
+
+* [QASPER contrasts](extension/validation-contrasts.csv) give adaptive minus fixed TAN of −0.05 F1 points [−0.29, +0.18]. Fixed TAN minus Self is +0.04 [−0.31, +0.38].
+* [SQuAD contrasts](extension/squad_dev-contrasts.csv) give adaptive minus fixed TAN of −0.16 MRR points [−0.22, −0.09]. There were three small positive seed differences and two larger negative differences. The paired seed standard deviation was 0.33 points.
+* The intervals resample entire documents 10,000 times, holding the fitted seeds fixed. They omit variation from retraining. Comparisons are exploratory and unadjusted for multiplicity. HQDR and the UltraBERT rankers use different encoders and inputs.
+
+## Efficiency and verification
+
+The [timing summary](extension/efficiency.csv) and [816 individual observations](extension/efficiency-trials.csv) cover 432 end-to-end, 240 ranker-only and 144 graph-only measurements. An NVIDIA L4 and one CPU thread processed eight documents per domain with three repeats each. On QASPER, adaptive and fixed TAN took 403.74 and 403.80 ms median end to end. The median graph step took 0.369 and 0.250 ms respectively. Repeated trials on a small fixed sample do not establish a general performance ordering. In the earlier development run, cached scores precluded cold timing. Those fields are blank by design.
+
+Run `python tools/verify_results.py` from the repository root to verify the two full development exports. The audit checks run identifiers, file digests, means, paired differences and timing statistics. Individual text, row-level predictions and model weights stay outside Git. The aggregate tables alone cannot regenerate the bootstrap endpoints. See [training commands and model references](../../retrieval/README.md).

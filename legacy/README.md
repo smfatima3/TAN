@@ -15,8 +15,8 @@ The six Python files and MIT license in [submission](submission/) are byte-for-b
 | [tan_summarization_dataparallel.py](submission/tan_summarization_dataparallel.py) | BookSum | Check decoder special tokens and checkpoint selection before scoring. |
 | [pubmed_tan.py](submission/pubmed_tan.py) | PubMed | Resolve device, head dimensions and class mappings across splits before reuse. |
 
-## Earlier official experiments
+## Retired experiments
 
-[LEDGAR DDP](experiments/ledgar_ddp_eval.py#L326) reuses a hash index for both sequence and bit axes. A caught exception can bypass masking. [QMSum](experiments/qmsum_evaluation_v2.py) contains synthetic fallbacks and metric approximations. Neither supports a performance claim here.
+Two earlier scripts remain available in Git history. The [LEDGAR DDP experiment](https://github.com/smfatima3/TAN/blob/23530a3d3851a2b34e361ffdd4f34236ea55f202/legacy/experiments/ledgar_ddp_eval.py#L326) can bypass masking after a tensor shape error. The [QMSum evaluator](https://github.com/smfatima3/TAN/blob/23530a3d3851a2b34e361ffdd4f34236ea55f202/legacy/experiments/qmsum_evaluation_v2.py) includes synthetic fallbacks and approximate metrics. Neither script contributes to the results reported here.
 
 The [previous official tree](https://github.com/smfatima3/TAN/tree/ff69ebfd2b0cc49a247d54cd0d2bb5c01a66192d) retains older Topoformer variants, duplicate experiment suites, notebook helpers, synthetic datasets and earlier QMSum code. Git history preserves those files for anyone reproducing older work.

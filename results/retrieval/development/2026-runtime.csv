@@ -1,0 +1,9 @@
+model,split,device,dtype,limit,pairs,documents,new_documents,clipped_paragraphs,clipped_queries,clipped_pairs,cold_scoring_seconds,cold_queries_per_second,peak_cuda_allocated_mib,transformers,revision
+granite_r2,validation,cuda,torch.bfloat16,256,40973,276,0,429.0,0.0,,,,,5.27.1,835ad14087e140460703cf0fae09f97d469d65c2
+granite_r2,squad_dev,cuda,torch.bfloat16,256,536115,48,0,174.0,0.0,,,,,5.27.1,835ad14087e140460703cf0fae09f97d469d65c2
+bekko,validation,cuda,torch.bfloat16,256,40973,276,0,452.0,0.0,,,,,5.27.1,c721113d59a1d91b447450324f51c4b3332c924a
+bekko,squad_dev,cuda,torch.bfloat16,256,536115,48,0,182.0,0.0,,,,,5.27.1,c721113d59a1d91b447450324f51c4b3332c924a
+ultrabert,validation,cuda,torch.float32,256,40973,276,0,530.0,0.0,,,,,5.27.1,b06b36724c5417a1ec1b7863dd4fa542b74e4899
+ultrabert,squad_dev,cuda,torch.float32,256,536115,48,0,204.0,0.0,,,,,5.27.1,b06b36724c5417a1ec1b7863dd4fa542b74e4899
+ettin,validation,cuda,torch.float32,512,40973,276,0,,,76.0,,,,5.27.1,b33e5ceb5110773ea9cf5e00c9bedc83a8c2afdd
+ettin,squad_dev,cuda,torch.float32,512,536115,48,8,,,2053.0,,,,5.27.1,b33e5ceb5110773ea9cf5e00c9bedc83a8c2afdd

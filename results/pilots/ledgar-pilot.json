@@ -1,0 +1,92 @@
+{
+  "task": "ledgar",
+  "source": {
+    "repo": "coastalcph/lex_glue",
+    "subset": "ledgar",
+    "revision": "c23fdff1a6bf74e0e1a71cb86f1e781d37da888c",
+    "sha256": {
+      "train": "e2901d9e019f5652dadda839d488155c681e50b90bd33f00574949418827867d",
+      "validation": "55ef0deada1ed75bbf13c68fdd1c1a1ebfa5b09176d5e68b92499234f51d6c9f",
+      "test": "af9ed0ec09545d39449ffddca3996a1a7774e2bd0a9d6fc09d4e9dd067892a7a"
+    },
+    "splits": {
+      "train": {
+        "rows": 60000,
+        "distinct_texts": 60000,
+        "distinct_text_overlap": {}
+      },
+      "validation": {
+        "rows": 10000,
+        "distinct_texts": 10000,
+        "distinct_text_overlap": {
+          "train": 0
+        }
+      },
+      "test": {
+        "rows": 10000,
+        "distinct_texts": 10000,
+        "distinct_text_overlap": {
+          "train": 0,
+          "validation": 0
+        }
+      }
+    }
+  },
+  "train_rows": 512,
+  "model": {
+    "vocab_size": 3143,
+    "num_labels": 100,
+    "dim": 32,
+    "heads": 4,
+    "layers": 1,
+    "max_length": 64,
+    "dropout": 0.1,
+    "k": 8,
+    "variant": "knn"
+  },
+  "parameters": 121844,
+  "seed": 42,
+  "subset_seed": 123,
+  "epochs": 1,
+  "lr": 0.001,
+  "batch_size": 32,
+  "device": "cpu",
+  "versions": {
+    "torch": "2.13.0+cpu",
+    "numpy": "2.3.0",
+    "python": "3.13.3",
+    "sklearn": "1.7.0"
+  },
+  "source_sha256": {
+    "__init__.py": "5cbdc886f1812bf1c18c6a169c34a1230fbfbe0e4904c152f28980b91e65299e",
+    "benchmark.py": "9530ff17c856851a214a3a77bdb63da4b9f5f0124003ed3f966384ca5c7fc599",
+    "data.py": "b00dff0ec1516dcf58ddf94ac7c9abc8f9764fe04d7f3cdfbb51cf7dc3e9ab74",
+    "linear.py": "304f7573bea73424fc6cf4b617907157e6dea7472cf9a3f8ede936d9136e0125",
+    "metrics.py": "c1c3131d8b5cd96f058eaac16b64d4da458e384025b535f6abdc8a454d0fd360",
+    "model.py": "a4ab2ef4534a0c239f5640bb41cf191e8ffd3a6f24b2964034723d87ef018c46",
+    "train.py": "5ed7574702da8acaefb8b57016e6041330bafa019f81c318bcf9d4f139390fae"
+  },
+  "validation_grid": [
+    null
+  ],
+  "history": [
+    {
+      "n": 10000,
+      "threshold": null,
+      "macro_f1": 0.0015013236411846973,
+      "micro_f1": 0.015,
+      "exact_match": 0.015,
+      "epoch": 1,
+      "train_loss": 4.610517114400864
+    }
+  ],
+  "validation": {
+    "n": 10000,
+    "threshold": null,
+    "macro_f1": 0.0015013236411846973,
+    "micro_f1": 0.015,
+    "exact_match": 0.015,
+    "epoch": 1,
+    "train_loss": 4.610517114400864
+  }
+}

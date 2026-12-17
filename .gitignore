@@ -15,3 +15,15 @@ runs/
 *.parquet
 .ipynb_checkpoints/
 .DS_Store
+
+# Per-run data and temporary state from paragraph retrieval
+/retrieval/cache/
+/retrieval/experiments/
+/retrieval/run/
+/retrieval/results/
+/retrieval/latest.txt
+/retrieval/budget.json
+**/tan-2026/
+**/tan-next-code/
+*.npy
+*.partial

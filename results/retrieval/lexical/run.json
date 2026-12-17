@@ -1,0 +1,53 @@
+{
+  "coverage": {
+    "train": {
+      "papers": 888,
+      "questions": 2593,
+      "partial": 247,
+      "scored": 2098,
+      "unmatched": 142,
+      "scored_papers": 823,
+      "no_evidence": 353
+    },
+    "validation": {
+      "papers": 281,
+      "questions": 1005,
+      "partial": 166,
+      "scored": 888,
+      "scored_papers": 276,
+      "unmatched": 39,
+      "no_evidence": 78
+    },
+    "test": {
+      "papers": 416,
+      "questions": 1451,
+      "partial": 288,
+      "scored": 1309,
+      "scored_papers": 408,
+      "no_evidence": 99,
+      "unmatched": 43
+    }
+  },
+  "python": "3.13.3",
+  "torch": "2.13.0+cpu",
+  "sklearn": "1.7.0",
+  "numpy": "2.3.0",
+  "epochs": 6,
+  "seeds": [
+    42,
+    73,
+    101,
+    151,
+    211
+  ],
+  "k": 3,
+  "parameters": {
+    "self": 12145,
+    "knn": 12145,
+    "local": 12145,
+    "section": 12145,
+    "dense": 8929,
+    "point": 385
+  },
+  "seconds": 466.06
+}
