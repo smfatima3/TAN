@@ -2,6 +2,8 @@
 
 ## Complete evidence sets
 
+The [directed transfer experiment](transfer/README.md) tests how learned transition weights and walk length affect complete evidence retrieval. It includes a matched two-by-two comparison, validation graph diagnostics and an [independent Colab run](../../notebooks/TAN_transfer.ipynb).
+
 [Hybrid TAN and controls](hybrid/README.md) and [CAGE, BEAR, ParaSet and SetCE](comparisons/README.md) evaluate full evidence coverage on QASPER and MuSiQue-Ans. See the [evidence notebook](../../notebooks/TAN_evidence_sets.ipynb) for the paired intervals and reproduction options. The QASPER complete-set outcome uses a subset of 217 eligible questions. Paragraph metrics cover all 888 validation questions.
 
 ## Earlier paragraph studies

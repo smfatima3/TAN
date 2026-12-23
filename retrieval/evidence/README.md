@@ -59,6 +59,12 @@ python retrieval/analyze_external.py --archive runs/external/external-runs/TAN-h
 
 To check a replacement report against the published H3 run digests, use `python tools/verify_evidence.py --comparison runs/paired.json`. This check requires the original H3 archives. Fresh runs have distinct file hashes, even if their scores agree.
 
+## Directed transfer study
+
+The [H5 notebook](../../notebooks/TAN_transfer.ipynb) and [protocol](../../results/retrieval/transfer/protocol.md) cover the 40 additional fits. The training code runs in place under `retrieval/`. For the hosted version, copy the shared modules listed in `h5_run.SOURCE` to the Space root, use `h5_app.py` as `app.py` and reuse the comparison environment. The CPU step verifies the original H3 validation populations and prepares the transfer graph. Each explicit GPU call resumes saved encoder blocks and fits. The app caps requests at five allocations of up to 115 seconds per session.
+
+Use `python tools/verify_transfer.py` to check the public H5 reports. Use `retrieval/verify_h5.py` for a CPU replay against regenerated data and the two H5 model archives.
+
 ## Hosted execution
 
-The three `*_app.py` snapshots target Gradio and Hugging Face Spaces. The original comparison app runs graph processing and model preparation as separate CPU jobs. GPU stages resume from saved blocks. The comparison requirements specify spaCy 3.7.5, and the runner checks the digest of the en_core_web_lg 3.7.1 model. Use the standalone supplemental command above for additional seeds. Queue times and resource limits depend on the host.
+The `*_app.py` snapshots target Gradio and Hugging Face Spaces. The original comparison app runs graph processing and model preparation as separate CPU jobs. GPU stages resume from saved blocks. The comparison requirements specify spaCy 3.7.5, and the runner checks the digest of the en_core_web_lg 3.7.1 model. Use the standalone supplemental command above for additional seeds. Queue times and resource limits depend on the host.

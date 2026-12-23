@@ -1,12 +1,12 @@
 # TAN · Topological Attention Networks
 
-**Do learned neighbors improve retrieval beyond a matched gate?** This repository contains experiments on paragraph evidence retrieval and text classification. The [retrieval results](results/retrieval/README.md) include five-seed comparisons, aggregate scores, timing trials and reproducibility checks.
+**Does learning how to transfer relevance between paragraphs improve evidence retrieval?** This repository contains experiments on paragraph retrieval and text classification. The [retrieval results](results/retrieval/README.md) include five-seed comparisons, aggregate scores, timing trials and reproducibility checks.
 
 ## Complete evidence retrieval
 
-The [QASPER and MuSiQue study](results/retrieval/comparisons/README.md) measures whether the first three or four paragraphs contain a full evidence set. It compares hybrid TAN with [matched controls](results/retrieval/hybrid/README.md) and independent implementations of CAGE, a BEAR retrieval proxy, ParaSet and SetCE.
+The [directed transfer study](results/retrieval/transfer/README.md) measures whether the first three or four paragraphs contain a full evidence set. On MuSiQue-Ans development questions, three learned transitions reached **47.61% Complete@4** against **42.75%** with equal weights. The paired gain was **4.87 points** (95% interval +3.68 to +6.09). A single learned transition reached 48.61%. Learning the weights helped on this benchmark. Taking more steps did not help overall.
 
-On MuSiQue development questions, relevance transfer improved complete retrieval from 41.55 to 43.20 points. Equal transfer scored 43.06. The small difference leaves the benefit of learning the transfer weights open. On QASPER, equal transfer reached 21.01 and the learned hybrid reached 19.63. Each estimate averages five seeds.
+On the 217 eligible QASPER validation questions, three learned transitions reached 20.65% Complete@3 against 19.45% for equal weights. The paired interval includes zero. All estimates average five seeds. The [earlier comparisons](results/retrieval/comparisons/README.md) include the [original hybrid](results/retrieval/hybrid/README.md), CAGE, a BEAR retrieval proxy, ParaSet and SetCE. The [paper summary](docs/evidence-retrieval.md) describes what the experiments support.
 
 ## Start here
 
@@ -14,6 +14,7 @@ Choose the notebook for the experiment you want to run. The default smoke profil
 
 | Study | Notebook | Full development workload |
 |---|---|---|
+| [Learned evidence transfer](notebooks/TAN_transfer.ipynb) | [Open in Colab](https://colab.research.google.com/github/smfatima3/TAN/blob/main/notebooks/TAN_transfer.ipynb) | CPU results by default. Set `RERUN = True` to fit four transfer rules across two datasets and five seeds (40 fits) and replay every checkpoint. |
 | [Evidence sets](notebooks/TAN_evidence_sets.ipynb) | [Open in Colab](https://colab.research.google.com/github/smfatima3/TAN/blob/main/notebooks/TAN_evidence_sets.ipynb) | CPU results and verification by default. Optional GPU runs cover seven TAN variants, matched seeds, external controls and set selection. |
 | [Paragraph retrieval](notebooks/TAN_retrieval.ipynb) | [Open in Colab](https://colab.research.google.com/github/smfatima3/TAN/blob/main/notebooks/TAN_retrieval.ipynb) | 72 fits with MiniLM, heading and body controls. Set `RECENT = "all"` to include Ettin. |
 | [Adaptive routing and efficiency](notebooks/TAN_routing.ipynb) | [Open in Colab](https://colab.research.google.com/github/smfatima3/TAN/blob/main/notebooks/TAN_routing.ipynb) | 30 additional seeded runs with UltraBERT and an independent HQDR implementation. No previous training is required. |
@@ -24,6 +25,7 @@ The evidence notebook pins the study revision and includes [local commands](retr
 ```sh
 python tools/verify_results.py
 python tools/verify_evidence.py
+python tools/verify_transfer.py
 ```
 
 ## Paragraph retrieval findings
