@@ -47,7 +47,14 @@ python retrieval/h5_run.py --work runs/h5
 python retrieval/verify_h5.py --work runs/h5 --runs runs/h5 --out runs/h5/audit.json
 ```
 
-The runner writes one archive for each dataset. To score against the earlier experiments, place the four matching reference archives in the same directory and run the command below. The [prior study](../../../retrieval/evidence/README.md) explains how to generate them. For regenerated references, pass `--reference` with the corresponding aggregate JSON produced by `analyze_repeats.py`. Recomputed predictions can vary slightly with hardware and software.
+The runner writes one archive for each dataset. To score the 40 new fits alone and check validation graph coverage, run
+
+```sh
+python retrieval/analyze_h5.py --h5-only --runs runs/h5 --out runs/h5/standalone.json
+python retrieval/h5_paths.py --work runs/h5 --out runs/h5/paths.json
+```
+
+To score against the earlier experiments, place the four matching reference archives in the same directory and run the command below. The [prior study](../../../retrieval/evidence/README.md) explains how to generate them. For regenerated references, pass `--reference` with the corresponding aggregate JSON produced by `analyze_repeats.py`. Recomputed predictions can vary slightly with hardware and software.
 
 ```sh
 python retrieval/analyze_h5.py --runs runs/h5 --out runs/h5/analysis.json

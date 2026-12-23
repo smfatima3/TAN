@@ -6,6 +6,7 @@ python retrieval/analyze_h5.py --runs runs/archives --out runs/h5.json
 The archive directory must contain TAN-h3-{qasper,musique}.zip,
 TAN-h4-{complete,repeats}.zip and TAN-h5-{qasper,musique}.zip. For fresh
 reference runs pass --reference with the output of analyze_repeats.py.
+Use --h5-only to score the two new archives without the older runs.
 """
 import argparse
 import hashlib
@@ -118,7 +119,7 @@ def _predictions(archive, mode, seed, scorer):
 
 def _effects(values):
     """Paired contrasts and the two-by-two interaction for every seed and question."""
-    contrasts = {arm: values[ANCHOR] - values[arm] for arm in ARMS if arm != ANCHOR}
+    contrasts = {arm: values[ANCHOR] - values[arm] for arm in values if arm != ANCHOR}
     w1 = values["learned1"] - values["equal1"]
     w3 = contrasts["equal3"]
     factors = dict(weighting=(w3 + w1)/2,
@@ -137,7 +138,7 @@ def _summary(values, clusters, lengths, musique=False):
     if eligible.all():
         masks = [(eligible, list(range(len(FIELDS))))]
     means, by_seed = {}, {}
-    for name in ARMS:
+    for name in values:
         rows = np.nanmean(values[name], axis=1)
         means[name] = dict(zip(FIELDS, rows.mean(axis=0).tolist()))
         by_seed[name] = {str(s): dict(zip(FIELDS, row.tolist()))
@@ -171,9 +172,16 @@ def _summary(values, clusters, lengths, musique=False):
 
 
 def _dataset(runs, ds, reference, main, extra):
-    labels, scorer, values = _references(runs, reference, ds, main, extra)
     path = runs/f"TAN-h5-{ds}.zip"
-    old = reference["results"][ds]
+    if reference is None:
+        old = h4.POOLS[ds]
+        with ZipFile(path) as archive:
+            labels = json.loads(archive.read("labels.json"))
+        scorer = h4.Scorer(labels, h4.BUDGET[ds])
+        values = {}
+    else:
+        labels, scorer, values = _references(runs, reference, ds, main, extra)
+        old = reference["results"][ds]
     with ZipFile(path) as archive:
         manifest = _grid(archive, ds, old["labels_sha256"])
         for mode in MODES:
@@ -182,9 +190,10 @@ def _dataset(runs, ds, reference, main, extra):
                 values[name] = np.stack([r[name] for r in rows])
     clusters = np.array([str(r["cluster"]) for r in labels])
     result = _summary(values, clusters, scorer.n, ds == "musique")
-    _require(result["counts"] == old["counts"], "Different reference counts for " + ds)
+    if reference is not None:
+        _require(result["counts"] == old["counts"], "Different reference counts for " + ds)
     result.update(budget=scorer.k, run_sha256=_digest(path), manifest_sha256=manifest,
-                  archived_run_sha256=old["run_sha256"], labels_sha256=old["labels_sha256"],
+                  archived_run_sha256=old.get("run_sha256"), labels_sha256=old["labels_sha256"],
                   by_hop={})
 
     def subset(mask):
@@ -204,11 +213,15 @@ def _dataset(runs, ds, reference, main, extra):
 
 def analyze(runs, reference=REFERENCE):
     runs = Path(runs)
-    raw = Path(reference).read_bytes()
-    previous = json.loads(raw)
-    digests = _check_inputs(runs, previous)
-    with ZipFile(runs/"TAN-h4-complete.zip") as main, ZipFile(runs/"TAN-h4-repeats.zip") as extra:
-        results = {ds: _dataset(runs, ds, previous, main, extra) for ds in h4.BUDGET}
+    if reference is None:
+        digests = {}
+        results = {ds: _dataset(runs, ds, None, None, None) for ds in h4.BUDGET}
+    else:
+        raw = Path(reference).read_bytes()
+        previous = json.loads(raw)
+        digests = _check_inputs(runs, previous)
+        with ZipFile(runs/"TAN-h4-complete.zip") as main, ZipFile(runs/"TAN-h4-repeats.zip") as extra:
+            results = {ds: _dataset(runs, ds, previous, main, extra) for ds in h4.BUDGET}
     for ds, result in results.items():
         digests[f"TAN-h5-{ds}.zip"] = result["run_sha256"]
     bootstrap = dict(draws=REPEATS, seed=RNG_SEED, confidence=.95, exploratory=True,
@@ -219,21 +232,24 @@ def analyze(runs, reference=REFERENCE):
                      units="better/tied/worse count question-seed pairs. wins counts seeds.",
                      caveat="Subgroup intervals use within-group draws. No multiplicity correction.")
     return dict(complete=True, anchor=ANCHOR, modes=list(MODES), seeds=list(SEEDS),
-                frozen=FROZEN, reference_arms=REFERENCE_ARMS, factorial_definitions=FACTORS,
-                archive_sha256=digests, reference_sha256=_sha(raw), bootstrap=bootstrap,
+                frozen=FROZEN, reference_arms=REFERENCE_ARMS if reference else {},
+                factorial_definitions=FACTORS, archive_sha256=digests,
+                reference_sha256=_sha(raw) if reference else None, bootstrap=bootstrap,
                 results=results)
 
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--runs", type=Path, required=True)
-    cli.add_argument("--reference", type=Path, default=REFERENCE)
+    group = cli.add_mutually_exclusive_group()
+    group.add_argument("--reference", type=Path, default=REFERENCE)
+    group.add_argument("--h5-only", action="store_true")
     cli.add_argument("--out", type=Path, required=True)
     args = cli.parse_args()
     if args.out.suffix.lower() != ".json" or args.out.resolve() == args.reference.resolve():
         cli.error("Choose a separate JSON output")
     try:
-        report = analyze(args.runs, args.reference)
+        report = analyze(args.runs, None if args.h5_only else args.reference)
         args.out.write_bytes((json.dumps(report, indent=2, allow_nan=False) + "\n").encode())
         for ds, result in report["results"].items():
             print(ds, "Complete", {k: round(v["complete"], 2) for k, v in result["means"].items()})

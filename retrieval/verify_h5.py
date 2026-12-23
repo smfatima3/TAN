@@ -4,6 +4,7 @@ Use a freshly prepared cache from h5_run.py --prepare-only. All model weights
 are loaded using safetensors. No archived Python is executed.
 """
 import argparse
+import hashlib
 from io import BytesIO
 from pathlib import Path
 import itertools
@@ -173,6 +174,7 @@ def verify(path, ds, work):
                 learned_counts[str(seed)] = int(moved.sum())
             print(ds, name, "verified", flush=True)
     return dict(dataset=ds, sha256=data.sha(path), manifest=meta, verified_checkpoints=20,
+                edges_sha256=hashlib.sha256(fixed.astype("<i4").tobytes()).hexdigest(),
                 maximum_error=maximum, minimum_encoder_cosine=cosine, encoder_samples=16,
                 nonuniform_rows=learned_counts, candidates=int(length.sum()))
 

@@ -1,0 +1,53 @@
+{
+  "seed": 9021,
+  "draws": 512,
+  "results": {
+    "qasper": {
+      "counts": {
+        "all": {
+          "queries": 217,
+          "original": 137,
+          "extended": 166,
+          "random_mean": 151.990234375,
+          "random_sd": 3.4513536219330145
+        }
+      },
+      "labels_sha256": "fbeef612f2cb849fbff61657e986ef57905425f60aeae19a74bc5a91ebb2b550",
+      "edges_sha256": "b900f6a2545ab36f877c01377bef771a225cc011bc9a2e382aa1d3394b1179bc"
+    },
+    "musique": {
+      "counts": {
+        "all": {
+          "queries": 2417,
+          "original": 1235,
+          "extended": 2070,
+          "random_mean": 1721.62890625,
+          "random_sd": 15.760281779712239
+        },
+        "2": {
+          "queries": 1252,
+          "original": 848,
+          "extended": 1150,
+          "random_mean": 985.431640625,
+          "random_sd": 9.941866978852397
+        },
+        "3": {
+          "queries": 760,
+          "original": 273,
+          "extended": 597,
+          "random_mean": 473.802734375,
+          "random_sd": 9.818218236437161
+        },
+        "4": {
+          "queries": 405,
+          "original": 114,
+          "extended": 323,
+          "random_mean": 262.39453125,
+          "random_sd": 8.2019882902206
+        }
+      },
+      "labels_sha256": "ab00d3584c19899406e80f292f63f56c37a8d32c152ada7aa8fc75c354c96045",
+      "edges_sha256": "18c27b48735f473597fa7e1651e677f5de6b46b30bf4a6ea782d8e12e071723c"
+    }
+  }
+}

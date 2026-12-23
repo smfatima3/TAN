@@ -160,6 +160,13 @@ class AnalysisTests(unittest.TestCase):
                     patch.object(h5.h4, "_predictions", return_value=_scores()[1]), \
                     patch.object(h5, "_repeat_scores", return_value=_scores()[1]):
                 result = h5.analyze(p, ref)
+                standalone = h5.analyze(p, None)
+                self.assertEqual(len(standalone["archive_sha256"]), 2)
+                for ds in h5.h4.BUDGET:
+                    self.assertEqual(standalone["results"][ds]["factorial"],
+                                     result["results"][ds]["factorial"])
+                    self.assertEqual(set(standalone["results"][ds]["means"]),
+                                     set(h5.MODES) | set(h5.FROZEN))
                 self.assertEqual(len(result["archive_sha256"]), 6)
                 q, m = result["results"]["qasper"], result["results"]["musique"]
                 self.assertEqual(q["means"]["learned3"]["complete"], 80)
