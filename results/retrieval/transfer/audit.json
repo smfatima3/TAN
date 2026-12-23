@@ -1,0 +1,1400 @@
+{
+  "datasets": [
+    {
+      "dataset": "qasper",
+      "sha256": "90b26c3e0cc86d04464d01a7d1ea03d3456d2d828bfbc3d457d741b151693134",
+      "manifest": {
+        "dataset": "qasper",
+        "budget": 3,
+        "modes": [
+          "learned3",
+          "equal3",
+          "learned1",
+          "equal1"
+        ],
+        "seeds": [
+          42,
+          73,
+          101,
+          151,
+          211
+        ],
+        "fits": [
+          {
+            "mode": "learned3",
+            "seed": 42,
+            "epochs": 6,
+            "losses": [
+              5.020426354712821,
+              4.33605060995591,
+              3.9625754997318876,
+              3.6307374210557675,
+              3.3564560183806007,
+              3.136391755168613
+            ],
+            "parameters": 29505,
+            "sender_delta_l2": 4.070199012756348,
+            "fit_seconds": 6.84449703500286,
+            "eval_seconds": 0.17337060799764004,
+            "weights_sha256": "c0176eeabe31562cba836a1b3ed633fece59cb265b97a2bc5d9a65cdc5f1c9fe",
+            "predictions_sha256": "2978d4636e098f87388c11c981bcb85ffd35aeab45a39b6cfcc7e10b5e23fdf3"
+          },
+          {
+            "mode": "equal3",
+            "seed": 42,
+            "epochs": 6,
+            "losses": [
+              5.037491528390134,
+              4.355510642576263,
+              3.96812533514061,
+              3.637815870025024,
+              3.3574530616956624,
+              3.137145821541349
+            ],
+            "parameters": 29505,
+            "sender_delta_l2": 4.0883073806762695,
+            "fit_seconds": 5.118835912002396,
+            "eval_seconds": 0.1436839769994549,
+            "weights_sha256": "0ed2f65071cc8d1d9e906efc4e282518637cf5111a4ac6e3c2edf49fab2b0f4b",
+            "predictions_sha256": "4097b9be30fee0d716b1887b7eef2851df4e12d2efa5b5800c41578b38dbfa8b"
+          },
+          {
+            "mode": "learned1",
+            "seed": 42,
+            "epochs": 6,
+            "losses": [
+              5.015047347920639,
+              4.346885892069828,
+              3.9754979630898473,
+              3.6504706863679695,
+              3.3775563780981885,
+              3.1691352255123926
+            ],
+            "parameters": 29505,
+            "sender_delta_l2": 4.229384422302246,
+            "fit_seconds": 4.550680285999988,
+            "eval_seconds": 0.15195574600147665,
+            "weights_sha256": "dbf3ad080bf53d6bf7f30a30be055b35537ec8d9b45cda096e51a2cf9a13ba94",
+            "predictions_sha256": "b9685c7e3ca8adb89adb7e63c66c68c57308b8dd9362270094fe4c27851c92df"
+          },
+          {
+            "mode": "equal1",
+            "seed": 42,
+            "epochs": 6,
+            "losses": [
+              5.030865053771449,
+              4.353908949743803,
+              3.9689175703050523,
+              3.6391571306750476,
+              3.360114171234509,
+              3.1372810414680647
+            ],
+            "parameters": 29505,
+            "sender_delta_l2": 4.080719947814941,
+            "fit_seconds": 4.8393990009972185,
+            "eval_seconds": 0.1542579820015817,
+            "weights_sha256": "ac161937a8c18b86867d39efb4be7340d2ae73b9dccf523ee37a93a7692c91b1",
+            "predictions_sha256": "88c394c3d9a768f80fe8c87e0e769b13ad459df3135a4fa293f908383e785d25"
+          },
+          {
+            "mode": "learned3",
+            "seed": 73,
+            "epochs": 6,
+            "losses": [
+              5.1236128902526215,
+              4.350296413250715,
+              3.9432416103133936,
+              3.6411100229385127,
+              3.355466422634652,
+              3.145317201278003
+            ],
+            "parameters": 29505,
+            "sender_delta_l2": 4.044437408447266,
+            "fit_seconds": 5.093500374001451,
+            "eval_seconds": 0.15755173900106456,
+            "weights_sha256": "bf1d165f68a30cc2c40e62c7b5ecbbd08a726fd0f26bc8ba598df8e23f26e97a",
+            "predictions_sha256": "d40968470d6ce8eb1cccefb542486560888fbc352a1c0328826b0d37f6b31945"
+          },
+          {
+            "mode": "equal3",
+            "seed": 73,
+            "epochs": 6,
+            "losses": [
+              5.125084716098665,
+              4.370813069739037,
+              3.956965152824118,
+              3.640439741718303,
+              3.359573058791111,
+              3.147848211093899
+            ],
+            "parameters": 29505,
+            "sender_delta_l2": 3.979511022567749,
+            "fit_seconds": 4.913133554000524,
+            "eval_seconds": 0.1425830929983931,
+            "weights_sha256": "391cf922609bdcfbc9361e14b1a5f628b0c9923f21e189a08fe2a3553b564e14",
+            "predictions_sha256": "6653ded44f7c218e74137968d35679f0139d8ad6d6b97931beba39f9f7b8c08b"
+          },
+          {
+            "mode": "learned1",
+            "seed": 73,
+            "epochs": 6,
+            "losses": [
+              5.118490824594852,
+              4.366219316015252,
+              3.9763618811070067,
+              3.6648882492254526,
+              3.386289583829838,
+              3.189345135247855
+            ],
+            "parameters": 29505,
+            "sender_delta_l2": 4.142541885375977,
+            "fit_seconds": 4.619360255001084,
+            "eval_seconds": 0.15287595400150167,
+            "weights_sha256": "7226964763d0f46e4c6ce86450276ff25ff844247b82ebd49b985e5a7c436beb",
+            "predictions_sha256": "21b78725476e90a2ec285f9886140b00c5f9219827b8d6267f84128db3e2cd13"
+          },
+          {
+            "mode": "equal1",
+            "seed": 73,
+            "epochs": 6,
+            "losses": [
+              5.124178905505243,
+              4.383992008758342,
+              3.9784411493088654,
+              3.6493777556005718,
+              3.3672414948760725,
+              3.1569954551209487
+            ],
+            "parameters": 29505,
+            "sender_delta_l2": 3.9901912212371826,
+            "fit_seconds": 4.47802020099698,
+            "eval_seconds": 0.15845654800068587,
+            "weights_sha256": "a90b7200412a9123b6cd0cc86c582095c1713e62ac875514c94039e93e17a45a",
+            "predictions_sha256": "80be9f7bd07f0b26ccfdf42d9538eb16d5aab5b352d7eebe6627fd9239d4d7fa"
+          },
+          {
+            "mode": "learned3",
+            "seed": 101,
+            "epochs": 6,
+            "losses": [
+              5.0559931519602,
+              4.3591096803503335,
+              3.9815830925285987,
+              3.6703219491033128,
+              3.422311148266206,
+              3.1765429966783842
+            ],
+            "parameters": 29505,
+            "sender_delta_l2": 4.355101585388184,
+            "fit_seconds": 5.0286791430007725,
+            "eval_seconds": 0.15402190500026336,
+            "weights_sha256": "e9e30bf1df7742f71c678d736403ad02de5dd680739eabc59f918612fb2f5c11",
+            "predictions_sha256": "61bb2e799a4f74cba59e50eeafdd2b96c9b6bd14a5ce30eded58bd71088feaaa"
+          },
+          {
+            "mode": "equal3",
+            "seed": 101,
+            "epochs": 6,
+            "losses": [
+              5.066602214162297,
+              4.37490876727836,
+              3.997696839251668,
+              3.67875073544745,
+              3.416987532769304,
+              3.1631422597414205
+            ],
+            "parameters": 29505,
+            "sender_delta_l2": 4.083830833435059,
+            "fit_seconds": 5.102339114000642,
+            "eval_seconds": 0.1595110519992886,
+            "weights_sha256": "cfccc8e10c24d4a64c7068550b070cd2dbdb3612a9f61d6734f475f0e7ae9236",
+            "predictions_sha256": "e01f25df2ecfaa1308cc8e8bc0a2a4639a5e39a4aad9bb067a4b4d8541b79805"
+          },
+          {
+            "mode": "learned1",
+            "seed": 101,
+            "epochs": 6,
+            "losses": [
+              5.045917987368923,
+              4.370046435593422,
+              3.997465499136082,
+              3.689848544372617,
+              3.4381330433746427,
+              3.1808677069679456
+            ],
+            "parameters": 29505,
+            "sender_delta_l2": 4.468467712402344,
+            "fit_seconds": 4.818438222999248,
+            "eval_seconds": 0.15025553699888405,
+            "weights_sha256": "502b333a36f96cc5637d21eee02a02302313f6f4ccea646bc73a578fa1713eb0",
+            "predictions_sha256": "192400fa10f75f49c82f316780b70cda33aafcd0cc421d963876d2112834f466"
+          },
+          {
+            "mode": "equal1",
+            "seed": 101,
+            "epochs": 6,
+            "losses": [
+              5.055513714698522,
+              4.37428456789204,
+              4.000467800434938,
+              3.6821896504855816,
+              3.4160435533841755,
+              3.15537002316194
+            ],
+            "parameters": 29505,
+            "sender_delta_l2": 4.104344367980957,
+            "fit_seconds": 4.7920707119992585,
+            "eval_seconds": 0.14730932000020402,
+            "weights_sha256": "143189bbed8cf16003327cd64696b60fd2c0506ef7db4437ef616bda7f4ae6e8",
+            "predictions_sha256": "fe9d0a437beeddbb992d0cb8fdc66a0124fd5660b22817bdd3ff34db0ef16136"
+          },
+          {
+            "mode": "learned3",
+            "seed": 151,
+            "epochs": 6,
+            "losses": [
+              5.078443849052669,
+              4.357600616658723,
+              3.979512668315062,
+              3.6635993542957577,
+              3.353389481798141,
+              3.081638390729266
+            ],
+            "parameters": 29505,
+            "sender_delta_l2": 4.2945027351379395,
+            "fit_seconds": 4.915225847002148,
+            "eval_seconds": 0.1462068749970058,
+            "weights_sha256": "d6f0d71c92ce97f1d2e247b1207a07d33039f75bc51f1a3e31cc992dc28d5b37",
+            "predictions_sha256": "8e51875b79108acf8a33c92762239ec6ed6be1b38061b6be602a9c5b2d963f82"
+          },
+          {
+            "mode": "equal3",
+            "seed": 151,
+            "epochs": 6,
+            "losses": [
+              5.094059074118208,
+              4.374562920787655,
+              3.990994027049571,
+              3.665364893648713,
+              3.3648422139388705,
+              3.0900404123719016
+            ],
+            "parameters": 29505,
+            "sender_delta_l2": 3.9992079734802246,
+            "fit_seconds": 4.964790048001305,
+            "eval_seconds": 0.15584815699912724,
+            "weights_sha256": "c1a466d082acab2ba58d9411da3cfc4d5994eb3ed7002a8e4393d0d041652595",
+            "predictions_sha256": "cb01be2d17e15bf2d4c278a7fdbc32224fa1d1e3e7de50474e419a7c8ad51fc3"
+          },
+          {
+            "mode": "learned1",
+            "seed": 151,
+            "epochs": 6,
+            "losses": [
+              5.0693615385188275,
+              4.365834369786701,
+              3.9972956014656815,
+              3.694014528345448,
+              3.36961773489633,
+              3.089157875431959
+            ],
+            "parameters": 29505,
+            "sender_delta_l2": 4.268507957458496,
+            "fit_seconds": 4.427474259999144,
+            "eval_seconds": 0.1477152190018387,
+            "weights_sha256": "eabf437689b2fc7a64e7b980065b0a36d9ebbf8c69ab73c9856f432f516cc175",
+            "predictions_sha256": "6b769d3c08cf56811a882e1b8dc63885a893f12efbb883d8513640cc21e40ef9"
+          },
+          {
+            "mode": "equal1",
+            "seed": 151,
+            "epochs": 6,
+            "losses": [
+              5.082666155266921,
+              4.374050434938036,
+              3.9968957600989037,
+              3.675320198924571,
+              3.377368559714609,
+              3.089461363873332
+            ],
+            "parameters": 29505,
+            "sender_delta_l2": 3.9957122802734375,
+            "fit_seconds": 7.069977887997084,
+            "eval_seconds": 0.18497624900192022,
+            "weights_sha256": "6e484cd4401aa50665d04dcf690b9ec84e3df850c666423f4a63be82fb038ace",
+            "predictions_sha256": "b96a9eb3f77e4ed4d011d5063040fcf513e6c10e66c61ad7b2c3a02cb7e518f7"
+          },
+          {
+            "mode": "learned3",
+            "seed": 211,
+            "epochs": 6,
+            "losses": [
+              5.131614372318875,
+              4.339465320394424,
+              3.98495404849857,
+              3.673199038146449,
+              3.3872936092409436,
+              3.1159411958561725
+            ],
+            "parameters": 29505,
+            "sender_delta_l2": 4.12794303894043,
+            "fit_seconds": 5.0382931790009025,
+            "eval_seconds": 0.18317957899853354,
+            "weights_sha256": "7f068a46f266728878a3cb6a74cb865a8d1907780d806afd2263c65c44115e4b",
+            "predictions_sha256": "0219100e9de6380f78dec10edc010e496c6c7fe48e09ac377b7e62cbace37335"
+          },
+          {
+            "mode": "equal3",
+            "seed": 211,
+            "epochs": 6,
+            "losses": [
+              5.142763383281697,
+              4.353019430707817,
+              3.9901929478968063,
+              3.6719047902764537,
+              3.3938262910361057,
+              3.1115296748391326
+            ],
+            "parameters": 29505,
+            "sender_delta_l2": 3.8140029907226562,
+            "fit_seconds": 4.921494599999278,
+            "eval_seconds": 0.14866873299979488,
+            "weights_sha256": "908d13cdb0e9f364fa9fd1f9ccb65f9c3a8115ceea69c8fbf65f3589658ed482",
+            "predictions_sha256": "c9d38f4780588c978da449951bd58749d28686035344998e27d970173c7e6b30"
+          },
+          {
+            "mode": "learned1",
+            "seed": 211,
+            "epochs": 6,
+            "losses": [
+              5.118215730010725,
+              4.349903088506911,
+              4.002251958710676,
+              3.7053955776334604,
+              3.4161664382745474,
+              3.148294367031101
+            ],
+            "parameters": 29505,
+            "sender_delta_l2": 4.193614959716797,
+            "fit_seconds": 4.508123990999593,
+            "eval_seconds": 0.16588475700336858,
+            "weights_sha256": "80ed8adf8393dc1164426c95c858bf8856625bbab2c3fc68ace1073c75aa9388",
+            "predictions_sha256": "4b5e94d950c9be9764a1cf14d1fd4403b4162ef237e9965c074d40912b912a54"
+          },
+          {
+            "mode": "equal1",
+            "seed": 211,
+            "epochs": 6,
+            "losses": [
+              5.128018592856292,
+              4.351242254528122,
+              3.9988116472533366,
+              3.6846073176090326,
+              3.4168781465979503,
+              3.1509284791319114
+            ],
+            "parameters": 29505,
+            "sender_delta_l2": 3.81693959236145,
+            "fit_seconds": 4.600903153001127,
+            "eval_seconds": 0.1481233060003433,
+            "weights_sha256": "111afdca7b6efb3134c0c4647a15f08779e64310d572b7cc281545e7a2a44066",
+            "predictions_sha256": "3042c37142f91797407e94704aed6209a764d93325ded647a12b220f7342adbd"
+          }
+        ],
+        "data": {
+          "train": {
+            "questions": 2098,
+            "candidates": 113009,
+            "input_sha256": "f495645cb53a98b884f56ba02417b243fc32a14fdc20b344798f7f35336b52c4",
+            "labels_sha256": "e6f15f4b866baeae47272e47d825a54cffa8e10ecf6dda9bf1b32989169d9a54"
+          },
+          "validation": {
+            "questions": 888,
+            "candidates": 40973,
+            "input_sha256": "d836661a754c70201adc8b3123a8f37c41738be1b2f588578a5b8fe6a39b73f8",
+            "labels_sha256": "fbeef612f2cb849fbff61657e986ef57905425f60aeae19a74bc5a91ebb2b550"
+          },
+          "texts": 59246
+        },
+        "encoder": "sentence-transformers/all-MiniLM-L6-v2",
+        "encoder_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+        "token_limit": 256,
+        "data_revision": "06806e4608976fc2fac0a090ac425d5b2b29caf4",
+        "source": {
+          "bridge_run.py": "2c86a7066c2d9c80fe8d5b9ba133fa22d0d38783f60859894d9b70b0d2b315e4",
+          "bridge_model.py": "b7360500870d34b2cd6944028ee17a62e5ad3d0aee112098455dd2154ae223cb",
+          "bridge_data.py": "e7d59e8c3a80c8693603674711ed19e2f794bc077bce79725148757bd56674e2",
+          "bridge_report.py": "5ed09ea1b82991f59acd24e9c51f10049d150f039595911d5a869a01136e8608",
+          "data.py": "65ba09b14c8548bba3d19976c31086d7ab1cd03271b1783221850d434e94eee5",
+          "contextual.py": "ea62e1c2cd2bd8039daaeb6887ed9a67192e2d4c0b5a74df9b39578d710bf57b",
+          "bridge_encoder.py": "0cc174801b8dc7a8f4874961eb75f82c21f61f4ee71ee18ad8af5f11f488db6a",
+          "v2_model.py": "818e0d9d553cf3520e579f9bfb997ae0a711f67822409981002a7c28302afc1a",
+          "v2_sets.py": "883abe9b81874818bc053d2fe6a78bff08aef30915d1165e4bd3bc0258e2c8ee",
+          "h3_musique.py": "c404303ff6194b740ad436386ef7994267f9df521d6edd3a1e002f7bb7be5414",
+          "h3_sets.py": "2af574dd4409b63d81cc2973acc342952965ecb9ee1db0a35fda126938206a81",
+          "h3_model.py": "924625462bea2e1aca3a1fc26803d30f2c723b6e5fb30f4c48c08f30372fb418",
+          "h3_run.py": "4f2472eea0dd91f72b0a59979449e484639484c3a2216721439e1cc526588398",
+          "h5_model.py": "9d3320511a57156afcdda57c8cdd499f017d79c0f4ec37fc52da5cb8503c0a33",
+          "h5_data.py": "a305aecb303f5f74be6064f091925bdcf3ef457ec368797d87dd28c46d1d6f0e",
+          "h5_links.py": "738504344533eaa2ee1d04c02f683fe7cd4026a531f45afba4df330111405c40",
+          "h5_run.py": "5d87b8f8c4e4c5319a5e36673784e6e5e7efb2c7c5f8408a968aed784509faa3"
+        },
+        "gpu_calls": [
+          {
+            "hardware": "NVIDIA RTX PRO 6000 Blackwell Server Edition MIG 2g.48gb",
+            "jobs": [
+              [
+                "qasper",
+                "learned3",
+                42
+              ],
+              [
+                "qasper",
+                "equal3",
+                42
+              ],
+              [
+                "qasper",
+                "learned1",
+                42
+              ],
+              [
+                "qasper",
+                "equal1",
+                42
+              ],
+              [
+                "musique",
+                "learned3",
+                42
+              ],
+              [
+                "musique",
+                "equal3",
+                42
+              ],
+              [
+                "musique",
+                "learned1",
+                42
+              ],
+              [
+                "musique",
+                "equal1",
+                42
+              ],
+              [
+                "qasper",
+                "learned3",
+                73
+              ],
+              [
+                "qasper",
+                "equal3",
+                73
+              ],
+              [
+                "qasper",
+                "learned1",
+                73
+              ],
+              [
+                "qasper",
+                "equal1",
+                73
+              ]
+            ],
+            "remaining_blocks": 0,
+            "seconds": 95.09506765299739
+          },
+          {
+            "hardware": "NVIDIA RTX PRO 6000 Blackwell Server Edition MIG 2g.48gb",
+            "jobs": [
+              [
+                "musique",
+                "learned3",
+                73
+              ],
+              [
+                "musique",
+                "equal3",
+                73
+              ],
+              [
+                "musique",
+                "learned1",
+                73
+              ],
+              [
+                "musique",
+                "equal1",
+                73
+              ],
+              [
+                "qasper",
+                "learned3",
+                101
+              ],
+              [
+                "qasper",
+                "equal3",
+                101
+              ],
+              [
+                "qasper",
+                "learned1",
+                101
+              ],
+              [
+                "qasper",
+                "equal1",
+                101
+              ],
+              [
+                "musique",
+                "learned3",
+                101
+              ],
+              [
+                "musique",
+                "equal3",
+                101
+              ],
+              [
+                "musique",
+                "learned1",
+                101
+              ],
+              [
+                "musique",
+                "equal1",
+                101
+              ],
+              [
+                "qasper",
+                "learned3",
+                151
+              ],
+              [
+                "qasper",
+                "equal3",
+                151
+              ],
+              [
+                "qasper",
+                "learned1",
+                151
+              ]
+            ],
+            "remaining_blocks": 0,
+            "seconds": 93.89652584799842
+          },
+          {
+            "hardware": "NVIDIA RTX PRO 6000 Blackwell Server Edition MIG 2g.48gb",
+            "jobs": [
+              [
+                "qasper",
+                "equal1",
+                151
+              ],
+              [
+                "musique",
+                "learned3",
+                151
+              ],
+              [
+                "musique",
+                "equal3",
+                151
+              ],
+              [
+                "musique",
+                "learned1",
+                151
+              ],
+              [
+                "musique",
+                "equal1",
+                151
+              ],
+              [
+                "qasper",
+                "learned3",
+                211
+              ],
+              [
+                "qasper",
+                "equal3",
+                211
+              ],
+              [
+                "qasper",
+                "learned1",
+                211
+              ],
+              [
+                "qasper",
+                "equal1",
+                211
+              ],
+              [
+                "musique",
+                "learned3",
+                211
+              ],
+              [
+                "musique",
+                "equal3",
+                211
+              ],
+              [
+                "musique",
+                "learned1",
+                211
+              ],
+              [
+                "musique",
+                "equal1",
+                211
+              ]
+            ],
+            "remaining_blocks": 0,
+            "seconds": 85.10950258199955
+          }
+        ],
+        "torch": "2.9.1+cu128",
+        "numpy": "1.26.4",
+        "weights": [
+          0.5,
+          0.3,
+          0.2
+        ],
+        "gain": 1.0,
+        "batch_size": 32,
+        "lr": 0.002,
+        "pair_weight": 0.25,
+        "diversity_weight": 0.15,
+        "set_weight": 0.15,
+        "edge_weight": 0.25,
+        "four_support_weight": 0.0,
+        "embeddings_sha256": "2891e977e2979e0cffa429616f9e0f6bae65e2b5e0bbf918e13239a5d5749d50"
+      },
+      "verified_checkpoints": 20,
+      "edges_sha256": "b900f6a2545ab36f877c01377bef771a225cc011bc9a2e382aa1d3394b1179bc",
+      "maximum_error": {
+        "mass": 1.1875200967015331e-07,
+        "propagation": 1.7640686253983517e-05,
+        "replay": 2.193450927734375e-05
+      },
+      "minimum_encoder_cosine": 0.9999998807907104,
+      "encoder_samples": 16,
+      "nonuniform_rows": {
+        "42": 40973,
+        "73": 40973,
+        "101": 40973,
+        "151": 40973,
+        "211": 40973
+      },
+      "candidates": 40973
+    },
+    {
+      "dataset": "musique",
+      "sha256": "33acb19a83b835a99b7275d1e07b33df33fa56ca745560adde1d7e4cd6af7d6d",
+      "manifest": {
+        "dataset": "musique",
+        "budget": 4,
+        "modes": [
+          "learned3",
+          "equal3",
+          "learned1",
+          "equal1"
+        ],
+        "seeds": [
+          42,
+          73,
+          101,
+          151,
+          211
+        ],
+        "fits": [
+          {
+            "mode": "learned3",
+            "seed": 42,
+            "epochs": 6,
+            "losses": [
+              3.5976719235881234,
+              2.832664658880028,
+              2.644474629162905,
+              2.510592798613201,
+              2.4071894356881334,
+              2.323411952051359
+            ],
+            "parameters": 29505,
+            "sender_delta_l2": 6.2772650718688965,
+            "fit_seconds": 6.491489454001567,
+            "eval_seconds": 0.07019687299907673,
+            "weights_sha256": "8e20769c1b974bb3a6dd440958486b2a7eae1e17fe584b912433e798635a7cdb",
+            "predictions_sha256": "7bc75571d4d1978728a03abcea71e26263235f58dc0eb170613ef782a70ae57e"
+          },
+          {
+            "mode": "equal3",
+            "seed": 42,
+            "epochs": 6,
+            "losses": [
+              3.6449430735279367,
+              2.9871925233849934,
+              2.79260864931287,
+              2.6463552638178354,
+              2.519127655105828,
+              2.419246735191594
+            ],
+            "parameters": 29505,
+            "sender_delta_l2": 6.0745954513549805,
+            "fit_seconds": 6.156432763000339,
+            "eval_seconds": 0.07490227400194271,
+            "weights_sha256": "fe6f1da2ca5ed05b7573f5452c6eb8479ec2db1e08f5d9232fcfb5c7125327a6",
+            "predictions_sha256": "b6e811a9b66aea5856e851fb32b99ce1e69ca2a97726ef8086715a07c91e4dd8"
+          },
+          {
+            "mode": "learned1",
+            "seed": 42,
+            "epochs": 6,
+            "losses": [
+              3.557534215442873,
+              2.7917242671030196,
+              2.6022613461104425,
+              2.470859860881232,
+              2.3677687941995185,
+              2.288103472326713
+            ],
+            "parameters": 29505,
+            "sender_delta_l2": 6.037686347961426,
+            "fit_seconds": 6.222739315999206,
+            "eval_seconds": 0.06837787500262493,
+            "weights_sha256": "95ef7e81f815a37622340792687638c3893a03f29476535a8e2cc90021176b86",
+            "predictions_sha256": "9c7ba691ac1fc7ce016805366073d7f9d6f46607cdb5527cba39589fb6557a95"
+          },
+          {
+            "mode": "equal1",
+            "seed": 42,
+            "epochs": 6,
+            "losses": [
+              3.6101563283679408,
+              2.9524784644899187,
+              2.7557190963862976,
+              2.612040293660347,
+              2.48792879018708,
+              2.388291594568161
+            ],
+            "parameters": 29505,
+            "sender_delta_l2": 6.074670314788818,
+            "fit_seconds": 6.124922520000837,
+            "eval_seconds": 0.06985647999681532,
+            "weights_sha256": "0a302d38d2072e0b6a2781f9e9e39e70fa251af7cf41cc0af7b6c20ed04b1f72",
+            "predictions_sha256": "ea2c048c4acf331551ed4c685d035faaf66780be8887100d71d27d8cd6cf51ce"
+          },
+          {
+            "mode": "learned3",
+            "seed": 73,
+            "epochs": 6,
+            "losses": [
+              3.5746250877720933,
+              2.8508266250376164,
+              2.619900402184271,
+              2.488333952440064,
+              2.4059625855777913,
+              2.3087596941142543
+            ],
+            "parameters": 29505,
+            "sender_delta_l2": 6.579518795013428,
+            "fit_seconds": 7.687960770002974,
+            "eval_seconds": 0.07758050999836996,
+            "weights_sha256": "4db58fb941741e1cb462c0f9baf6944eed7e87f9d30e5a3f4b2da1102ede9fe8",
+            "predictions_sha256": "5e6f92cb7e97e47b216a1aafbc647f15647930672c061e189bd5c6e576880a87"
+          },
+          {
+            "mode": "equal3",
+            "seed": 73,
+            "epochs": 6,
+            "losses": [
+              3.616235329521517,
+              3.007135988752633,
+              2.7584269046544287,
+              2.6166882962182765,
+              2.521392880429331,
+              2.418607644635871
+            ],
+            "parameters": 29505,
+            "sender_delta_l2": 6.022247314453125,
+            "fit_seconds": 6.465966428000684,
+            "eval_seconds": 0.08241818199894624,
+            "weights_sha256": "9d288ae741ce5e3515b5aa51cbbe69df5bf25fc5945e5c8b6bffd1ee4ae5de56",
+            "predictions_sha256": "189698f8ca5849485b8ac2eec9ad77f8d08b6e47754f1860c9322c0a5dc31f79"
+          },
+          {
+            "mode": "learned1",
+            "seed": 73,
+            "epochs": 6,
+            "losses": [
+              3.5319204377319693,
+              2.816236779328418,
+              2.583205789509981,
+              2.4548400823803793,
+              2.372466364479888,
+              2.278093339351991
+            ],
+            "parameters": 29505,
+            "sender_delta_l2": 6.556852340698242,
+            "fit_seconds": 6.040940382001281,
+            "eval_seconds": 0.07473229099923628,
+            "weights_sha256": "3beda842c150c522a685c3671a5ed73b17f8d8f16f33b6d40e362436c8ad9af4",
+            "predictions_sha256": "aa74b1055c562d8ae0d65973d05d8b94529c8f67a32a73ea1f15ed92b5de988e"
+          },
+          {
+            "mode": "equal1",
+            "seed": 73,
+            "epochs": 6,
+            "losses": [
+              3.5794247322951147,
+              2.971137871150567,
+              2.7228194512363326,
+              2.5848977533478785,
+              2.4902606282601063,
+              2.389980815528137
+            ],
+            "parameters": 29505,
+            "sender_delta_l2": 6.024832725524902,
+            "fit_seconds": 6.347645914996974,
+            "eval_seconds": 0.07613735400082078,
+            "weights_sha256": "9a42a03e9b104b52ad869a55ca97824a2b15a34ba1dfb6f70586c53dac2e1218",
+            "predictions_sha256": "b38e475ecb465b07183041f737bdf560b612f9f36c5a379281ac4e04f52a0bef"
+          },
+          {
+            "mode": "learned3",
+            "seed": 101,
+            "epochs": 6,
+            "losses": [
+              3.5336954715869195,
+              2.8321331283228006,
+              2.6407674337320692,
+              2.5017622990646005,
+              2.3921053703982347,
+              2.31960248645802
+            ],
+            "parameters": 29505,
+            "sender_delta_l2": 6.375888824462891,
+            "fit_seconds": 6.467255062998447,
+            "eval_seconds": 0.07629588500276441,
+            "weights_sha256": "db41079afdaac70f1a85b13fbab912ebde29bf89b2c45ddac1f82b32b4d1be8d",
+            "predictions_sha256": "e53a614dd2c0daa488be62dd67c420a0c5cfde8a1d6bf90f73766df19121456e"
+          },
+          {
+            "mode": "equal3",
+            "seed": 101,
+            "epochs": 6,
+            "losses": [
+              3.5800391369495435,
+              2.9865406980389206,
+              2.777282035246765,
+              2.6284189973292205,
+              2.5071857523949244,
+              2.4305225104072625
+            ],
+            "parameters": 29505,
+            "sender_delta_l2": 5.79537296295166,
+            "fit_seconds": 6.483699249001802,
+            "eval_seconds": 0.07745947699731914,
+            "weights_sha256": "59b18e26e90bbfc13fb0d32d7f129ee0913c32c22e67d25df4edb99134b1645b",
+            "predictions_sha256": "3421214f58066012ba308c9fa120ee808e705be8a036f28c4b0d904ddb24368f"
+          },
+          {
+            "mode": "learned1",
+            "seed": 101,
+            "epochs": 6,
+            "losses": [
+              3.494562832280068,
+              2.8039547597552414,
+              2.6207865476727856,
+              2.475836616950045,
+              2.3636184280645,
+              2.291065388642291
+            ],
+            "parameters": 29505,
+            "sender_delta_l2": 6.345405578613281,
+            "fit_seconds": 6.003837406999082,
+            "eval_seconds": 0.07083378400056972,
+            "weights_sha256": "a321e73c41d411d720b55dce0a40f1345510178c48e49fece12638c3a64a50a5",
+            "predictions_sha256": "029fb6902bc0e9a60ad9020e514d58a70f6ec6e82f035eaac0ce324fdb3ca839"
+          },
+          {
+            "mode": "equal1",
+            "seed": 101,
+            "epochs": 6,
+            "losses": [
+              3.545938111269937,
+              2.956574952665764,
+              2.756612294989467,
+              2.6063388300606882,
+              2.4848434443650316,
+              2.405064488978333
+            ],
+            "parameters": 29505,
+            "sender_delta_l2": 5.795767307281494,
+            "fit_seconds": 6.008325253002113,
+            "eval_seconds": 0.09017054499781807,
+            "weights_sha256": "5f16eaeccee9557e635f36bbd868404557b7d8224f5afac000e584133878bfc8",
+            "predictions_sha256": "283a7232f641f409a43c5e61b566ca4e9a72cb9398683168016b8fe782a18194"
+          },
+          {
+            "mode": "learned3",
+            "seed": 151,
+            "epochs": 6,
+            "losses": [
+              3.6048943129952855,
+              2.8228788541353196,
+              2.631108389131307,
+              2.480629208358411,
+              2.3649714505592336,
+              2.272596611997191
+            ],
+            "parameters": 29505,
+            "sender_delta_l2": 6.587807655334473,
+            "fit_seconds": 6.561578725999425,
+            "eval_seconds": 0.08094235099997604,
+            "weights_sha256": "aa18affec70659e4effe5dfcd5d39c2000343663d196753577fb809b20b73575",
+            "predictions_sha256": "951752a2ccb0dd25da5770672aadf286098f0fb9f234a268964390507a9a0803"
+          },
+          {
+            "mode": "equal3",
+            "seed": 151,
+            "epochs": 6,
+            "losses": [
+              3.6526517360066206,
+              2.9774396331753437,
+              2.774541704283278,
+              2.6156101492752533,
+              2.4834367398309762,
+              2.3792598853320293
+            ],
+            "parameters": 29505,
+            "sender_delta_l2": 6.016682147979736,
+            "fit_seconds": 6.5266047360019,
+            "eval_seconds": 0.08054867700047907,
+            "weights_sha256": "ac7d8b7086fa0cb878559228ec0420513039f2c63aa66191ceb686664c6c1a8a",
+            "predictions_sha256": "737bf951955631d7eb3edce5414a76df2ea9b33491a8a5b4677387c440002664"
+          },
+          {
+            "mode": "learned1",
+            "seed": 151,
+            "epochs": 6,
+            "losses": [
+              3.559357053741599,
+              2.794115468891062,
+              2.591057865319992,
+              2.4428507670654027,
+              2.332670732395426,
+              2.246716187368342
+            ],
+            "parameters": 29505,
+            "sender_delta_l2": 6.423947811126709,
+            "fit_seconds": 6.204256941000494,
+            "eval_seconds": 0.0741486150000128,
+            "weights_sha256": "4d7b532680836131de64fe02de42ad94dfadb3ca0e53f98fbbb1650e7df53c89",
+            "predictions_sha256": "a89eacace7a57bfed2c6fbe583b2e955192945f60cb7b25c40fa02d4765a2ba2"
+          },
+          {
+            "mode": "equal1",
+            "seed": 151,
+            "epochs": 6,
+            "losses": [
+              3.6121108248069014,
+              2.9442960678102117,
+              2.745618644360016,
+              2.5853225075860164,
+              2.4550749902823754,
+              2.3529415798349884
+            ],
+            "parameters": 29505,
+            "sender_delta_l2": 6.024742603302002,
+            "fit_seconds": 6.123196933000145,
+            "eval_seconds": 0.08410253100009868,
+            "weights_sha256": "5375c558e2a81055f4ef68cad6790996e64ee10411770fb701aec787d2b0877a",
+            "predictions_sha256": "a5cddc71905057166c7f1d2fa33ab11dcef53af9fe7ec10cf784f2357084ac95"
+          },
+          {
+            "mode": "learned3",
+            "seed": 211,
+            "epochs": 6,
+            "losses": [
+              3.718985495661551,
+              2.8880390538795266,
+              2.6639112498746114,
+              2.5235556396704784,
+              2.401837493103621,
+              2.3074836681211757
+            ],
+            "parameters": 29505,
+            "sender_delta_l2": 6.703262805938721,
+            "fit_seconds": 6.681079715002852,
+            "eval_seconds": 0.07434498099974007,
+            "weights_sha256": "92f5070db5b04491be1a2e73899d6fae318799f69ca1eebf636a114c3883ffe7",
+            "predictions_sha256": "a55f4c3ab13a73f482f48b6818096caebc68bf3d5f6ca6dfb1100b88da3c936f"
+          },
+          {
+            "mode": "equal3",
+            "seed": 211,
+            "epochs": 6,
+            "losses": [
+              3.75472441130003,
+              3.036077073302237,
+              2.80105357859364,
+              2.6615954772294113,
+              2.525972898798776,
+              2.42614135068713
+            ],
+            "parameters": 29505,
+            "sender_delta_l2": 6.115562438964844,
+            "fit_seconds": 6.440501109998877,
+            "eval_seconds": 0.07656447000044864,
+            "weights_sha256": "edd1e90dc2ea8f19bee99da9cbb25b2739b70830bc581f483b363b719b785a42",
+            "predictions_sha256": "cad51c050bf4c184dd241e76c032c9f6271aa5a423938a33b62fece0ba61c573"
+          },
+          {
+            "mode": "learned1",
+            "seed": 211,
+            "epochs": 6,
+            "losses": [
+              3.6866504915237237,
+              2.854465444440265,
+              2.634421197900993,
+              2.4913634611044237,
+              2.3720036017905506,
+              2.2770195026457016
+            ],
+            "parameters": 29505,
+            "sender_delta_l2": 6.478846549987793,
+            "fit_seconds": 6.361271845998999,
+            "eval_seconds": 0.07236647800164064,
+            "weights_sha256": "2a88e0fc04e24eedb7be4135b06872645d4532d358574b7a7c23170bb483851e",
+            "predictions_sha256": "3194149e4f086fad0e4b5d2611c6e4ff049ee9c2ff8c60ef91f1f8951269e22e"
+          },
+          {
+            "mode": "equal1",
+            "seed": 211,
+            "epochs": 6,
+            "losses": [
+              3.7231382128347876,
+              3.005693626805597,
+              2.7775120451524726,
+              2.6328914557001704,
+              2.497654839377069,
+              2.3995738351389306
+            ],
+            "parameters": 29505,
+            "sender_delta_l2": 6.126362323760986,
+            "fit_seconds": 6.037368099001469,
+            "eval_seconds": 0.07232326699886471,
+            "weights_sha256": "5ba0db754ed0360d3d84d56eaa31c46613c04d932fdd159af39d3d7fce57669b",
+            "predictions_sha256": "954011b95d77ab7eec45fe09b0d0105b95710e16302b694627cc5b6f286a957a"
+          }
+        ],
+        "data": {
+          "train": {
+            "questions": 19938,
+            "candidates": 398724,
+            "input_sha256": "b855c787d9129d258dc112f26a95a2e83832cda748f7545080fcdd599b3e9800",
+            "labels_sha256": "844d6b2f80d1aa66bb9338ce174f9f13971671974141486580e320278c80310d"
+          },
+          "validation": {
+            "questions": 2417,
+            "candidates": 48315,
+            "input_sha256": "4a6b9d597a782273c66a743c0b5f5c8cd6d7b82e8be9d8a8e9ad931c69381976",
+            "labels_sha256": "ab00d3584c19899406e80f292f63f56c37a8d32c152ada7aa8fc75c354c96045"
+          },
+          "texts": 124276
+        },
+        "encoder": "sentence-transformers/all-MiniLM-L6-v2",
+        "encoder_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+        "token_limit": 256,
+        "data_revision": "22873a405dd809893b22ada0b499299fb612d2df",
+        "source": {
+          "bridge_run.py": "2c86a7066c2d9c80fe8d5b9ba133fa22d0d38783f60859894d9b70b0d2b315e4",
+          "bridge_model.py": "b7360500870d34b2cd6944028ee17a62e5ad3d0aee112098455dd2154ae223cb",
+          "bridge_data.py": "e7d59e8c3a80c8693603674711ed19e2f794bc077bce79725148757bd56674e2",
+          "bridge_report.py": "5ed09ea1b82991f59acd24e9c51f10049d150f039595911d5a869a01136e8608",
+          "data.py": "65ba09b14c8548bba3d19976c31086d7ab1cd03271b1783221850d434e94eee5",
+          "contextual.py": "ea62e1c2cd2bd8039daaeb6887ed9a67192e2d4c0b5a74df9b39578d710bf57b",
+          "bridge_encoder.py": "0cc174801b8dc7a8f4874961eb75f82c21f61f4ee71ee18ad8af5f11f488db6a",
+          "v2_model.py": "818e0d9d553cf3520e579f9bfb997ae0a711f67822409981002a7c28302afc1a",
+          "v2_sets.py": "883abe9b81874818bc053d2fe6a78bff08aef30915d1165e4bd3bc0258e2c8ee",
+          "h3_musique.py": "c404303ff6194b740ad436386ef7994267f9df521d6edd3a1e002f7bb7be5414",
+          "h3_sets.py": "2af574dd4409b63d81cc2973acc342952965ecb9ee1db0a35fda126938206a81",
+          "h3_model.py": "924625462bea2e1aca3a1fc26803d30f2c723b6e5fb30f4c48c08f30372fb418",
+          "h3_run.py": "4f2472eea0dd91f72b0a59979449e484639484c3a2216721439e1cc526588398",
+          "h5_model.py": "9d3320511a57156afcdda57c8cdd499f017d79c0f4ec37fc52da5cb8503c0a33",
+          "h5_data.py": "a305aecb303f5f74be6064f091925bdcf3ef457ec368797d87dd28c46d1d6f0e",
+          "h5_links.py": "738504344533eaa2ee1d04c02f683fe7cd4026a531f45afba4df330111405c40",
+          "h5_run.py": "5d87b8f8c4e4c5319a5e36673784e6e5e7efb2c7c5f8408a968aed784509faa3"
+        },
+        "gpu_calls": [
+          {
+            "hardware": "NVIDIA RTX PRO 6000 Blackwell Server Edition MIG 2g.48gb",
+            "jobs": [
+              [
+                "qasper",
+                "learned3",
+                42
+              ],
+              [
+                "qasper",
+                "equal3",
+                42
+              ],
+              [
+                "qasper",
+                "learned1",
+                42
+              ],
+              [
+                "qasper",
+                "equal1",
+                42
+              ],
+              [
+                "musique",
+                "learned3",
+                42
+              ],
+              [
+                "musique",
+                "equal3",
+                42
+              ],
+              [
+                "musique",
+                "learned1",
+                42
+              ],
+              [
+                "musique",
+                "equal1",
+                42
+              ],
+              [
+                "qasper",
+                "learned3",
+                73
+              ],
+              [
+                "qasper",
+                "equal3",
+                73
+              ],
+              [
+                "qasper",
+                "learned1",
+                73
+              ],
+              [
+                "qasper",
+                "equal1",
+                73
+              ]
+            ],
+            "remaining_blocks": 0,
+            "seconds": 95.09506765299739
+          },
+          {
+            "hardware": "NVIDIA RTX PRO 6000 Blackwell Server Edition MIG 2g.48gb",
+            "jobs": [
+              [
+                "musique",
+                "learned3",
+                73
+              ],
+              [
+                "musique",
+                "equal3",
+                73
+              ],
+              [
+                "musique",
+                "learned1",
+                73
+              ],
+              [
+                "musique",
+                "equal1",
+                73
+              ],
+              [
+                "qasper",
+                "learned3",
+                101
+              ],
+              [
+                "qasper",
+                "equal3",
+                101
+              ],
+              [
+                "qasper",
+                "learned1",
+                101
+              ],
+              [
+                "qasper",
+                "equal1",
+                101
+              ],
+              [
+                "musique",
+                "learned3",
+                101
+              ],
+              [
+                "musique",
+                "equal3",
+                101
+              ],
+              [
+                "musique",
+                "learned1",
+                101
+              ],
+              [
+                "musique",
+                "equal1",
+                101
+              ],
+              [
+                "qasper",
+                "learned3",
+                151
+              ],
+              [
+                "qasper",
+                "equal3",
+                151
+              ],
+              [
+                "qasper",
+                "learned1",
+                151
+              ]
+            ],
+            "remaining_blocks": 0,
+            "seconds": 93.89652584799842
+          },
+          {
+            "hardware": "NVIDIA RTX PRO 6000 Blackwell Server Edition MIG 2g.48gb",
+            "jobs": [
+              [
+                "qasper",
+                "equal1",
+                151
+              ],
+              [
+                "musique",
+                "learned3",
+                151
+              ],
+              [
+                "musique",
+                "equal3",
+                151
+              ],
+              [
+                "musique",
+                "learned1",
+                151
+              ],
+              [
+                "musique",
+                "equal1",
+                151
+              ],
+              [
+                "qasper",
+                "learned3",
+                211
+              ],
+              [
+                "qasper",
+                "equal3",
+                211
+              ],
+              [
+                "qasper",
+                "learned1",
+                211
+              ],
+              [
+                "qasper",
+                "equal1",
+                211
+              ],
+              [
+                "musique",
+                "learned3",
+                211
+              ],
+              [
+                "musique",
+                "equal3",
+                211
+              ],
+              [
+                "musique",
+                "learned1",
+                211
+              ],
+              [
+                "musique",
+                "equal1",
+                211
+              ]
+            ],
+            "remaining_blocks": 0,
+            "seconds": 85.10950258199955
+          }
+        ],
+        "torch": "2.9.1+cu128",
+        "numpy": "1.26.4",
+        "weights": [
+          0.5,
+          0.3,
+          0.2
+        ],
+        "gain": 1.0,
+        "batch_size": 256,
+        "lr": 0.002,
+        "pair_weight": 0.25,
+        "diversity_weight": 0.15,
+        "set_weight": 0.15,
+        "edge_weight": 0.25,
+        "four_support_weight": 0.15,
+        "embeddings_sha256": "4da4fd62da06f445343a846e8ce17c0e2888ba709f6af4f1027c8571191556e5"
+      },
+      "verified_checkpoints": 20,
+      "edges_sha256": "a752e614a2d38fa9dba814ccef045ae3aa085672665cf07c578de81b9c27aeeb",
+      "maximum_error": {
+        "mass": 1.6137995806353445e-07,
+        "propagation": 2.2716288074597912e-05,
+        "replay": 2.2411346435546875e-05
+      },
+      "minimum_encoder_cosine": 0.9999998211860657,
+      "encoder_samples": 16,
+      "nonuniform_rows": {
+        "42": 48312,
+        "73": 48314,
+        "101": 48314,
+        "151": 48313,
+        "211": 48312
+      },
+      "candidates": 48315
+    }
+  ],
+  "calls": 3,
+  "seconds": 274.10109608299535
+}

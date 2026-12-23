@@ -1,0 +1,436 @@
+{
+  "exploratory": true,
+  "archive_sha256": {
+    "TAN-h4-complete.zip": "4a104949910312e4ad9a52ba4b0b9216b4de3c5c634eba039cc11605ec60614d",
+    "TAN-h4-repeats.zip": "239e5c485499f8684f19419af05f52fb47fb1bf34fa019ee01549f9e8264c008",
+    "TAN-h3-qasper.zip": "bd8311a4e654207e3fc1680cc0591979cf016349aeca7072a7bf5b4137ca5127",
+    "TAN-h3-musique.zip": "8a973f9eb1bed7f666cae01a00dd633ee0a3018eec529189bf4ccc34016eb1ad",
+    "TAN-h5-qasper.zip": "90b26c3e0cc86d04464d01a7d1ea03d3456d2d828bfbc3d457d741b151693134",
+    "TAN-h5-musique.zip": "33acb19a83b835a99b7275d1e07b33df33fa56ca745560adde1d7e4cd6af7d6d"
+  },
+  "results": {
+    "qasper": {
+      "all": {
+        "questions": 217,
+        "one_step_minus": {
+          "h3_hybrid": {
+            "points": 0.9216589861751152,
+            "low": -1.6666666666666667,
+            "high": 3.636576040781645,
+            "wins": 3
+          },
+          "equal1": {
+            "points": 1.3824884792626728,
+            "low": -1.1217598307176861,
+            "high": 3.981042654028436,
+            "wins": 4
+          },
+          "setce": {
+            "points": 18.341013824884794,
+            "low": 13.81160580824258,
+            "high": 23.196438356164382,
+            "wins": 5
+          }
+        },
+        "three_step_minus_h3": {
+          "points": 1.0138248847926268,
+          "low": -1.858458530561844,
+          "high": 4.0594059405940595,
+          "wins": 4
+        }
+      }
+    },
+    "musique": {
+      "all": {
+        "questions": 2417,
+        "one_step_minus": {
+          "h3_hybrid": {
+            "points": 5.403392635498552,
+            "low": 4.044626075469697,
+            "high": 6.689072458920746,
+            "wins": 5
+          },
+          "equal1": {
+            "points": 5.163425734381464,
+            "low": 3.9603079888211665,
+            "high": 6.392575422594106,
+            "wins": 5
+          },
+          "setce": {
+            "points": 4.426975589573852,
+            "low": 2.037975363214645,
+            "high": 6.847980349482508,
+            "wins": 5
+          }
+        },
+        "three_step_minus_h3": {
+          "points": 4.410426148117501,
+          "low": 3.2309326354825734,
+          "high": 5.597643097643098,
+          "wins": 5
+        }
+      },
+      "2": {
+        "questions": 1252,
+        "one_step_minus": {
+          "h3_hybrid": {
+            "points": 6.805111821086262,
+            "low": 4.907474431473231,
+            "high": 8.665121215079013,
+            "wins": 5
+          },
+          "equal1": {
+            "points": 6.166134185303514,
+            "low": 4.742732338774247,
+            "high": 7.625239629485701,
+            "wins": 5
+          },
+          "setce": {
+            "points": 10.543130990415335,
+            "low": 7.5040232369424915,
+            "high": 13.44445107398568,
+            "wins": 5
+          }
+        },
+        "three_step_minus_h3": {
+          "points": 5.559105431309904,
+          "low": 4.012890251859753,
+          "high": 7.1282967331878,
+          "wins": 5
+        },
+        "support_counts": {
+          "h3_hybrid": {
+            "missing_at_four": [
+              3778,
+              2203,
+              279
+            ],
+            "total": 6260,
+            "completed_at_five": 458
+          },
+          "h3_uniform": {
+            "missing_at_four": [
+              3781,
+              2186,
+              293
+            ],
+            "total": 6260,
+            "completed_at_five": 450
+          },
+          "setce": {
+            "missing_at_four": [
+              3544,
+              2065,
+              651
+            ],
+            "total": 6260,
+            "completed_at_five": 309
+          },
+          "learned1": {
+            "missing_at_four": [
+              4204,
+              1820,
+              236
+            ],
+            "total": 6260,
+            "completed_at_five": 399
+          },
+          "equal1": {
+            "missing_at_four": [
+              3818,
+              2135,
+              307
+            ],
+            "total": 6260,
+            "completed_at_five": 467
+          },
+          "learned3": {
+            "missing_at_four": [
+              4126,
+              1886,
+              248
+            ],
+            "total": 6260,
+            "completed_at_five": 412
+          },
+          "equal3": {
+            "missing_at_four": [
+              3758,
+              2207,
+              295
+            ],
+            "total": 6260,
+            "completed_at_five": 425
+          }
+        }
+      },
+      "3": {
+        "questions": 760,
+        "one_step_minus": {
+          "h3_hybrid": {
+            "points": 4.7631578947368425,
+            "low": 2.684684008170131,
+            "high": 6.849730907657071,
+            "wins": 5
+          },
+          "equal1": {
+            "points": 4.657894736842105,
+            "low": 2.4257759855121295,
+            "high": 7.032453284810502,
+            "wins": 5
+          },
+          "setce": {
+            "points": 0.23684210526315788,
+            "low": -4.90676964091293,
+            "high": 5.467585363613397,
+            "wins": 3
+          }
+        },
+        "three_step_minus_h3": {
+          "points": 4.2105263157894735,
+          "low": 2.329797916839802,
+          "high": 6.1603405752421025,
+          "wins": 5
+        },
+        "support_counts": {
+          "h3_hybrid": {
+            "missing_at_four": [
+              1217,
+              1750,
+              756,
+              77
+            ],
+            "total": 3800,
+            "completed_at_five": 460
+          },
+          "h3_uniform": {
+            "missing_at_four": [
+              1211,
+              1767,
+              747,
+              75
+            ],
+            "total": 3800,
+            "completed_at_five": 413
+          },
+          "setce": {
+            "missing_at_four": [
+              1389,
+              1514,
+              734,
+              163
+            ],
+            "total": 3800,
+            "completed_at_five": 211
+          },
+          "learned1": {
+            "missing_at_four": [
+              1398,
+              1716,
+              620,
+              66
+            ],
+            "total": 3800,
+            "completed_at_five": 454
+          },
+          "equal1": {
+            "missing_at_four": [
+              1221,
+              1751,
+              751,
+              77
+            ],
+            "total": 3800,
+            "completed_at_five": 466
+          },
+          "learned3": {
+            "missing_at_four": [
+              1377,
+              1730,
+              618,
+              75
+            ],
+            "total": 3800,
+            "completed_at_five": 493
+          },
+          "equal3": {
+            "missing_at_four": [
+              1197,
+              1806,
+              722,
+              75
+            ],
+            "total": 3800,
+            "completed_at_five": 466
+          }
+        }
+      },
+      "4": {
+        "questions": 405,
+        "one_step_minus": {
+          "h3_hybrid": {
+            "points": 2.271604938271605,
+            "low": 0.5290624643142628,
+            "high": 4.318260513724502,
+            "wins": 5
+          },
+          "equal1": {
+            "points": 3.0123456790123457,
+            "low": 1.1235056179775282,
+            "high": 5.63069351718974,
+            "wins": 5
+          },
+          "setce": {
+            "points": -6.617283950617284,
+            "low": -12.068245681126648,
+            "high": -1.1666545189504376,
+            "wins": 0
+          }
+        },
+        "three_step_minus_h3": {
+          "points": 1.2345679012345678,
+          "low": -0.737693588256066,
+          "high": 3.20394945124525,
+          "wins": 4
+        },
+        "support_counts": {
+          "h3_hybrid": {
+            "missing_at_four": [
+              226,
+              664,
+              758,
+              363,
+              14
+            ],
+            "total": 2025,
+            "completed_at_five": 157
+          },
+          "h3_uniform": {
+            "missing_at_four": [
+              212,
+              685,
+              779,
+              335,
+              14
+            ],
+            "total": 2025,
+            "completed_at_five": 155
+          },
+          "setce": {
+            "missing_at_four": [
+              406,
+              616,
+              525,
+              408,
+              70
+            ],
+            "total": 2025,
+            "completed_at_five": 78
+          },
+          "learned1": {
+            "missing_at_four": [
+              272,
+              801,
+              708,
+              235,
+              9
+            ],
+            "total": 2025,
+            "completed_at_five": 181
+          },
+          "equal1": {
+            "missing_at_four": [
+              211,
+              675,
+              782,
+              342,
+              15
+            ],
+            "total": 2025,
+            "completed_at_five": 181
+          },
+          "learned3": {
+            "missing_at_four": [
+              251,
+              802,
+              717,
+              244,
+              11
+            ],
+            "total": 2025,
+            "completed_at_five": 190
+          },
+          "equal3": {
+            "missing_at_four": [
+              211,
+              674,
+              790,
+              335,
+              15
+            ],
+            "total": 2025,
+            "completed_at_five": 166
+          }
+        }
+      },
+      "same_reader": {
+        "questions": 2402,
+        "one_step_minus": {
+          "h3_hybrid": {
+            "points": 5.37052456286428,
+            "low": 3.9782340546026296,
+            "high": 6.669449520024625,
+            "wins": 5
+          },
+          "equal1": {
+            "points": 5.162364696086595,
+            "low": 3.999920063948841,
+            "high": 6.39737584919334,
+            "wins": 5
+          },
+          "setce": {
+            "points": 4.429641965029142,
+            "low": 2.10697181519389,
+            "high": 6.852595151863205,
+            "wins": 5
+          }
+        },
+        "three_step_minus_h3": {
+          "points": 4.3963363863447125,
+          "low": 3.2448225194372458,
+          "high": 5.568574585426661,
+          "wins": 5
+        }
+      },
+      "same_reader_four": {
+        "questions": 401,
+        "one_step_minus": {
+          "h3_hybrid": {
+            "points": 2.344139650872818,
+            "low": 0.5714285714285714,
+            "high": 4.412627459141041,
+            "wins": 5
+          },
+          "equal1": {
+            "points": 3.092269326683292,
+            "low": 1.1385916286239401,
+            "high": 5.729571825461675,
+            "wins": 5
+          },
+          "setce": {
+            "points": -6.633416458852868,
+            "low": -12.135922330097088,
+            "high": -1.1621391672409915,
+            "wins": 0
+          }
+        },
+        "three_step_minus_h3": {
+          "points": 1.2468827930174564,
+          "low": -0.7708862013728718,
+          "high": 3.2530820958251603,
+          "wins": 4
+        }
+      }
+    }
+  }
+}

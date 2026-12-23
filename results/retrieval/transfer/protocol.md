@@ -1,4 +1,4 @@
-# Does learning where to send evidence help four-hop retrieval?
+# Measuring learned transfer in paragraph evidence retrieval
 
 This follow-up (H5) uses previously inspected development sets. The design follows the [earlier five-seed results](../comparisons/README.md). We specify the comparisons here before starting the new GPU fits. All evidence is exploratory and requires independent evaluation before a generalization claim.
 
@@ -58,4 +58,17 @@ To score against the earlier experiments, place the four matching reference arch
 
 ```sh
 python retrieval/analyze_h5.py --runs runs/h5 --out runs/h5/analysis.json
+python retrieval/diagnose_h5.py --runs runs/h5 --out runs/h5/diagnostics.json
+```
+
+The diagnostic script adds exploratory one-step contrasts, support counts and a sensitivity analysis for cross-platform ties. These were added after seeing the results. It also accepts the same `--reference` option.
+
+## Replaying archives on a different platform
+
+The original H5 run used NumPy 1.26.4 and PyTorch 2.9.1 on Linux. For a fresh replay, prepare inputs first with `python retrieval/h5_run.py --work runs/cache --prepare-only`. The default verifier requires exact graph equality. If TF-IDF ties change ordering, the following optional commands verify the tied alternatives with independent scalar arithmetic, regenerate the additional links from text, and run the same strict verifier on a new replay directory. The tie script rejects differences beyond 1e−14 and any unexplained changes in the added links.
+
+```sh
+python retrieval/h5_ties.py --work runs/cache --runs runs/h5 --out runs/replay
+python retrieval/verify_h5.py --work runs/replay --runs runs/h5 --out runs/h5/replay.json
+python retrieval/h5_paths.py --work runs/replay --out runs/h5/paths.json
 ```

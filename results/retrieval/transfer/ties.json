@@ -1,0 +1,15 @@
+{
+  "rows": 70,
+  "total": 48315,
+  "questions": 15,
+  "by_hop": {
+    "2": 6,
+    "3": 5,
+    "4": 4
+  },
+  "membership_changes": 31,
+  "tolerance": 1e-14,
+  "max_error": 0.0,
+  "numpy": "2.3.0",
+  "run_numpy": "1.26.4"
+}

@@ -3,9 +3,19 @@ import unittest
 import numpy as np
 
 from h5_paths import coverage
+from h5_ties import cosine, tied
 
 
 class TestPaths(unittest.TestCase):
+    def test_scalar_ties_cannot_replace_a_higher_scoring_neighbor(self):
+        sim = cosine(["red", "red", "red", "red", "blue"])
+        np.fill_diagonal(sim, -np.inf)
+        links = np.argsort(-sim, axis=1)[:, :3].copy()
+        self.assertEqual(tied(sim, links[:, ::-1]), 0.)
+        links[0, 2] = 4
+        with self.assertRaisesRegex(ValueError, "not a tied"):
+            tied(sim, links)
+
     def test_directed_paths_and_random_sampling(self):
         # Each source connects to the next six nodes in a cycle.
         edges = (np.arange(10)[:, None]+np.arange(1, 7)) % 10

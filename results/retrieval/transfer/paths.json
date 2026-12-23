@@ -21,15 +21,15 @@
           "queries": 2417,
           "original": 1235,
           "extended": 2070,
-          "random_mean": 1721.62890625,
-          "random_sd": 15.760281779712239
+          "random_mean": 1721.626953125,
+          "random_sd": 15.7427800397326
         },
         "2": {
           "queries": 1252,
           "original": 848,
           "extended": 1150,
           "random_mean": 985.431640625,
-          "random_sd": 9.941866978852397
+          "random_sd": 9.934975225123907
         },
         "3": {
           "queries": 760,
@@ -42,12 +42,12 @@
           "queries": 405,
           "original": 114,
           "extended": 323,
-          "random_mean": 262.39453125,
-          "random_sd": 8.2019882902206
+          "random_mean": 262.392578125,
+          "random_sd": 8.195279510554565
         }
       },
       "labels_sha256": "ab00d3584c19899406e80f292f63f56c37a8d32c152ada7aa8fc75c354c96045",
-      "edges_sha256": "18c27b48735f473597fa7e1651e677f5de6b46b30bf4a6ea782d8e12e071723c"
+      "edges_sha256": "a752e614a2d38fa9dba814ccef045ae3aa085672665cf07c578de81b9c27aeeb"
     }
   }
 }
