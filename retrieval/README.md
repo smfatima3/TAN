@@ -1,5 +1,9 @@
 # Paragraph evidence retrieval
 
+For the QASPER and MuSiQue study, see [complete evidence set experiments](evidence/README.md), including hybrid TAN, matched controls and the recent baseline adaptations.
+
+## Earlier paragraph ranking experiments
+
 Rank every body paragraph in a supplied document for a question. The models train on [QASPER](https://aclanthology.org/2021.naacl-main.365/) and evaluate on scientific papers and a [SQuAD v1.1](https://aclanthology.org/D16-1264/) transfer task. See [recorded results and interpretations](../results/retrieval/README.md). The classifier in [tan](../tan/) is a separate task.
 
 ## Run locally

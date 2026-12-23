@@ -1,5 +1,11 @@
 # Retrieval results
 
+## Complete evidence sets
+
+[Hybrid TAN and controls](hybrid/README.md) and [CAGE, BEAR, ParaSet and SetCE](comparisons/README.md) evaluate full evidence coverage on QASPER and MuSiQue-Ans. See the [evidence notebook](../../notebooks/TAN_evidence_sets.ipynb) for the paired intervals and reproduction options. The QASPER complete-set outcome uses a subset of 217 eligible questions. Paragraph metrics cover all 888 validation questions.
+
+## Earlier paragraph studies
+
 **What changed?** A supervised ranker on frozen UltraBERT features improved on raw cosine similarity. Using learned neighbors gave no clear additional gain over the matched Self control. Adaptive TAN selected about 1.60 neighbors on average and showed no clear latency advantage.
 
 These are within-document paragraph retrieval experiments. QASPER uses question-mean evidence F1 at three paragraphs. SQuAD uses mean reciprocal rank of the source paragraph in a supplied article. Tables below multiply the stored fractions by 100.

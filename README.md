@@ -2,23 +2,31 @@
 
 **Do learned neighbors improve retrieval beyond a matched gate?** This repository contains experiments on paragraph evidence retrieval and text classification. The [retrieval results](results/retrieval/README.md) include five-seed comparisons, aggregate scores, timing trials and reproducibility checks.
 
+## Complete evidence retrieval
+
+The [QASPER and MuSiQue study](results/retrieval/comparisons/README.md) measures whether the first three or four paragraphs contain a full evidence set. It compares hybrid TAN with [matched controls](results/retrieval/hybrid/README.md) and independent implementations of CAGE, a BEAR retrieval proxy, ParaSet and SetCE.
+
+On MuSiQue development questions, relevance transfer improved complete retrieval from 41.55 to 43.20 points. Equal transfer scored 43.06. The small difference leaves the benefit of learning the transfer weights open. On QASPER, equal transfer reached 21.01 and the learned hybrid reached 19.63. Each estimate averages five seeds.
+
 ## Start here
 
 Choose the notebook for the experiment you want to run. The default smoke profiles use small samples to check the pipeline. Use a GPU runtime for full retrieval experiments.
 
 | Study | Notebook | Full development workload |
 |---|---|---|
+| [Evidence sets](notebooks/TAN_evidence_sets.ipynb) | [Open in Colab](https://colab.research.google.com/github/smfatima3/TAN/blob/main/notebooks/TAN_evidence_sets.ipynb) | CPU results and verification by default. Optional GPU runs cover seven TAN variants, matched seeds, external controls and set selection. |
 | [Paragraph retrieval](notebooks/TAN_retrieval.ipynb) | [Open in Colab](https://colab.research.google.com/github/smfatima3/TAN/blob/main/notebooks/TAN_retrieval.ipynb) | 72 fits with MiniLM, heading and body controls. Set `RECENT = "all"` to include Ettin. |
 | [Adaptive routing and efficiency](notebooks/TAN_routing.ipynb) | [Open in Colab](https://colab.research.google.com/github/smfatima3/TAN/blob/main/notebooks/TAN_routing.ipynb) | 30 additional seeded runs with UltraBERT and an independent HQDR implementation. No previous training is required. |
 | [GoEmotions and LEDGAR](notebooks/TAN_experiments.ipynb) | [Open in Colab](https://colab.research.google.com/github/smfatima3/TAN/blob/main/notebooks/TAN_experiments.ipynb) | 40 main classification fits, or 180 with extended controls. |
 
-The retrieval notebooks fetch [one shared revision](https://github.com/smfatima3/TAN/tree/48880d39d8c6404aaabfe478e9fc143891346499/retrieval). For a local run, see [installation and commands](retrieval/README.md). For an offline check of the three retrieval studies, use Python 3.11 or newer from the repository root.
+The evidence notebook pins the study revision and includes [local commands](retrieval/evidence/README.md). The paragraph and routing notebooks fetch [one shared revision](https://github.com/smfatima3/TAN/tree/48880d39d8c6404aaabfe478e9fc143891346499/retrieval). For a local run, see [installation and commands](retrieval/README.md). For an offline check of the retrieval studies, use Python 3.11 or newer from the repository root.
 
 ```sh
 python tools/verify_results.py
+python tools/verify_evidence.py
 ```
 
-## Retrieval findings
+## Paragraph retrieval findings
 
 | Model | QASPER validation F1@3 | SQuAD development MRR |
 |---|---:|---:|
