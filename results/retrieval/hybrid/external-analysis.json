@@ -1,0 +1,500 @@
+{
+  "archive_sha256": "6b79547f3472130f53d3aa6517e2b8e278409213d53b8eb0845449ecf8246f51",
+  "manifest": {
+    "datasets": {
+      "qasper": {
+        "labels_sha256": "fbeef612f2cb849fbff61657e986ef57905425f60aeae19a74bc5a91ebb2b550",
+        "input_sha256": "d836661a754c70201adc8b3123a8f37c41738be1b2f588578a5b8fe6a39b73f8",
+        "questions": 888,
+        "candidates": 40973
+      },
+      "musique": {
+        "labels_sha256": "ab00d3584c19899406e80f292f63f56c37a8d32c152ada7aa8fc75c354c96045",
+        "input_sha256": "4a6b9d597a782273c66a743c0b5f5c8cd6d7b82e8be9d8a8e9ad931c69381976",
+        "questions": 2417,
+        "candidates": 48315
+      }
+    },
+    "models": {
+      "granite_r2": {
+        "repo": "ibm-granite/granite-embedding-97m-multilingual-r2",
+        "revision": "835ad14087e140460703cf0fae09f97d469d65c2",
+        "revision_date": "2026-05-18",
+        "files": {
+          "config.json": "de948b0bdc6f356afad7a84b276d8dd7e7fe10fb9add1bb5e610621c28e41ebc",
+          "tokenizer.json": "4f2842d568e2724370aec203652a42ac783c7937f8347a1a2cc7506d71f1582f",
+          "model.safetensors": "f3ea88b230492811046145513710e76b4cc8c2ad49e8708da0e7247e548903be"
+        }
+      },
+      "bekko": {
+        "repo": "hotchpotch/bekko-embedding-v1-a8m",
+        "revision": "c721113d59a1d91b447450324f51c4b3332c924a",
+        "revision_date": "2026-08-05",
+        "files": {
+          "config.json": "950f344b034bb96a6ac3da045b1cd5ba037c08d8e4978471d407324622f8878e",
+          "tokenizer.json": "8bd47075711f75a143d1b78e01a41cc65c1c591b00d3cfeffc23db07adce1392",
+          "model.safetensors": "5db74812b69eb6c17845f5ecaab533e6e0816877fcf9639a25dd187862d0e885"
+        }
+      },
+      "ettin": {
+        "repo": "cross-encoder/ettin-reranker-32m-v1",
+        "revision": "b33e5ceb5110773ea9cf5e00c9bedc83a8c2afdd",
+        "revision_date": "2026-05-19",
+        "files": {
+          "config.json": "a851a8c90dda8258ab60841d26cd68b69ce2e7950cf26cf7e61c8d30f9487cb9",
+          "tokenizer.json": "28c5e078e4c52aa37cf0e6de1a212878f3dbd58dd1c70466298efe0b6b86db35",
+          "model.safetensors": "1fb540f3ad6cd4d4e4c5cfe3be48586f1fd50ae80578f2d430d1b74f5d52d95e",
+          "2_Dense/model.safetensors": "ae4d8431b8ed8afeda16dd51608c4cb7e0f810724a91423dbbb867c047285000",
+          "3_LayerNorm/model.safetensors": "3e8b5ae0d2716b538d0cdd8664bef438f20a09a1b79654fc09f19560197d3274",
+          "4_Dense/model.safetensors": "03aa39279659756a52fb02cd569b97f2d1fb0d8036ab74d45c4736f358389e01"
+        }
+      },
+      "ultrabert": {
+        "repo": "dmis-lab/UltraBERT-Embed-150M",
+        "revision": "b06b36724c5417a1ec1b7863dd4fa542b74e4899",
+        "revision_date": "2026-10-16",
+        "files": {
+          "config.json": "4ff3a6cde7f81bca25f687371c809d8109076d71ac9c4882888ba36935a3cbd1",
+          "tokenizer.json": "cec6e1c25c319d4de7d15e94cc69e95c68d75fee2e20c86c1bdac23b2db4d624",
+          "model.safetensors": "da8be29564b69e4f90fc8f2683e1f369c3d3575e75f7fe798643e28de02e2b9c"
+        }
+      }
+    },
+    "preparation": {
+      "ettin": {
+        "unique_inputs": 89015,
+        "clipped": 107,
+        "limit": 512,
+        "seconds": 28.523483680008212,
+        "prompt": "",
+        "precision": "float32"
+      },
+      "bekko": {
+        "unique_inputs": 37137,
+        "clipped": 1309,
+        "limit": 256,
+        "seconds": 12.339300357998582,
+        "prompt": "",
+        "precision": "float32"
+      },
+      "granite_r2": {
+        "unique_inputs": 37137,
+        "clipped": 1167,
+        "limit": 256,
+        "seconds": 12.270008293999126,
+        "prompt": "",
+        "precision": "float32"
+      },
+      "ultrabert": {
+        "unique_inputs": 37137,
+        "clipped": 1565,
+        "limit": 256,
+        "seconds": 11.333011119015282,
+        "prompt": "Instruct: Given a question, retrieve passages that answer the question\nQuery: ",
+        "precision": "float32"
+      }
+    },
+    "gpu_calls": [
+      {
+        "seconds": 82.7495440650091,
+        "hardware": "NVIDIA RTX PRO 6000 Blackwell Server Edition MIG 2g.48gb",
+        "seconds_per_encoder": {
+          "ettin": 21.20422468110337,
+          "bekko": 4.20253308097017,
+          "granite_r2": 13.393366297037574,
+          "ultrabert": 43.94046999892453
+        }
+      },
+      {
+        "seconds": 8.02131854800973,
+        "hardware": "NVIDIA RTX PRO 6000 Blackwell Server Edition MIG 2g.48gb",
+        "seconds_per_encoder": {
+          "ultrabert": 8.019025648012757
+        }
+      }
+    ],
+    "source": {
+      "bridge_run.py": "2c86a7066c2d9c80fe8d5b9ba133fa22d0d38783f60859894d9b70b0d2b315e4",
+      "bridge_model.py": "b7360500870d34b2cd6944028ee17a62e5ad3d0aee112098455dd2154ae223cb",
+      "bridge_data.py": "e7d59e8c3a80c8693603674711ed19e2f794bc077bce79725148757bd56674e2",
+      "bridge_report.py": "5ed09ea1b82991f59acd24e9c51f10049d150f039595911d5a869a01136e8608",
+      "data.py": "65ba09b14c8548bba3d19976c31086d7ab1cd03271b1783221850d434e94eee5",
+      "contextual.py": "ea62e1c2cd2bd8039daaeb6887ed9a67192e2d4c0b5a74df9b39578d710bf57b",
+      "app.py": "cd9f44accd9f5423df680414d6c565ac7f42896989b83ea84cd14cf67eb39b75",
+      "bridge_encoder.py": "0cc174801b8dc7a8f4874961eb75f82c21f61f4ee71ee18ad8af5f11f488db6a",
+      "requirements.txt": "882d9760ce325ec332bbe9081c2e1d08a004a1ae011edba3f32af74b571c12c1",
+      "v2_model.py": "818e0d9d553cf3520e579f9bfb997ae0a711f67822409981002a7c28302afc1a",
+      "v2_sets.py": "883abe9b81874818bc053d2fe6a78bff08aef30915d1165e4bd3bc0258e2c8ee",
+      "h3_musique.py": "c404303ff6194b740ad436386ef7994267f9df521d6edd3a1e002f7bb7be5414",
+      "h3_sets.py": "2af574dd4409b63d81cc2973acc342952965ecb9ee1db0a35fda126938206a81",
+      "h3_model.py": "924625462bea2e1aca3a1fc26803d30f2c723b6e5fb30f4c48c08f30372fb418",
+      "h3_run.py": "4f2472eea0dd91f72b0a59979449e484639484c3a2216721439e1cc526588398",
+      "models.json": "8963c75a91f06456d71cd15d3b8569a08ddacea20bc18b7d2e04a9f23459922f",
+      "h3_recent.py": "d272ec4bd5232bc1f1e90b1d0e89ed5667a154ba40a6986dd81f96cd07f70510",
+      "h3_ultra.py": "69082c1b791509ce2cfbe3ff2d102c48a36b3d4d3f2009948d33d8915dc76cc8",
+      "h3_candidates.py": "fabb009a78aba45053800626fb9300d51692b746c92c545214bb36401a2cd236",
+      "h3_external.py": "f6d3629acba4d6153fa7cb534e70ad60d0f00c3bebe8827a1f8cd725871dc6ba"
+    },
+    "torch": "2.9.1+cu128",
+    "tokenizers": "0.22.2",
+    "numpy": "2.5.3",
+    "qasper_revision": "06806e4608976fc2fac0a090ac425d5b2b29caf4",
+    "musique_revision": "22873a405dd809893b22ada0b499299fb612d2df"
+  },
+  "results": {
+    "qasper": {
+      "means": {
+        "ettin": {
+          "complete": 17.972350230414747,
+          "f1": 31.35620301061476,
+          "recall": 49.511922423106626,
+          "ndcg": 55.99081680017853,
+          "complete5": 32.25806451612903
+        },
+        "bekko": {
+          "complete": 11.981566820276498,
+          "f1": 25.45773064155416,
+          "recall": 40.075013923698144,
+          "ndcg": 46.47322242954461,
+          "complete5": 19.35483870967742
+        },
+        "granite_r2": {
+          "complete": 9.67741935483871,
+          "f1": 23.196519850931608,
+          "recall": 36.46619645458653,
+          "ndcg": 43.479167692767575,
+          "complete5": 17.972350230414747
+        },
+        "ultrabert": {
+          "complete": 12.903225806451612,
+          "f1": 28.612245891657654,
+          "recall": 44.77125308684905,
+          "ndcg": 50.89455763283241,
+          "complete5": 24.88479262672811
+        },
+        "bm25": {
+          "complete": 5.990783410138249,
+          "f1": 20.042091071502846,
+          "recall": 32.10812251930672,
+          "ndcg": 39.51742529955887,
+          "complete5": 12.903225806451612
+        }
+      },
+      "contrasts": {
+        "ettin": {
+          "complete": {
+            "points": 1.6589861751152073,
+            "low": -4.4036697247706424,
+            "high": 7.72093023255814
+          },
+          "complete5": {
+            "points": 2.9493087557603688,
+            "low": -4.363847780126849,
+            "high": 10.467512238540271
+          },
+          "f1": {
+            "points": -1.7905127905127871,
+            "low": -3.862469272411997,
+            "high": 0.23545987952634717
+          },
+          "recall": {
+            "points": -4.274034533709456,
+            "low": -7.538425224664862,
+            "high": -0.9976404090798842
+          },
+          "ndcg": {
+            "points": -2.9959139037753633,
+            "low": -5.425924261029979,
+            "high": -0.6494338887290221
+          }
+        },
+        "bekko": {
+          "complete": {
+            "points": 7.649769585253456,
+            "low": 2.3254775747508307,
+            "high": 13.11320754716981
+          },
+          "complete5": {
+            "points": 15.852534562211982,
+            "low": 9.302223582211344,
+            "high": 22.57152053954629
+          },
+          "f1": {
+            "points": 4.1079595785478125,
+            "low": 2.0240497192664537,
+            "high": 6.091428525051448
+          },
+          "recall": {
+            "points": 5.162873965699043,
+            "low": 1.7817771571641552,
+            "high": 8.36276263977009
+          },
+          "ndcg": {
+            "points": 6.521680466858505,
+            "low": 4.090170348079576,
+            "high": 8.901930925956197
+          }
+        },
+        "granite_r2": {
+          "complete": {
+            "points": 9.953917050691244,
+            "low": 5.024154589371981,
+            "high": 15.0
+          },
+          "complete5": {
+            "points": 17.235023041474655,
+            "low": 11.10047846889952,
+            "high": 23.490745832980792
+          },
+          "f1": {
+            "points": 6.3691703691703685,
+            "low": 4.1846421643249885,
+            "high": 8.473223197028025
+          },
+          "recall": {
+            "points": 8.771691434810627,
+            "low": 5.283082408465951,
+            "high": 12.298987343662011
+          },
+          "ndcg": {
+            "points": 9.515735203635561,
+            "low": 6.828316154848593,
+            "high": 12.141047991794728
+          }
+        },
+        "ultrabert": {
+          "complete": {
+            "points": 6.728110599078341,
+            "low": 1.2548017533373186,
+            "high": 12.25498102466793
+          },
+          "complete5": {
+            "points": 10.32258064516129,
+            "low": 3.5494110540622175,
+            "high": 17.24770642201835
+          },
+          "f1": {
+            "points": 0.953444328444329,
+            "low": -1.1574684195706113,
+            "high": 2.997022534631178
+          },
+          "recall": {
+            "points": 0.46663480254811485,
+            "low": -2.874458449043843,
+            "high": 3.803435636006664
+          },
+          "ndcg": {
+            "points": 2.100345263570719,
+            "low": -0.3753206854174466,
+            "high": 4.5650089435877845
+          }
+        },
+        "bm25": {
+          "complete": {
+            "points": 13.640552995391705,
+            "low": 8.75,
+            "high": 18.64265416311452
+          },
+          "complete5": {
+            "points": 22.304147465437786,
+            "low": 15.89041095890411,
+            "high": 28.962264150943398
+          },
+          "f1": {
+            "points": 9.523599148599171,
+            "low": 7.418543310486139,
+            "high": 11.650344517091604
+          },
+          "recall": {
+            "points": 13.129765370090455,
+            "low": 9.71573036833671,
+            "high": 16.563762922996403
+          },
+          "ndcg": {
+            "points": 13.477477596844274,
+            "low": 10.795227120662807,
+            "high": 16.13712656186572
+          }
+        }
+      },
+      "run_sha256": "bd8311a4e654207e3fc1680cc0591979cf016349aeca7072a7bf5b4137ca5127"
+    },
+    "musique": {
+      "means": {
+        "ettin": {
+          "complete": 36.905254447662394,
+          "f1": 52.93703331560201,
+          "recall": 69.02151427389353,
+          "ndcg": 79.81964664596816,
+          "complete5": 44.145635084815886
+        },
+        "bekko": {
+          "complete": 26.934215970211007,
+          "f1": 47.64712256437543,
+          "recall": 62.153496069507945,
+          "ndcg": 73.0925436881839,
+          "complete5": 32.519652461729414
+        },
+        "granite_r2": {
+          "complete": 27.596193628465038,
+          "f1": 48.056425714679825,
+          "recall": 62.90166873534718,
+          "ndcg": 74.48982727495071,
+          "complete5": 34.671079851055026
+        },
+        "ultrabert": {
+          "complete": 32.89201489449731,
+          "f1": 51.63130208641189,
+          "recall": 67.30106192249387,
+          "ndcg": 78.26221990852922,
+          "complete5": 40.21514273893256
+        },
+        "bm25": {
+          "complete": 12.825817128671908,
+          "f1": 35.32616190870192,
+          "recall": 45.95917804440751,
+          "ndcg": 56.406635577593335,
+          "complete5": 17.08729830368225
+        }
+      },
+      "contrasts": {
+        "ettin": {
+          "complete": {
+            "points": 6.297062474141498,
+            "low": 3.5542479003471943,
+            "high": 8.991395923724104
+          },
+          "complete5": {
+            "points": 7.952006619776583,
+            "low": 5.2114127752216755,
+            "high": 10.741860597734606
+          },
+          "f1": {
+            "points": 2.552357310321738,
+            "low": 1.406317658270783,
+            "high": 3.693940348041275
+          },
+          "recall": {
+            "points": 3.042338987725803,
+            "low": 1.5917714728989238,
+            "high": 4.466165737954824
+          },
+          "ndcg": {
+            "points": 0.9506390191866926,
+            "low": -0.12391352044377876,
+            "high": 2.0309697523687893
+          }
+        },
+        "bekko": {
+          "complete": {
+            "points": 16.268100951592885,
+            "low": 13.81769806966386,
+            "high": 18.775883744428537
+          },
+          "complete5": {
+            "points": 19.577989242863055,
+            "low": 17.00892184497243,
+            "high": 22.137087732639195
+          },
+          "f1": {
+            "points": 7.842268061548072,
+            "low": 6.670667882609296,
+            "high": 9.080113934257675
+          },
+          "recall": {
+            "points": 9.91035719211133,
+            "low": 8.471791826876782,
+            "high": 11.392433149153716
+          },
+          "ndcg": {
+            "points": 7.677741976970772,
+            "low": 6.605534559814278,
+            "high": 8.749876294634069
+          }
+        },
+        "granite_r2": {
+          "complete": {
+            "points": 15.60612329333885,
+            "low": 13.138850731404062,
+            "high": 18.056244830438377
+          },
+          "complete5": {
+            "points": 17.426561853537443,
+            "low": 14.911250264844536,
+            "high": 19.897437165306048
+          },
+          "f1": {
+            "points": 7.432964911243687,
+            "low": 6.309213595312733,
+            "high": 8.53259705375861
+          },
+          "recall": {
+            "points": 9.162184526272158,
+            "low": 7.7597305074547,
+            "high": 10.540503945925561
+          },
+          "ndcg": {
+            "points": 6.280458390204129,
+            "low": 5.190482986111191,
+            "high": 7.3399276305211645
+          }
+        },
+        "ultrabert": {
+          "complete": {
+            "points": 10.310302027306578,
+            "low": 7.668341818999714,
+            "high": 12.9539420024805
+          },
+          "complete5": {
+            "points": 11.88249896565991,
+            "low": 9.085670049712144,
+            "high": 14.656020485823168
+          },
+          "f1": {
+            "points": 3.8580885395117637,
+            "low": 2.687041819697686,
+            "high": 5.016526112284636
+          },
+          "recall": {
+            "points": 4.762791339125682,
+            "low": 3.302344068295446,
+            "high": 6.200934659399965
+          },
+          "ndcg": {
+            "points": 2.508065756625531,
+            "low": 1.5262365668309892,
+            "high": 3.5014235393959545
+          }
+        },
+        "bm25": {
+          "complete": {
+            "points": 30.37649979313198,
+            "low": 27.807008959728766,
+            "high": 32.95529449775298
+          },
+          "complete5": {
+            "points": 35.010343400910216,
+            "low": 32.340485265211505,
+            "high": 37.74388087278317
+          },
+          "f1": {
+            "points": 20.163228717221074,
+            "low": 18.72350696980917,
+            "high": 21.62551273943993
+          },
+          "recall": {
+            "points": 26.10467521721195,
+            "low": 24.31989512515158,
+            "high": 27.908436752960274
+          },
+          "ndcg": {
+            "points": 24.363650087561588,
+            "low": 22.886070803638436,
+            "high": 25.941848196819727
+          }
+        }
+      },
+      "run_sha256": "8a973f9eb1bed7f666cae01a00dd633ee0a3018eec529189bf4ccc34016eb1ad"
+    }
+  }
+}
