@@ -1,0 +1,195 @@
+{
+  "exploratory": true,
+  "draws": 10000,
+  "rng_seed": 7411,
+  "seeds": [
+    42,
+    73,
+    101,
+    151,
+    211
+  ],
+  "analysis_sha256": "f5c789b8d93bb6500d13ab6f39a7223b459ead2e05ccfe34bdf854c6102067a1",
+  "method": "Paired first-component clusters and fitted seeds within each hop group",
+  "results": {
+    "qasper": {
+      "by_seed": {
+        "42": {
+          "eligible": 217,
+          "feasible": 73,
+          "first": 32,
+          "selected": 28,
+          "recovered": 9,
+          "lost": 13
+        },
+        "73": {
+          "eligible": 217,
+          "feasible": 77,
+          "first": 38,
+          "selected": 34,
+          "recovered": 6,
+          "lost": 10
+        },
+        "101": {
+          "eligible": 217,
+          "feasible": 69,
+          "first": 30,
+          "selected": 24,
+          "recovered": 8,
+          "lost": 14
+        },
+        "151": {
+          "eligible": 217,
+          "feasible": 66,
+          "first": 30,
+          "selected": 27,
+          "recovered": 9,
+          "lost": 12
+        },
+        "211": {
+          "eligible": 217,
+          "feasible": 71,
+          "first": 27,
+          "selected": 24,
+          "recovered": 9,
+          "lost": 12
+        }
+      },
+      "question_seed_counts": {
+        "eligible": 1085,
+        "feasible": 356,
+        "first": 157,
+        "selected": 137,
+        "recovered": 41,
+        "lost": 61
+      },
+      "percent": {
+        "feasible": 32.8110599078341,
+        "first": 14.47004608294931,
+        "selected": 12.626728110599078
+      }
+    },
+    "musique": {
+      "by_seed": {
+        "42": {
+          "eligible": 2417,
+          "feasible": 1049,
+          "first": 480,
+          "selected": 767,
+          "recovered": 337,
+          "lost": 50
+        },
+        "73": {
+          "eligible": 2417,
+          "feasible": 1072,
+          "first": 509,
+          "selected": 778,
+          "recovered": 326,
+          "lost": 57
+        },
+        "101": {
+          "eligible": 2417,
+          "feasible": 1045,
+          "first": 503,
+          "selected": 791,
+          "recovered": 345,
+          "lost": 57
+        },
+        "151": {
+          "eligible": 2417,
+          "feasible": 1071,
+          "first": 525,
+          "selected": 835,
+          "recovered": 349,
+          "lost": 39
+        },
+        "211": {
+          "eligible": 2417,
+          "feasible": 1066,
+          "first": 514,
+          "selected": 808,
+          "recovered": 342,
+          "lost": 48
+        }
+      },
+      "question_seed_counts": {
+        "eligible": 12085,
+        "feasible": 5303,
+        "first": 2531,
+        "selected": 3979,
+        "recovered": 1699,
+        "lost": 251
+      },
+      "percent": {
+        "feasible": 43.88084402151427,
+        "first": 20.943318163011998,
+        "selected": 32.92511377741001
+      },
+      "by_hop": {
+        "2": {
+          "questions": 1252,
+          "clusters": 1114,
+          "hybrid_minus": {
+            "setce": {
+              "points": 3.7380191693290734,
+              "low": 0.6539834161817463,
+              "high": 6.694001299756292
+            },
+            "uniform": {
+              "points": -0.04792332268370607,
+              "low": -1.203852327447833,
+              "high": 1.0793650793650793
+            },
+            "mix": {
+              "points": 1.9808306709265175,
+              "low": 0.4971140298469315,
+              "high": 3.4972854582863206
+            }
+          }
+        },
+        "3": {
+          "questions": 760,
+          "clusters": 445,
+          "hybrid_minus": {
+            "setce": {
+              "points": -4.526315789473684,
+              "low": -9.567777571193952,
+              "high": 0.5398465469112244
+            },
+            "uniform": {
+              "points": 0.15789473684210525,
+              "low": -1.7543859649122806,
+              "high": 2.094597909946025
+            },
+            "mix": {
+              "points": 1.0526315789473684,
+              "low": -1.428619625988047,
+              "high": 3.3585068866857393
+            }
+          }
+        },
+        "4": {
+          "questions": 405,
+          "clusters": 216,
+          "hybrid_minus": {
+            "setce": {
+              "points": -8.88888888888889,
+              "low": -13.842976820536043,
+              "high": -4.053108033241001
+            },
+            "uniform": {
+              "points": 0.691358024691358,
+              "low": -0.6500407268170426,
+              "high": 2.2705314009661834
+            },
+            "mix": {
+              "points": 1.7777777777777777,
+              "low": 0.3507507962991052,
+              "high": 3.3831034222825265
+            }
+          }
+        }
+      }
+    }
+  }
+}

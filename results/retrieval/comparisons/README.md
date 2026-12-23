@@ -18,7 +18,7 @@ The strongest comparator was selected after inspecting the development means. It
 
 QASPER has a stronger frozen comparator outside the five additions. Ettin reaches 17.97 on Complete@3. Its gap to hybrid TAN is uncertain, with TAN minus Ettin at +1.66 [−4.40, +7.72]. Ettin also retrieves more of the union of annotated evidence, with a 4.27 point recall advantage.
 
-On MuSiQue, the SetCE adaptation retrieves all required paragraphs more often on three- and four-hop questions. Hybrid TAN leads on two-hop questions. These are descriptive subgroups. At a budget of four, partial coverage favors TAN over SetCE on F1 by +1.30 [+0.09, +2.46] and on recall by +2.13 [+0.63, +3.57]. A reader that requires every supporting paragraph may favor a different ranking from one that can use partial evidence.
+On MuSiQue, the SetCE adaptation retrieves all required paragraphs more often on three- and four-hop questions. Hybrid TAN scores above SetCE on two-hop questions. These are descriptive subgroups. At a budget of four, partial coverage favors TAN over SetCE on F1 by +1.30 [+0.09, +2.46] and on recall by +2.13 [+0.63, +3.57]. A reader that requires every supporting paragraph may favor a different ranking from one that can use partial evidence.
 
 The most direct test of learning is the hybrid against equal transfer. The Complete differences are −1.38 [−4.78, +1.75] on QASPER and +0.14 [−0.86, +1.14] on MuSiQue. Neither interval separates learned from equal weighting.
 
@@ -28,7 +28,7 @@ The most direct test of learning is the hybrid against equal transfer. The Compl
 - MuSiQue-Ans uses 19,938 training questions and 2,417 development questions, with 48,315 candidate slots. Complete@4 and Complete@5 require all supporting paragraphs. All 2,417 qualify. Clustering by the first decomposition component gives 1,749 groups and can miss other overlap.
 - Scores range from 0 to 100. F1 and recall use the union of annotated evidence. nDCG uses binary relevance at 10. Complete@5 measures sensitivity to a larger cutoff on the same ordering. For set methods the order after the selected set depends on the fallback ranking.
 - Fitted rows show the mean across seeds 42, 73, 101, 151 and 211. SD is the sample standard deviation of the five Complete@K scores. Each frozen scorer and the deterministic BEAR proxy ran once.
-- The last column gives hybrid TAN minus each new comparison in percentage points, with a paired percentile 95% interval from 10,000 draws of seeds and question clusters. The frozen outputs stay fixed. The [separate within-TAN report](../hybrid/README.md) gives contrasts for the architectural controls. No multiplicity correction was applied.
+- The last column gives hybrid TAN minus each external comparison in percentage points, with a paired percentile 95% interval from 10,000 draws of seeds and question clusters. The frozen outputs stay fixed. The [separate within-TAN report](../hybrid/README.md) gives contrasts for the architectural controls. No multiplicity correction was applied.
 
 ## QASPER
 
@@ -38,7 +38,7 @@ The most direct test of learning is the hybrid against equal transfer. The Compl
 | Equal transfer | 21.01 | 1.48 | 29.49 | 45.08 | 53.03 | 36.31 | — |
 | Fixed mix | 19.45 | 1.28 | 29.23 | 44.90 | 52.53 | 35.58 | — |
 | MiniLM cosine | 7.37 | — | 21.82 | 33.99 | 41.31 | 18.43 | +12.26 [+7.55, +17.19] |
-| Contriever cosine | 8.76 | — | 23.35 | 36.61 | 44.35 | 16.13 | +10.88 [+5.77, +16.12] |
+| Contriever dot product | 8.76 | — | 23.35 | 36.61 | 44.35 | 16.13 | +10.88 [+5.77, +16.12] |
 | BGE-M3 dense | 13.82 | — | 28.52 | 44.80 | 50.34 | 23.96 | +5.81 [+0.60, +10.98] |
 | Ettin 32M | 17.97 | — | 31.36 | 49.51 | 55.99 | 32.26 | +1.66 [-4.40, +7.72] |
 | CAGE adaptation | 7.83 | 0.33 | 22.68 | 35.30 | 42.78 | 18.62 | +11.80 [+7.16, +16.68] |
@@ -55,7 +55,7 @@ The most direct test of learning is the hybrid against equal transfer. The Compl
 | Equal transfer | 43.06 | 0.66 | 55.52 | 72.08 | 81.01 | 51.49 | — |
 | Fixed mix | 41.55 | 1.22 | 55.05 | 71.47 | 80.89 | 50.07 | — |
 | MiniLM cosine | 22.47 | — | 45.18 | 58.99 | 70.70 | 28.38 | +20.74 [+18.34, +23.18] |
-| Contriever cosine | 25.03 | — | 46.57 | 60.51 | 71.07 | 33.88 | +18.17 [+15.66, +20.71] |
+| Contriever dot product | 25.03 | — | 46.57 | 60.51 | 71.07 | 33.88 | +18.17 [+15.66, +20.71] |
 | BGE-M3 dense | 30.86 | — | 49.35 | 64.53 | 75.59 | 39.06 | +12.34 [+9.85, +14.88] |
 | Ettin 32M | 36.91 | — | 52.94 | 69.02 | 79.82 | 44.15 | +6.30 [+3.55, +8.99] |
 | CAGE adaptation | 22.18 | 0.08 | 44.88 | 58.63 | 70.35 | 28.59 | +21.03 [+18.60, +23.46] |
@@ -72,7 +72,32 @@ The most direct test of learning is the hybrid against equal transfer. The Compl
 | 3 | 760 | 32.03 | 31.87 | 11.03 | 23.55 | 9.34 | 36.55 | 19.21 |
 | 4 | 405 | 11.16 | 10.47 | 2.52 | 3.46 | 6.12 | 20.05 | 12.49 |
 
-Each cell reports Complete@4. Hop counts are used only in this analysis.
+Each method column reports Complete@4. Hop counts enter the analysis after scoring.
+
+| Hops | Hybrid minus SetCE | Hybrid minus fixed mix | Hybrid minus equal transfer |
+|---|---:|---:|---:|
+| 2 | +3.74 [+0.65, +6.69] | +1.98 [+0.50, +3.50] | −0.05 [−1.20, +1.08] |
+| 3 | −4.53 [−9.57, +0.54] | +1.05 [−1.43, +3.36] | +0.16 [−1.75, +2.09] |
+| 4 | −8.89 [−13.84, −4.05] | +1.78 [+0.35, +3.38] | +0.69 [−0.65, +2.27] |
+
+The post-hoc intervals resample first-component clusters and seeds within each subgroup. These subgroup comparisons suggest a follow-up on longer evidence chains. A fresh evaluation is needed to test for an interaction between the method and the number of hops.
+
+## Can the reranker recover a full evidence set?
+
+We checked whether **any single proposal** among the up to ten ParaSet candidates contained a full reference. This upper bound uses gold labels after prediction. It cannot be deployed as a ranking method.
+
+| Dataset | Eligible question–seed pairs | Proposal ceiling | First proposal | After SetCE | Successes gained | Successes lost |
+|---|---:|---:|---:|---:|---:|---:|
+| QASPER | 1,085 | 32.81 | 14.47 | 12.63 | 41 | 61 |
+| MuSiQue | 12,085 | 43.88 | 20.94 | 32.93 | 1,699 | 251 |
+
+On QASPER, SetCE picked a complete set in 137 of 356 cases where a complete proposal was available. On MuSiQue, it did so in 3,979 of 5,303 cases. The MuSiQue ceiling for this proposal list is slightly below standalone SetCE at 44.18. Improving the reranker alone cannot close the entire gap there. The counts pool five runs of each question and are descriptive.
+
+[Selection diagnostics](selection.json) include the counts for each seed and the subgroup intervals. To repeat them, put both training exports and the two comparison ZIPs in the same directory using their original filenames. Point the analysis argument to the report produced from those same archives.
+
+```sh
+python retrieval/analyze_selection.py --runs runs/archives --analysis runs/paired.json --out runs/selection.json
+```
 
 ## How the comparisons differ from the papers
 
