@@ -1,5 +1,7 @@
 # Retrieval results
 
+On HotpotQA distractor, one learned transfer step retrieved both supporting passages in the first four for **94.93%** of development questions. The gain over assigning each destination a score shared by all sources was **4.46 percentage points** (paired 95% interval +4.06 to +4.88). The corresponding gain was **5.37** on MuSiQue-Ans and **1.29** on QASPER, where the interval included zero. [Follow-up results and controls](followup/README.md).
+
 ## Complete evidence sets
 
 The [directed transfer experiment](transfer/README.md) tests how learned transition weights and walk length affect complete evidence retrieval. It includes a matched two-by-two comparison, validation graph diagnostics and an [independent Colab run](../../notebooks/TAN_transfer.ipynb).

@@ -1,0 +1,734 @@
+{
+  "archive_sha256": "da38d9adfaaddbba0b749ba1c563e1ac96a946f59f965330fa8f581bd7a61144",
+  "source": {
+    "bridge_run.py": "2c86a7066c2d9c80fe8d5b9ba133fa22d0d38783f60859894d9b70b0d2b315e4",
+    "bridge_model.py": "b7360500870d34b2cd6944028ee17a62e5ad3d0aee112098455dd2154ae223cb",
+    "bridge_data.py": "e7d59e8c3a80c8693603674711ed19e2f794bc077bce79725148757bd56674e2",
+    "bridge_report.py": "5ed09ea1b82991f59acd24e9c51f10049d150f039595911d5a869a01136e8608",
+    "data.py": "65ba09b14c8548bba3d19976c31086d7ab1cd03271b1783221850d434e94eee5",
+    "contextual.py": "ea62e1c2cd2bd8039daaeb6887ed9a67192e2d4c0b5a74df9b39578d710bf57b",
+    "bridge_encoder.py": "0cc174801b8dc7a8f4874961eb75f82c21f61f4ee71ee18ad8af5f11f488db6a",
+    "v2_model.py": "818e0d9d553cf3520e579f9bfb997ae0a711f67822409981002a7c28302afc1a",
+    "v2_sets.py": "883abe9b81874818bc053d2fe6a78bff08aef30915d1165e4bd3bc0258e2c8ee",
+    "h3_musique.py": "c404303ff6194b740ad436386ef7994267f9df521d6edd3a1e002f7bb7be5414",
+    "h3_sets.py": "2af574dd4409b63d81cc2973acc342952965ecb9ee1db0a35fda126938206a81",
+    "h3_model.py": "924625462bea2e1aca3a1fc26803d30f2c723b6e5fb30f4c48c08f30372fb418",
+    "h3_run.py": "4f2472eea0dd91f72b0a59979449e484639484c3a2216721439e1cc526588398",
+    "h5_model.py": "9d3320511a57156afcdda57c8cdd499f017d79c0f4ec37fc52da5cb8503c0a33",
+    "h5_data.py": "a305aecb303f5f74be6064f091925bdcf3ef457ec368797d87dd28c46d1d6f0e",
+    "h5_links.py": "738504344533eaa2ee1d04c02f683fe7cd4026a531f45afba4df330111405c40",
+    "h5_run.py": "5d87b8f8c4e4c5319a5e36673784e6e5e7efb2c7c5f8408a968aed784509faa3",
+    "h4_paraset.py": "3a0c495a2f0156a6944b17f4a159ab99e9e872de56d1810c059c1bd2f22379c8",
+    "h6_hotpot.py": "7b3ba36a3784c0c759c290fe5d3efe46958092550e912823069553565f9e935b",
+    "h6_setce.py": "8a2e67904ddf78d7465c181e8ac8b4c21091a5381a4488463dfdb69ee658017a",
+    "h6_run.py": "06045a90d609d630b9936ef2696318882c08584517bf2a83af27ea15336a0b10"
+  },
+  "datasets": {
+    "musique": {
+      "questions": 2417,
+      "candidates": 48315,
+      "labels_sha256": "ab00d3584c19899406e80f292f63f56c37a8d32c152ada7aa8fc75c354c96045",
+      "input_sha256": "4a6b9d597a782273c66a743c0b5f5c8cd6d7b82e8be9d8a8e9ad931c69381976",
+      "graph_sha256": "a752e614a2d38fa9dba814ccef045ae3aa085672665cf07c578de81b9c27aeeb",
+      "archive_sha256": "33acb19a83b835a99b7275d1e07b33df33fa56ca745560adde1d7e4cd6af7d6d",
+      "aligned_predictions": 20,
+      "max_embedding_error": 0.0,
+      "identical_labels": true,
+      "identical_graph": true
+    },
+    "qasper": {
+      "questions": 888,
+      "candidates": 40973,
+      "labels_sha256": "fbeef612f2cb849fbff61657e986ef57905425f60aeae19a74bc5a91ebb2b550",
+      "input_sha256": "d836661a754c70201adc8b3123a8f37c41738be1b2f588578a5b8fe6a39b73f8",
+      "graph_sha256": "b900f6a2545ab36f877c01377bef771a225cc011bc9a2e382aa1d3394b1179bc",
+      "archive_sha256": "90b26c3e0cc86d04464d01a7d1ea03d3456d2d828bfbc3d457d741b151693134",
+      "aligned_predictions": 20,
+      "max_embedding_error": 0.0,
+      "identical_labels": true,
+      "identical_graph": true
+    },
+    "hotpot": {
+      "questions": 7405,
+      "candidates": 73700,
+      "labels_sha256": "4c53dd1833ff505ba984e65eba431f5d3d605c7133b368331896c49f5d43470f",
+      "input_sha256": "c996c39156bb277344737494f8037e4152f52c9bd6a80147cf190db4c8fb7331",
+      "graph_sha256": "fd0fb162880b63c5991508982c35c04b1a17976e9e7d37b826ff15a2e3c4f510"
+    }
+  },
+  "completed": 40,
+  "complete_grid": true,
+  "joint_sample": null,
+  "joint_sampling": "all",
+  "hardware": [
+    "NVIDIA RTX PRO 6000 Blackwell Server Edition MIG 2g.48gb"
+  ],
+  "calls": 4,
+  "measured_seconds": 329.40490123597556,
+  "versions": {
+    "torch": "2.9.1+cu128",
+    "numpy": "1.26.4"
+  },
+  "fits": [
+    {
+      "dataset": "musique",
+      "mode": "destination",
+      "seed": 42,
+      "parameters": 29509,
+      "validation_questions": 2417,
+      "weights_sha256": "56d1717cfb45f05754b3f3e6e227dd5814c0e9d8a0bb3a385fecf8816bdbb344",
+      "predictions_sha256": "44e760c5ab4cdee4a4b81c988f21aec204562ef7a1681c54e09873ebddc7824a",
+      "routing_error": 3.604759558628601e-07,
+      "mass_error": 8.588915978435807e-08,
+      "transfer_error": 5.053410223609944e-07,
+      "replay_errors": {
+        "base": 4.887580871582031e-06,
+        "weights": 1.5497207641601562e-06,
+        "scores": 7.569789886474609e-06
+      }
+    },
+    {
+      "dataset": "musique",
+      "mode": "lexical",
+      "seed": 42,
+      "parameters": 29505,
+      "validation_questions": 2417,
+      "weights_sha256": "d494497f9712bca641a02fb62ab8e0c5f7ded048473218b3888c49acb23b4513",
+      "predictions_sha256": "9cd3a0a1fdd3b3d85ab9224594ed29e4b2d349938096931d42bee3e224bb9b65",
+      "routing_error": 2.3933471948733853e-07,
+      "mass_error": 1.0924621063335138e-07,
+      "transfer_error": 4.952304113459149e-07,
+      "replay_errors": {
+        "base": 6.854534149169922e-06,
+        "weights": 2.384185791015625e-07,
+        "scores": 6.794929504394531e-06
+      }
+    },
+    {
+      "dataset": "musique",
+      "mode": "destination",
+      "seed": 73,
+      "parameters": 29509,
+      "validation_questions": 2417,
+      "weights_sha256": "5d89d0274e2ea5e69f210816be2f1576e3af5dfcce92a680931581a3f3075d31",
+      "predictions_sha256": "6317bb69f091c5654a576e815d5c015765304cb3eb86af610f2fb81f95f0f474",
+      "routing_error": 3.431602629833108e-07,
+      "mass_error": 9.988926241710772e-08,
+      "transfer_error": 4.0477308438369164e-07,
+      "replay_errors": {
+        "base": 4.5299530029296875e-06,
+        "weights": 1.2218952178955078e-06,
+        "scores": 5.841255187988281e-06
+      }
+    },
+    {
+      "dataset": "musique",
+      "mode": "lexical",
+      "seed": 73,
+      "parameters": 29505,
+      "validation_questions": 2417,
+      "weights_sha256": "e64906f960c978dde0b12dc9f159c9ed47e35e0e4da87c9653dfad65c37711c1",
+      "predictions_sha256": "4c15d4a6f426a21bf8d42dde9541d58a6a7e69539b5d4ba2db2e44f2426b5ee5",
+      "routing_error": 2.3933471948733853e-07,
+      "mass_error": 1.1528329957322114e-07,
+      "transfer_error": 4.18411728375645e-07,
+      "replay_errors": {
+        "base": 9.000301361083984e-06,
+        "weights": 2.384185791015625e-07,
+        "scores": 9.000301361083984e-06
+      }
+    },
+    {
+      "dataset": "musique",
+      "mode": "destination",
+      "seed": 101,
+      "parameters": 29509,
+      "validation_questions": 2417,
+      "weights_sha256": "299cd79a5c92733199ddde11ff6df92ed0e933359ea78a089979c2006e1fbeec",
+      "predictions_sha256": "d7db47af1172c1a07d42251f57cdafb7c89af47969647ce1cc27a1a3a3d60ea3",
+      "routing_error": 4.346436245916685e-07,
+      "mass_error": 9.405480683177814e-08,
+      "transfer_error": 4.7027960015100234e-07,
+      "replay_errors": {
+        "base": 7.152557373046875e-06,
+        "weights": 1.3709068298339844e-06,
+        "scores": 9.059906005859375e-06
+      }
+    },
+    {
+      "dataset": "musique",
+      "mode": "lexical",
+      "seed": 101,
+      "parameters": 29505,
+      "validation_questions": 2417,
+      "weights_sha256": "740460e932985ec662430bb58ade0462819fa0b979d83336f1affda11e7107aa",
+      "predictions_sha256": "289a2d0985ee72071e9cfe7ac6d5142ce5115d1802f12023433bdf5f8af9994e",
+      "routing_error": 2.3933471948733853e-07,
+      "mass_error": 1.054211535844729e-07,
+      "transfer_error": 4.799999544502498e-07,
+      "replay_errors": {
+        "base": 5.7220458984375e-06,
+        "weights": 2.384185791015625e-07,
+        "scores": 5.7220458984375e-06
+      }
+    },
+    {
+      "dataset": "musique",
+      "mode": "destination",
+      "seed": 151,
+      "parameters": 29509,
+      "validation_questions": 2417,
+      "weights_sha256": "bcba585097a48bb03ad6abad3b8e350c1c32307f131b3fbdfa128d34091fb6ef",
+      "predictions_sha256": "d5da39ff5f9904d8b53b3f07181391ab5c18b7e0de60fe991419b3da7f947d05",
+      "routing_error": 3.7525595264487066e-07,
+      "mass_error": 8.807986051628802e-08,
+      "transfer_error": 4.651221541251971e-07,
+      "replay_errors": {
+        "base": 4.5299530029296875e-06,
+        "weights": 1.4901161193847656e-06,
+        "scores": 7.62939453125e-06
+      }
+    },
+    {
+      "dataset": "musique",
+      "mode": "lexical",
+      "seed": 151,
+      "parameters": 29505,
+      "validation_questions": 2417,
+      "weights_sha256": "0909317178cce87c2410b567ab88a79bc57be7e74579ad2e140de73057217761",
+      "predictions_sha256": "2099c1b608a0cb8938bc9d273c84673e826226fb5082d06f0c9852055c47ae1b",
+      "routing_error": 2.3933471948733853e-07,
+      "mass_error": 1.1074999317628453e-07,
+      "transfer_error": 4.430869671168125e-07,
+      "replay_errors": {
+        "base": 7.987022399902344e-06,
+        "weights": 2.384185791015625e-07,
+        "scores": 7.987022399902344e-06
+      }
+    },
+    {
+      "dataset": "musique",
+      "mode": "destination",
+      "seed": 211,
+      "parameters": 29509,
+      "validation_questions": 2417,
+      "weights_sha256": "6638b194c9b1fed9a2187cb9b402f57ed277310e81a579bd1482b4c80ceb5881",
+      "predictions_sha256": "6f0dabecca8f8a09863d67be81c4484d3f36f1fc4a8a6e554b1fe03f66affd77",
+      "routing_error": 2.877198405082382e-07,
+      "mass_error": 1.197047078127511e-07,
+      "transfer_error": 5.152895115045908e-07,
+      "replay_errors": {
+        "base": 4.410743713378906e-06,
+        "weights": 1.0132789611816406e-06,
+        "scores": 6.318092346191406e-06
+      }
+    },
+    {
+      "dataset": "musique",
+      "mode": "lexical",
+      "seed": 211,
+      "parameters": 29505,
+      "validation_questions": 2417,
+      "weights_sha256": "09ea2b2295fd03e48552310d8c2168cea208254defc98d15cc67e29270af6f79",
+      "predictions_sha256": "efbb7b8f88f291d6e564b396e4392c9da5214734232ca76449640be2ac090453",
+      "routing_error": 2.3933471948733853e-07,
+      "mass_error": 1.1487377948871114e-07,
+      "transfer_error": 4.2700432345554873e-07,
+      "replay_errors": {
+        "base": 7.62939453125e-06,
+        "weights": 2.384185791015625e-07,
+        "scores": 7.62939453125e-06
+      }
+    },
+    {
+      "dataset": "musique",
+      "mode": "setce",
+      "seed": 42,
+      "parameters": 27649,
+      "validation_questions": 2417,
+      "weights_sha256": "5617786969080fd46923ff1e1681d0c309259f124ea2c3e6ce4eaf40deb9b838",
+      "predictions_sha256": "c7a552bf025a4f2bd731f65b04ca8afd6105cc1f0bd26cbb1b5696a9ae1ca7bb",
+      "questions_searched": 2417,
+      "max_singleton_error": 4.947185516357422e-06,
+      "rank_orders_changed": 0,
+      "selected_sets_changed": 0,
+      "max_changed_set_score_gap": 0.0
+    },
+    {
+      "dataset": "musique",
+      "mode": "setce",
+      "seed": 73,
+      "parameters": 27649,
+      "validation_questions": 2417,
+      "weights_sha256": "d2617d850d9bca7c5aefa8b77977db44281bb7402ab4d59bf02da29548c5eb59",
+      "predictions_sha256": "330b8a7544b48c448b32de3ffa1d3575c1235388c5236e75318be6bb9139a823",
+      "questions_searched": 2417,
+      "max_singleton_error": 4.604458808898926e-06,
+      "rank_orders_changed": 0,
+      "selected_sets_changed": 0,
+      "max_changed_set_score_gap": 0.0
+    },
+    {
+      "dataset": "musique",
+      "mode": "setce",
+      "seed": 101,
+      "parameters": 27649,
+      "validation_questions": 2417,
+      "weights_sha256": "fcef762d15889974dc94188083e1df9d5fc5edbb80d9b43076d491c67540ccb4",
+      "predictions_sha256": "bceb26516eb85d9273d15bc6bd66e5eab093be765937f70d6034f7fb1b7f2ef7",
+      "questions_searched": 2417,
+      "max_singleton_error": 4.410743713378906e-06,
+      "rank_orders_changed": 0,
+      "selected_sets_changed": 0,
+      "max_changed_set_score_gap": 0.0
+    },
+    {
+      "dataset": "musique",
+      "mode": "setce",
+      "seed": 151,
+      "parameters": 27649,
+      "validation_questions": 2417,
+      "weights_sha256": "671a0fa00d8211c84659ae47e6327f8203b95a2e1afc16ab05ed11c7540f5397",
+      "predictions_sha256": "2aa7668afe0360032b38292ca15eda4f76de9d83f81db25c81c2f2e5122c32e8",
+      "questions_searched": 2417,
+      "max_singleton_error": 3.814697265625e-06,
+      "rank_orders_changed": 0,
+      "selected_sets_changed": 0,
+      "max_changed_set_score_gap": 0.0
+    },
+    {
+      "dataset": "musique",
+      "mode": "setce",
+      "seed": 211,
+      "parameters": 27649,
+      "validation_questions": 2417,
+      "weights_sha256": "123bfbde1a71ec809a65d51fd75a297a64a9ba3bf6bab2b0a60f6c83cac72d94",
+      "predictions_sha256": "e59cbfb89b00e257ac09cae1faeb53f4921929f84c6a54dc5dc34f3f9a4e83fc",
+      "questions_searched": 2417,
+      "max_singleton_error": 3.337860107421875e-06,
+      "rank_orders_changed": 0,
+      "selected_sets_changed": 0,
+      "max_changed_set_score_gap": 0.0
+    },
+    {
+      "dataset": "qasper",
+      "mode": "destination",
+      "seed": 42,
+      "parameters": 29509,
+      "validation_questions": 888,
+      "weights_sha256": "f44f25ac5fb33f401f87c5cfda0151368d0940706759436e01477c460cb74dbf",
+      "predictions_sha256": "1315da93246cf0515525d5f8e2db1f7d9ac85c4bc49cc9cebce7d8b43a4d5729",
+      "routing_error": 3.1620985552205383e-07,
+      "mass_error": 7.559866155304462e-08,
+      "transfer_error": 4.788574550218527e-07,
+      "replay_errors": {
+        "base": 4.827976226806641e-06,
+        "weights": 1.043081283569336e-06,
+        "scores": 5.9604644775390625e-06
+      }
+    },
+    {
+      "dataset": "qasper",
+      "mode": "lexical",
+      "seed": 42,
+      "parameters": 29505,
+      "validation_questions": 888,
+      "weights_sha256": "4ab9baf94751fe897510f84275bded6760101f92986ce1506f3ad027ff342c48",
+      "predictions_sha256": "c5f765be4f4545f9d93d2f22e4967900fc2f2be09a59bfd685604a5b70e4094e",
+      "routing_error": 2.722895851015039e-07,
+      "mass_error": 9.063808925624528e-08,
+      "transfer_error": 3.810037583207304e-07,
+      "replay_errors": {
+        "base": 5.4836273193359375e-06,
+        "weights": 1.7881393432617188e-07,
+        "scores": 5.364418029785156e-06
+      }
+    },
+    {
+      "dataset": "qasper",
+      "mode": "destination",
+      "seed": 73,
+      "parameters": 29509,
+      "validation_questions": 888,
+      "weights_sha256": "1aaddf2e542fe80319d975a7c5ec9b6a42bd86e1f1af877c7265526c7e96bce6",
+      "predictions_sha256": "d56fe83219e9c30b409154a0beb929be021bf5727650e9b38322fa7c6d50eb26",
+      "routing_error": 2.0520128224399414e-07,
+      "mass_error": 6.011452369225623e-08,
+      "transfer_error": 4.620746993921898e-07,
+      "replay_errors": {
+        "base": 3.5762786865234375e-06,
+        "weights": 7.748603820800781e-07,
+        "scores": 5.245208740234375e-06
+      }
+    },
+    {
+      "dataset": "qasper",
+      "mode": "lexical",
+      "seed": 73,
+      "parameters": 29505,
+      "validation_questions": 888,
+      "weights_sha256": "6b351ed2c52d26a246bc94b64b7b916b2a29331636d4486560ab7bc2554481a7",
+      "predictions_sha256": "6bf20e810b4cf699c2ef4a2c4a4266e9847000d1a9d2a90063a140d4e356d29f",
+      "routing_error": 2.722895851015039e-07,
+      "mass_error": 7.483252240092497e-08,
+      "transfer_error": 4.725071498512534e-07,
+      "replay_errors": {
+        "base": 4.112720489501953e-06,
+        "weights": 1.7881393432617188e-07,
+        "scores": 4.112720489501953e-06
+      }
+    },
+    {
+      "dataset": "qasper",
+      "mode": "destination",
+      "seed": 101,
+      "parameters": 29509,
+      "validation_questions": 888,
+      "weights_sha256": "83b2c276ede5fb98f5eb87eeb8f9ac8781f4584225c17442a484b145082b3152",
+      "predictions_sha256": "72426c7a99c7000433dde58e497c349d01b5b80a11b18618fcb9abfa4e6458f1",
+      "routing_error": 2.5121281799211914e-07,
+      "mass_error": 8.329121214956103e-08,
+      "transfer_error": 5.033021537315108e-07,
+      "replay_errors": {
+        "base": 3.0994415283203125e-06,
+        "weights": 8.940696716308594e-07,
+        "scores": 4.76837158203125e-06
+      }
+    },
+    {
+      "dataset": "qasper",
+      "mode": "lexical",
+      "seed": 101,
+      "parameters": 29505,
+      "validation_questions": 888,
+      "weights_sha256": "dba1e260af858e04a64244447630c1680a3cb766d57b15dc5a10ecda1de4d400",
+      "predictions_sha256": "4b4e9d3fe85d1c42d88d3890c0ee538c0e56bd1ad8bfa15bdc66fec75c27d364",
+      "routing_error": 2.722895851015039e-07,
+      "mass_error": 7.460756079602504e-08,
+      "transfer_error": 4.281532204331029e-07,
+      "replay_errors": {
+        "base": 5.900859832763672e-06,
+        "weights": 1.7881393432617188e-07,
+        "scores": 5.751848220825195e-06
+      }
+    },
+    {
+      "dataset": "qasper",
+      "mode": "destination",
+      "seed": 151,
+      "parameters": 29509,
+      "validation_questions": 888,
+      "weights_sha256": "bbfc54f6de47c577912e060b1e1952b5b7497a5d5a42a5e9197adf88a5b21dac",
+      "predictions_sha256": "9625f0136369e34fab05b75fc7cc1e4137353b190f53e95481daeea645c41838",
+      "routing_error": 2.6224071791869363e-07,
+      "mass_error": 6.725160117682094e-08,
+      "transfer_error": 4.717492210204455e-07,
+      "replay_errors": {
+        "base": 3.814697265625e-06,
+        "weights": 1.0728836059570312e-06,
+        "scores": 5.4836273193359375e-06
+      }
+    },
+    {
+      "dataset": "qasper",
+      "mode": "lexical",
+      "seed": 151,
+      "parameters": 29505,
+      "validation_questions": 888,
+      "weights_sha256": "61f795a687123aaa80468045f2ef6c5c80cb2b17c001bb2df5f9f3570eee87ab",
+      "predictions_sha256": "541057c6488ae718594b196b49649b1a51a89ac32100a9c1aad9ece202bb49c9",
+      "routing_error": 2.722895851015039e-07,
+      "mass_error": 7.95435814993084e-08,
+      "transfer_error": 3.803121462198078e-07,
+      "replay_errors": {
+        "base": 4.947185516357422e-06,
+        "weights": 1.7881393432617188e-07,
+        "scores": 4.872679710388184e-06
+      }
+    },
+    {
+      "dataset": "qasper",
+      "mode": "destination",
+      "seed": 211,
+      "parameters": 29509,
+      "validation_questions": 888,
+      "weights_sha256": "273a933d267d578042250276fbacf7f2c1de03fad87a259141f4144645f0bff5",
+      "predictions_sha256": "bda240c3dbd6a220630181317645e2c43cd1f8c10470e5c0d3c53d1228229e70",
+      "routing_error": 2.7946687497504286e-07,
+      "mass_error": 7.028449955370775e-08,
+      "transfer_error": 4.3211203504256446e-07,
+      "replay_errors": {
+        "base": 4.5299530029296875e-06,
+        "weights": 1.1324882507324219e-06,
+        "scores": 5.245208740234375e-06
+      }
+    },
+    {
+      "dataset": "qasper",
+      "mode": "lexical",
+      "seed": 211,
+      "parameters": 29505,
+      "validation_questions": 888,
+      "weights_sha256": "e7be82c3d967cfa26f52e21f2869a4c1d11c5414851d88df4b162b8bf56e3a53",
+      "predictions_sha256": "b34c247594472d834d79c607b6a043633b7e4269cd28639fafb63b71f07778c0",
+      "routing_error": 2.722895851015039e-07,
+      "mass_error": 8.106020110698609e-08,
+      "transfer_error": 4.4063184390097376e-07,
+      "replay_errors": {
+        "base": 6.258487701416016e-06,
+        "weights": 1.7881393432617188e-07,
+        "scores": 6.198883056640625e-06
+      }
+    },
+    {
+      "dataset": "hotpot",
+      "mode": "learned1",
+      "seed": 42,
+      "parameters": 29505,
+      "validation_questions": 7405,
+      "weights_sha256": "a4e363f0f45970f5d0e3a7b6f3bb09b0b08f8e37278808e5937e35adbac5a87c",
+      "predictions_sha256": "cd6f5951f674b847ffb1c6b007e7476bb02073cbd64394195dfc708644a9229b",
+      "mass_error": 1.3737722803774943e-07,
+      "transfer_error": 5.081736480505583e-07,
+      "replay_errors": {
+        "base": 6.496906280517578e-06,
+        "weights": 1.0132789611816406e-06,
+        "scores": 6.4373016357421875e-06
+      }
+    },
+    {
+      "dataset": "hotpot",
+      "mode": "equal1",
+      "seed": 42,
+      "parameters": 29505,
+      "validation_questions": 7405,
+      "weights_sha256": "2682d2ed3a4c48bccb131cca7a7aafeb9bb57293ccd4f14509f41751a635aeb0",
+      "predictions_sha256": "d1dc0e9491becab7eef9d636252c6e7e88837d6355ee8b76540899a0788d8ea8",
+      "routing_error": 9.934107481068821e-09,
+      "mass_error": 2.980232283178452e-08,
+      "transfer_error": 3.6078545839757226e-07,
+      "replay_errors": {
+        "base": 1.3113021850585938e-05,
+        "weights": 0.0,
+        "scores": 1.3113021850585938e-05
+      }
+    },
+    {
+      "dataset": "hotpot",
+      "mode": "destination",
+      "seed": 42,
+      "parameters": 29509,
+      "validation_questions": 7405,
+      "weights_sha256": "ddebf901b5ac579116e51b5f75ea2140ba414c0579f84678936663a80845cfc5",
+      "predictions_sha256": "00860ed9bce2268f5f880fe5d611ba8f5c5cfb7c7ccd7d449415a19c50b46db7",
+      "routing_error": 4.138122217667295e-07,
+      "mass_error": 1.2464889531660361e-07,
+      "transfer_error": 3.981165797029007e-07,
+      "replay_errors": {
+        "base": 9.968876838684082e-06,
+        "weights": 3.725290298461914e-06,
+        "scores": 1.5407800674438477e-05
+      }
+    },
+    {
+      "dataset": "hotpot",
+      "mode": "learned1",
+      "seed": 73,
+      "parameters": 29505,
+      "validation_questions": 7405,
+      "weights_sha256": "64c5e5f897ce1eb1ee13979b4bdde6351dfdcbcf411817b27d6994de732ac7e7",
+      "predictions_sha256": "b9660cc9589ad7aa06138d9c98bcf3d03755b1868b3a3a784fe746425f38eb05",
+      "mass_error": 1.613765877594986e-07,
+      "transfer_error": 4.6931944019945604e-07,
+      "replay_errors": {
+        "base": 7.033348083496094e-06,
+        "weights": 1.6093254089355469e-06,
+        "scores": 7.152557373046875e-06
+      }
+    },
+    {
+      "dataset": "hotpot",
+      "mode": "equal1",
+      "seed": 73,
+      "parameters": 29505,
+      "validation_questions": 7405,
+      "weights_sha256": "31a1cceaad397c10bb8d96ae8076fa39eefc3df8d4a1df5560ac74cca54cfb7c",
+      "predictions_sha256": "2997615322320c470a4cb5756fbc11cdb69622f5f9ee7370d3c016b16e196f43",
+      "routing_error": 9.934107481068821e-09,
+      "mass_error": 2.980232283178452e-08,
+      "transfer_error": 3.7602981173279204e-07,
+      "replay_errors": {
+        "base": 7.62939453125e-06,
+        "weights": 0.0,
+        "scores": 7.748603820800781e-06
+      }
+    },
+    {
+      "dataset": "hotpot",
+      "mode": "destination",
+      "seed": 73,
+      "parameters": 29509,
+      "validation_questions": 7405,
+      "weights_sha256": "f38a7a1c9182e5a28bf7dfb7986f08f9a51b7b31e4e61526844e523af06f462b",
+      "predictions_sha256": "54a667b8bd4114b1979764db4afa6c068cef1ab8c19237bc82a00c183685dcae",
+      "routing_error": 3.6345148202165944e-07,
+      "mass_error": 1.2443629815450663e-07,
+      "transfer_error": 4.6076268489514405e-07,
+      "replay_errors": {
+        "base": 7.420778274536133e-06,
+        "weights": 1.8477439880371094e-06,
+        "scores": 8.285045623779297e-06
+      }
+    },
+    {
+      "dataset": "hotpot",
+      "mode": "learned1",
+      "seed": 101,
+      "parameters": 29505,
+      "validation_questions": 7405,
+      "weights_sha256": "2a48cb30ded0c543a4e40ff076d19406977a71f53a76c75d8548ae83f9f48430",
+      "predictions_sha256": "56e3539f646a2ffb7038b02ce6e02a9626046ab665a76a162323bdf24d26de4a",
+      "mass_error": 1.4016525784477096e-07,
+      "transfer_error": 4.89564973449319e-07,
+      "replay_errors": {
+        "base": 9.5367431640625e-06,
+        "weights": 1.1324882507324219e-06,
+        "scores": 9.655952453613281e-06
+      }
+    },
+    {
+      "dataset": "hotpot",
+      "mode": "equal1",
+      "seed": 101,
+      "parameters": 29505,
+      "validation_questions": 7405,
+      "weights_sha256": "3b2745288d08f8ed5cfe8409406860074e01c6acd0e15d48b3802f202b186efa",
+      "predictions_sha256": "8a83de95f89571f715d628c672225c8b8e8f156e24d5b3afeee9069105ca5144",
+      "routing_error": 9.934107481068821e-09,
+      "mass_error": 2.980232283178452e-08,
+      "transfer_error": 3.6343329856691753e-07,
+      "replay_errors": {
+        "base": 1.0848045349121094e-05,
+        "weights": 0.0,
+        "scores": 1.0609626770019531e-05
+      }
+    },
+    {
+      "dataset": "hotpot",
+      "mode": "destination",
+      "seed": 101,
+      "parameters": 29509,
+      "validation_questions": 7405,
+      "weights_sha256": "5bf8c04c2e6ccfb227bea09f1d3282a95624772b6680b3451726c4e723dad577",
+      "predictions_sha256": "7a5a9c6114f93d95c43bdfa6c7b3522b66a2d5b5e6a3307b783716524ac64960",
+      "routing_error": 5.018052647853821e-07,
+      "mass_error": 1.31373864453721e-07,
+      "transfer_error": 4.652441534247487e-07,
+      "replay_errors": {
+        "base": 8.165836334228516e-06,
+        "weights": 2.9802322387695312e-06,
+        "scores": 1.2278556823730469e-05
+      }
+    },
+    {
+      "dataset": "hotpot",
+      "mode": "learned1",
+      "seed": 151,
+      "parameters": 29505,
+      "validation_questions": 7405,
+      "weights_sha256": "8580a63732ff2f6c52904c2523e2ab0c3f2b7f5c1e838c93482268a16ccbd335",
+      "predictions_sha256": "fd734b3028f2a055d8affc509daebf93217bb6ead5ffd32be86eed0c3fd74fda",
+      "mass_error": 1.420140334218445e-07,
+      "transfer_error": 5.613174218765948e-07,
+      "replay_errors": {
+        "base": 6.4373016357421875e-06,
+        "weights": 1.3113021850585938e-06,
+        "scores": 6.4373016357421875e-06
+      }
+    },
+    {
+      "dataset": "hotpot",
+      "mode": "equal1",
+      "seed": 151,
+      "parameters": 29505,
+      "validation_questions": 7405,
+      "weights_sha256": "c54d2a645e601e914d83367d8b342c6147bb9fe2c6bd476a78bf969dd0dd0f07",
+      "predictions_sha256": "7a288f4c38defbdac64660b88f8796f3ade098c9179577bfcaa9fa47708a91b6",
+      "routing_error": 9.934107481068821e-09,
+      "mass_error": 2.980232283178452e-08,
+      "transfer_error": 3.460225821427798e-07,
+      "replay_errors": {
+        "base": 7.3909759521484375e-06,
+        "weights": 0.0,
+        "scores": 7.331371307373047e-06
+      }
+    },
+    {
+      "dataset": "hotpot",
+      "mode": "destination",
+      "seed": 151,
+      "parameters": 29509,
+      "validation_questions": 7405,
+      "weights_sha256": "efd57221aa13203b086d7a09b30499cd506c6f6ecdc9cd3f4c00fbb156e05c36",
+      "predictions_sha256": "f2738182fe53b9f1daddefc7be9db2bd64d88c3229136117559b2ec16de74307",
+      "routing_error": 3.204503062903541e-07,
+      "mass_error": 1.2435569995972173e-07,
+      "transfer_error": 4.786123710687207e-07,
+      "replay_errors": {
+        "base": 5.7220458984375e-06,
+        "weights": 1.6689300537109375e-06,
+        "scores": 8.016824722290039e-06
+      }
+    },
+    {
+      "dataset": "hotpot",
+      "mode": "learned1",
+      "seed": 211,
+      "parameters": 29505,
+      "validation_questions": 7405,
+      "weights_sha256": "4c7354ee327ec2b194787a670203e99af559779951d152f44c88b05559167ed9",
+      "predictions_sha256": "18b6ba7968ebca4158119e217158240582888ff0947ea7783e123429b318c7b8",
+      "mass_error": 1.5705840561430762e-07,
+      "transfer_error": 4.869381582395249e-07,
+      "replay_errors": {
+        "base": 7.987022399902344e-06,
+        "weights": 1.1920928955078125e-06,
+        "scores": 7.987022399902344e-06
+      }
+    },
+    {
+      "dataset": "hotpot",
+      "mode": "equal1",
+      "seed": 211,
+      "parameters": 29505,
+      "validation_questions": 7405,
+      "weights_sha256": "b7cb8dc48f8510aea57b87f4b8ac752d188ac11b7f596b3d3357b5c6053bd3b8",
+      "predictions_sha256": "e740df587d281954ffc2fad9e3db9aace7ee22c08f61106ef1aabce61f92bfcf",
+      "routing_error": 9.934107481068821e-09,
+      "mass_error": 2.980232283178452e-08,
+      "transfer_error": 3.472913423507862e-07,
+      "replay_errors": {
+        "base": 1.0967254638671875e-05,
+        "weights": 0.0,
+        "scores": 1.0848045349121094e-05
+      }
+    },
+    {
+      "dataset": "hotpot",
+      "mode": "destination",
+      "seed": 211,
+      "parameters": 29509,
+      "validation_questions": 7405,
+      "weights_sha256": "a190afdba782e1ac22697f2401c738d62cac65193578421173a42fd9928f1489",
+      "predictions_sha256": "dbac92d1fa959ac9f51d4416ade2049d532102a683117d6aabd069cefc83ca88",
+      "routing_error": 4.3412509054263637e-07,
+      "mass_error": 1.3607061832843215e-07,
+      "transfer_error": 4.268979756361091e-07,
+      "replay_errors": {
+        "base": 5.9604644775390625e-06,
+        "weights": 1.6093254089355469e-06,
+        "scores": 7.033348083496094e-06
+      }
+    }
+  ]
+}

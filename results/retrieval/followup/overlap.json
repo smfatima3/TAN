@@ -1,0 +1,197 @@
+{
+  "exploratory": true,
+  "training_questions": 20000,
+  "validation_questions": 7405,
+  "match": "Exact full title and body against any sampled training candidate.",
+  "effect": "TAN-1 minus each control in percentage points.",
+  "paired_bootstrap": {
+    "draws": 10000,
+    "seed": 7411,
+    "confidence": 0.95,
+    "units": "Normalized question clusters and fitted seeds, resampled independently."
+  },
+  "subsets": {
+    "neither_support_seen": {
+      "questions": 3280,
+      "means": {
+        "learned1": {
+          "complete2": 80.90243902439025,
+          "complete4": 94.39024390243902
+        },
+        "equal1": {
+          "complete2": 67.17682926829268,
+          "complete4": 89.82926829268293
+        },
+        "destination": {
+          "complete2": 66.93902439024392,
+          "complete4": 89.65243902439025
+        }
+      },
+      "contrasts": {
+        "equal1": {
+          "complete2": {
+            "points": 13.72560975609756,
+            "low": 12.640243902439025,
+            "high": 14.841463414634147,
+            "questions": 3280,
+            "paired_seed_points": [
+              14.573170731707316,
+              13.140243902439025,
+              13.658536585365853,
+              13.231707317073171,
+              14.024390243902438
+            ],
+            "wins": 5,
+            "better": 2418,
+            "worse": 167,
+            "tied": 13815
+          },
+          "complete4": {
+            "points": 4.560975609756098,
+            "low": 3.8535060975609756,
+            "high": 5.310975609756097,
+            "questions": 3280,
+            "paired_seed_points": [
+              4.2682926829268295,
+              4.817073170731708,
+              4.573170731707317,
+              3.932926829268293,
+              5.213414634146342
+            ],
+            "wins": 5,
+            "better": 840,
+            "worse": 92,
+            "tied": 15468
+          }
+        },
+        "destination": {
+          "complete2": {
+            "points": 13.963414634146341,
+            "low": 12.884146341463415,
+            "high": 15.048780487804878,
+            "questions": 3280,
+            "paired_seed_points": [
+              14.75609756097561,
+              13.536585365853659,
+              13.292682926829269,
+              14.268292682926829,
+              13.963414634146341
+            ],
+            "wins": 5,
+            "better": 2406,
+            "worse": 116,
+            "tied": 13878
+          },
+          "complete4": {
+            "points": 4.73780487804878,
+            "low": 4.109756097560975,
+            "high": 5.384298780487803,
+            "questions": 3280,
+            "paired_seed_points": [
+              4.573170731707317,
+              4.5426829268292686,
+              4.634146341463414,
+              4.878048780487805,
+              5.060975609756097
+            ],
+            "wins": 5,
+            "better": 843,
+            "worse": 66,
+            "tied": 15491
+          }
+        }
+      }
+    },
+    "no_candidate_seen": {
+      "questions": 916,
+      "means": {
+        "learned1": {
+          "complete2": 79.235807860262,
+          "complete4": 94.01746724890829
+        },
+        "equal1": {
+          "complete2": 66.68122270742359,
+          "complete4": 90.21834061135372
+        },
+        "destination": {
+          "complete2": 66.5938864628821,
+          "complete4": 90.08733624454149
+        }
+      },
+      "contrasts": {
+        "equal1": {
+          "complete2": {
+            "points": 12.55458515283843,
+            "low": 10.524017467248909,
+            "high": 14.606986899563319,
+            "questions": 916,
+            "paired_seed_points": [
+              14.08296943231441,
+              12.117903930131005,
+              13.100436681222707,
+              12.22707423580786,
+              11.244541484716157
+            ],
+            "wins": 5,
+            "better": 641,
+            "worse": 66,
+            "tied": 3873
+          },
+          "complete4": {
+            "points": 3.799126637554585,
+            "low": 2.663755458515284,
+            "high": 5.043668122270742,
+            "questions": 916,
+            "paired_seed_points": [
+              2.7292576419213974,
+              3.8209606986899565,
+              3.930131004366812,
+              3.8209606986899565,
+              4.6943231441048034
+            ],
+            "wins": 5,
+            "better": 203,
+            "worse": 29,
+            "tied": 4348
+          }
+        },
+        "destination": {
+          "complete2": {
+            "points": 12.641921397379914,
+            "low": 10.56768558951965,
+            "high": 14.781659388646288,
+            "questions": 916,
+            "paired_seed_points": [
+              13.973799126637555,
+              13.755458515283843,
+              11.135371179039302,
+              13.100436681222707,
+              11.244541484716157
+            ],
+            "wins": 5,
+            "better": 629,
+            "worse": 50,
+            "tied": 3901
+          },
+          "complete4": {
+            "points": 3.9301310043668125,
+            "low": 2.7510917030567685,
+            "high": 5.131004366812227,
+            "questions": 916,
+            "paired_seed_points": [
+              2.947598253275109,
+              3.493449781659389,
+              4.148471615720524,
+              4.585152838427947,
+              4.475982532751091
+            ],
+            "wins": 5,
+            "better": 200,
+            "worse": 20,
+            "tied": 4360
+          }
+        }
+      }
+    }
+  }
+}

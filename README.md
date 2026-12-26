@@ -4,6 +4,8 @@
 
 ## Complete evidence retrieval
 
+On HotpotQA distractor, one learned transfer step retrieved both supporting passages in the first four for **94.93%** of development questions. The gain over assigning each destination a score shared by all sources was **4.46 percentage points** (paired 95% interval +4.06 to +4.88). The corresponding gain was **5.37** on MuSiQue-Ans and **1.29** on QASPER, where the interval included zero. [Follow-up results and controls](results/retrieval/followup/README.md).
+
 The [directed transfer study](results/retrieval/transfer/README.md) measures whether the first three or four paragraphs contain a full evidence set. On MuSiQue-Ans development questions, three learned transitions reached **47.61% Complete@4** against **42.75%** with equal weights. The paired gain was **4.87 points** (95% interval +3.68 to +6.09). A single learned transition reached 48.61%. Learning the weights helped on this benchmark. Taking more steps did not help overall.
 
 On the 217 eligible QASPER validation questions, three learned transitions reached 20.65% Complete@3 against 19.45% for equal weights. The paired interval includes zero. All estimates average five seeds. The [earlier comparisons](results/retrieval/comparisons/README.md) include the [original hybrid](results/retrieval/hybrid/README.md), CAGE, a BEAR retrieval proxy, ParaSet and SetCE. The [paper summary](docs/evidence-retrieval.md) describes what the experiments support.
