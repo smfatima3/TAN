@@ -1,6 +1,8 @@
 # Paragraph evidence retrieval
 
-For the QASPER and MuSiQue study, see [complete evidence set experiments](evidence/README.md), including hybrid TAN, matched controls and the recent baseline adaptations.
+The [one-step transfer study](../results/retrieval/followup/README.md) covers MuSiQue, HotpotQA distractor and QASPER, with [training](h6_run.py), [paired analysis](analyze_h6.py) and [checkpoint verification](verify_h6.py).
+
+For the earlier QASPER and MuSiQue study, see [complete evidence set experiments](evidence/README.md), including hybrid TAN, matched controls and the recent baseline adaptations.
 
 ## Earlier paragraph ranking experiments
 

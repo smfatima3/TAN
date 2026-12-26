@@ -1,21 +1,33 @@
 # Learning to transfer relevance for complete evidence retrieval
 
-[Evidence and uncertainty](../results/retrieval/transfer/README.md) · [Study design](../results/retrieval/transfer/protocol.md) · [Earlier baselines](../results/retrieval/comparisons/README.md)
+[New controls and HotpotQA](../results/retrieval/followup/README.md) · [Initial evidence and uncertainty](../results/retrieval/transfer/README.md) · [Study design](../results/retrieval/transfer/protocol.md) · [Earlier baselines](../results/retrieval/comparisons/README.md)
 
-## Abstract
+## Overview
 
-Evidence retrieval often requires several passages, yet ranking passages individually can leave a necessary support outside the retrieval budget. We study whether a paragraph ranker can improve complete evidence retrieval by learning how to transfer relevance between passages. TAN preserves a fixed neighborhood for reading context and uses a separate directed scorer to redistribute relevance over an expanded graph. We compare learned and equal weights at two propagation depths while holding inputs, supervision and parameter count fixed. Across five seeds on MuSiQue-Ans development data, the three-step learned model retrieves all required evidence in the first four passages for 47.61% of questions, compared with 42.75% for equal weights. The paired gain is 4.87 percentage points with a 95% interval of 3.68 to 6.09. A single learned step reaches 48.61%. On QASPER validation data, the corresponding three-step difference is smaller and uncertain. The results support learned relevance transfer on MuSiQue and show that a longer walk can reduce retrieval quality.
+A passage that matches a question can point to another passage that supplies a missing fact. TAN learns how to distribute relevance among the neighbors of each passage. The study asks whether knowing the sending passage changes which neighbor should receive the most relevance.
+
+In the [initial 40 fits](../results/retrieval/transfer/README.md), learning the weights improved complete retrieval on MuSiQue-Ans under both a single step and a three-step mixture. The one-step model had the highest average. We kept that recipe for [40 additional fits](../results/retrieval/followup/protocol.md), including a control that gives each destination a score shared by all sources. Both systems still read the context of the full pool and use the same links. The control has four extra parameters.
+
+| Dataset | Budget | TAN-1 | Destination | Difference in points [paired 95% interval] |
+| --- | ---: | ---: | ---: | ---: |
+| MuSiQue-Ans development | 4 | 48.61% | 43.24% | +5.37 [4.31, 6.44] |
+| HotpotQA distractor development | 4 | 94.93% | 90.46% | +4.46 [4.06, 4.88] |
+| QASPER eligible validation | 3 | 20.55% | 19.26% | +1.29 [−1.20, 3.84] |
+
+All differences are computed before rounding. On MuSiQue a fixed lexical rule also performs well at 46.19%, leaving a smaller gain of 2.42 points [1.21, 3.58] for learning. Separately, shuffling the initial relevance while preserving the trained transitions reduces TAN-1 to 41.33%. Both the starting passage and the choice of recipient matter.
 
 ## Contribution and evaluation
 
-The model separates two choices that are easy to confound. The first is which neighboring passages to read. The second is how much relevance each neighboring passage should receive. A fixed reader and matched weight controls allow a direct test of learned transfer. In a separate intervention, replacing the learned transitions with uniform weights in the same three-step checkpoints costs 5.54 points on MuSiQue. The effect persists when the reader parameters cannot change.
+The model separates two choices that are easy to confound. The first is which neighboring passages to read. The second is how much relevance each neighboring passage should receive. Matched training controls use the same reader architecture. In a separate intervention, replacing the learned transitions with uniform weights in the same three-step checkpoints costs 5.54 points on MuSiQue. The effect persists when the reader parameters cannot change.
 
-The task is ranking a supplied pool of passages. Complete@K requires a full reference set within the first K results. Report both complete retrieval and paragraph recall because a method can find more individual supports while completing fewer sets. Report the matched five-seed estimates and paired intervals before the exploratory comparisons. A single learned step is the leading candidate for independent evaluation.
+The task is ranking a supplied pool of passages. Complete@K requires a full reference set within the first K results. Paragraph recall is complementary because a method can find more individual supports while completing fewer sets. Each matched comparison uses five seeds. The exploratory intervals resample question clusters and seeds and do not correct for model selection.
 
 ## Limitations
 
 On QASPER, only 217 of 888 questions meet the multi-paragraph alignment criterion. The three-step learned model reaches 20.65% Complete@3, compared with 19.45% for equal weights. The paired difference of +1.20 points has a 95% interval of −0.98 to +3.46. The study does not establish an advantage across domains.
 
-The retrieval budget is most restrictive when every slot must contain a supporting passage. On the 405 MuSiQue four-hop questions, the planned model reaches 12.40% Complete@4, compared with 11.16% for the earlier hybrid and 20.05% for the SetCE adaptation. The difference from the earlier hybrid is uncertain. This breakdown concerns passage coverage. The experiment never generates an answer or evaluates a sequence of reasoning steps.
+The retrieval budget is most restrictive when every slot must contain a supporting passage. On the 405 MuSiQue questions with four supports, the initial three-step model reaches 12.40% Complete@4, compared with 11.16% for the earlier hybrid and 20.05% for the SetCE adaptation. The difference from the earlier hybrid is uncertain. This breakdown concerns passage coverage. The experiment never generates an answer or evaluates a sequence of reasoning steps.
 
-Both development sets informed architecture choices. These results require validation on untouched data, with the selection rule and comparisons fixed in advance. A direct next test is to freeze the learned one-step ranker, give it and the matched equal-weight control the same set-selection procedure, and measure complete coverage at the same budget. This would separate proposal quality from selection errors.
+MuSiQue and QASPER informed design. The HotpotQA study tested the fixed recipe with its own 20,000 training questions and all 7,405 distractor development questions. Some passages recur across splits. Among 916 questions with no exact candidate match in the training pools, TAN-1 still leads Destination by 3.93 points [2.75, 5.13]. That subgroup was selected after training. The study leaves hidden-test performance open.
+
+The new joint passage model shares TAN’s frozen inputs and searches every four-passage set. It differs in architecture and loss from the earlier token-level SetCE adaptation. A useful next comparison would apply the same set selection rule to candidates proposed by frozen TAN-1 and Equal-1 models. This would help distinguish proposal quality from selection errors.
