@@ -1,5 +1,7 @@
 # Paragraph evidence retrieval
 
+**[Shared order and answer quality](../results/retrieval/strength/README.md)** · Learning one temperature per source improves on unrestricted TAN-1 by 2.53 and 1.23 points in complete retrieval on the reused HotpotQA holdout, and by 0.76 and 0.48 points in answer F1. On passage-disjoint 2WikiMultiHopQA, only the MiniLM retrieval gain clears the adjusted threshold. Lexical trees lead there. The 60 training runs include 20 repeats of earlier configurations.
+
 Start with the [project overview](../docs/evidence-retrieval.md) and [HotpotQA holdout instructions](../results/retrieval/holdout/README.md). The [order intervention](order_h9.py) works with the saved checkpoints and crossover. The [MuSiQue cutoff analysis](support_budget.py) reads the archived H7 and H8 score arrays.
 
 The [25 targeted experiments](../results/retrieval/targeted/README.md) test whether a source passage should influence which neighbors receive its relevance. TAN-1 improved Complete@4 over a parameter-matched pooled control by **2.74 points on MuSiQue** and **2.86 on HotpotQA**. Exhaustive joint selection reduced coverage on MuSiQue.

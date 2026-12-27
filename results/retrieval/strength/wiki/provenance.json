@@ -1,0 +1,405 @@
+{
+  "ready": {
+    "dataset": "wiki",
+    "questions": 2500,
+    "train": 10000,
+    "cpu_seconds": 119.9328234049899,
+    "mini": "sentence-transformers/all-MiniLM-L6-v2",
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "source": {
+      "bridge_run.py": "2c86a7066c2d9c80fe8d5b9ba133fa22d0d38783f60859894d9b70b0d2b315e4",
+      "bridge_model.py": "b7360500870d34b2cd6944028ee17a62e5ad3d0aee112098455dd2154ae223cb",
+      "bridge_data.py": "e7d59e8c3a80c8693603674711ed19e2f794bc077bce79725148757bd56674e2",
+      "bridge_report.py": "5ed09ea1b82991f59acd24e9c51f10049d150f039595911d5a869a01136e8608",
+      "data.py": "65ba09b14c8548bba3d19976c31086d7ab1cd03271b1783221850d434e94eee5",
+      "contextual.py": "ea62e1c2cd2bd8039daaeb6887ed9a67192e2d4c0b5a74df9b39578d710bf57b",
+      "bridge_encoder.py": "0cc174801b8dc7a8f4874961eb75f82c21f61f4ee71ee18ad8af5f11f488db6a",
+      "v2_model.py": "818e0d9d553cf3520e579f9bfb997ae0a711f67822409981002a7c28302afc1a",
+      "v2_sets.py": "883abe9b81874818bc053d2fe6a78bff08aef30915d1165e4bd3bc0258e2c8ee",
+      "h3_musique.py": "c404303ff6194b740ad436386ef7994267f9df521d6edd3a1e002f7bb7be5414",
+      "h3_sets.py": "2af574dd4409b63d81cc2973acc342952965ecb9ee1db0a35fda126938206a81",
+      "h3_model.py": "924625462bea2e1aca3a1fc26803d30f2c723b6e5fb30f4c48c08f30372fb418",
+      "h3_run.py": "4f2472eea0dd91f72b0a59979449e484639484c3a2216721439e1cc526588398",
+      "h5_model.py": "9d3320511a57156afcdda57c8cdd499f017d79c0f4ec37fc52da5cb8503c0a33",
+      "h5_data.py": "a305aecb303f5f74be6064f091925bdcf3ef457ec368797d87dd28c46d1d6f0e",
+      "h5_links.py": "738504344533eaa2ee1d04c02f683fe7cd4026a531f45afba4df330111405c40",
+      "h5_run.py": "5d87b8f8c4e4c5319a5e36673784e6e5e7efb2c7c5f8408a968aed784509faa3",
+      "h4_paraset.py": "3a0c495a2f0156a6944b17f4a159ab99e9e872de56d1810c059c1bd2f22379c8",
+      "h6_hotpot.py": "7b3ba36a3784c0c759c290fe5d3efe46958092550e912823069553565f9e935b",
+      "h6_setce.py": "8a2e67904ddf78d7465c181e8ac8b4c21091a5381a4488463dfdb69ee658017a",
+      "h6_run.py": "06045a90d609d630b9936ef2696318882c08584517bf2a83af27ea15336a0b10",
+      "h7_joint.py": "19b812582b13436d0f890ebabc93eea635cb07bf2f405a9ad6c9351c12c11c8b",
+      "h7_run.py": "8400ddafa5fa3a5d6ea9c414888d812852d85ea90c995883421c4e9e3c11c624",
+      "h8_run.py": "f4134da979a2b4545f8dfcb3f378245064b759808e388a9c20d28f9ca34d8dbe",
+      "tree_control.py": "90faeb74d52ca6cbc38bbf42793db2274ac06a64020a14c0b2d0a1567d16555d",
+      "analyze_h3.py": "d4b698a4791dc6b1861b5ab108edee68d7401f3ca32d4bb7b445192c3157dfe0",
+      "analyze_h4.py": "9df135e501ed6bceba3d4dc16f670fbc292a12f4bf4a012f89324966bd7c59b6",
+      "analyze_h5.py": "dad8fa128f44c314163d15e43bcc757b18375b43055b76100929de83fcab4976",
+      "analyze_h6.py": "a612f84c5bca4852d9b872e34742fa6881aad952039d1ec06522c03e0dcc1cd5",
+      "analyze_repeats.py": "43295db04eed97ab183456e441ec98b983d875e687cd4d1f68dd66b5d06d3578",
+      "h6_diagnostics.py": "c34bb09c63bef217dda7473a974bdeca604f3850a1b399fa7c3b19ce4739b4ef",
+      "h9_run.py": "6086afd1aaeea19888dab53d65a4dfc90921dcd1329d9ac654ae4a1e47d0599c",
+      "h9_data.py": "3208db8962b1eacce025ff512d50ec9f8b663860fd4f57f071a5bb3154cd7e1d",
+      "h9_encoder.py": "4bf9cee634abee323fef1021730705174bc884aa622539264ab9c60ee4f4d2be",
+      "h9_finetune.py": "adf00f4ef075d03ae880e08e5b4b897df3f0fe818aa9383b229614a547b00745",
+      "h10_model.py": "5da35307c39371a1a73a14210070641d8fd393948d5d028ad9430915770d6690",
+      "h10_run.py": "f2562b23bb99acdf3d904b2535fade66771ad8a89f2a61cd8a81fbe52896e3c0",
+      "h10_data.py": "3eddf9b33aa7d9db6cf419e3fd399f8cf1d98b851d9091d94d0d8016d43eba46",
+      "h10_reader.py": "89ca21617f5cd6519a3e28b75bee15970c377fa806b8c2d12f75f8191ec60092"
+    },
+    "torch": "2.9.1+cu128",
+    "seeds": [
+      42,
+      73,
+      101,
+      151,
+      211
+    ],
+    "jobs": [
+      [
+        "mini",
+        "tan",
+        42
+      ],
+      [
+        "mini",
+        "weighted",
+        42
+      ],
+      [
+        "mini",
+        "temperature",
+        42
+      ],
+      [
+        "mini",
+        "tan",
+        73
+      ],
+      [
+        "mini",
+        "weighted",
+        73
+      ],
+      [
+        "mini",
+        "temperature",
+        73
+      ],
+      [
+        "mini",
+        "tan",
+        101
+      ],
+      [
+        "mini",
+        "weighted",
+        101
+      ],
+      [
+        "mini",
+        "temperature",
+        101
+      ],
+      [
+        "mini",
+        "tan",
+        151
+      ],
+      [
+        "mini",
+        "weighted",
+        151
+      ],
+      [
+        "mini",
+        "temperature",
+        151
+      ],
+      [
+        "mini",
+        "tan",
+        211
+      ],
+      [
+        "mini",
+        "weighted",
+        211
+      ],
+      [
+        "mini",
+        "temperature",
+        211
+      ],
+      [
+        "bge",
+        "tan",
+        42
+      ],
+      [
+        "bge",
+        "weighted",
+        42
+      ],
+      [
+        "bge",
+        "temperature",
+        42
+      ],
+      [
+        "bge",
+        "tan",
+        73
+      ],
+      [
+        "bge",
+        "weighted",
+        73
+      ],
+      [
+        "bge",
+        "temperature",
+        73
+      ],
+      [
+        "bge",
+        "tan",
+        101
+      ],
+      [
+        "bge",
+        "weighted",
+        101
+      ],
+      [
+        "bge",
+        "temperature",
+        101
+      ],
+      [
+        "bge",
+        "tan",
+        151
+      ],
+      [
+        "bge",
+        "weighted",
+        151
+      ],
+      [
+        "bge",
+        "temperature",
+        151
+      ],
+      [
+        "bge",
+        "tan",
+        211
+      ],
+      [
+        "bge",
+        "weighted",
+        211
+      ],
+      [
+        "bge",
+        "temperature",
+        211
+      ]
+    ]
+  },
+  "calls": [
+    {
+      "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition MIG 2g.48gb",
+      "seconds": 84.97500774700893,
+      "completed": [
+        "mini_tan_42",
+        "mini_weighted_42",
+        "mini_temperature_42",
+        "mini_tan_73",
+        "mini_weighted_73",
+        "mini_temperature_73",
+        "mini_tan_101",
+        "mini_weighted_101",
+        "mini_temperature_101",
+        "mini_tan_151",
+        "mini_weighted_151",
+        "mini_temperature_151",
+        "mini_tan_211",
+        "mini_weighted_211",
+        "mini_temperature_211",
+        "bge_tan_42",
+        "bge_weighted_42",
+        "bge_temperature_42"
+      ],
+      "reader": false
+    },
+    {
+      "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition MIG 2g.48gb",
+      "seconds": 45.857043982017785,
+      "completed": [
+        "bge_tan_73",
+        "bge_weighted_73",
+        "bge_temperature_73",
+        "bge_tan_101",
+        "bge_weighted_101",
+        "bge_temperature_101",
+        "bge_tan_151",
+        "bge_weighted_151",
+        "bge_temperature_151",
+        "bge_tan_211",
+        "bge_weighted_211",
+        "bge_temperature_211"
+      ],
+      "reader": false
+    },
+    {
+      "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition MIG 2g.48gb",
+      "seconds": 2.665050086012343,
+      "completed": [
+        "reader"
+      ],
+      "reader": true
+    }
+  ],
+  "split": {
+    "source": "xanhho/2WikiMultihopQA",
+    "revision": "612bc5039a457880d9e7d84c3b0a4cf154b70e4f",
+    "files": {
+      "dev.parquet": "c0d8b60b9026b728fb07ad74c5252a0f188f6942e8ba5c02df4dfa369502ea8d",
+      "train.parquet": "a0f464f1604edf40ad990b605c61c03d56911c106d09ad32becf6afcf3201d52"
+    },
+    "salt": "TAN-h10-wiki-1\u0000",
+    "normalization": "NFKC, casefold, collapse whitespace",
+    "source_counts": {
+      "dev": 12576,
+      "train": 167454
+    },
+    "dev_skipped_before_limit": {
+      "pool_or_support_count": 767,
+      "duplicate_or_empty_body": 107
+    },
+    "train_skipped_before_limit": {
+      "duplicate_or_empty_body": 4573,
+      "pool_or_support_count": 20500,
+      "passage_overlap": 63758
+    },
+    "overlap": {
+      "ids": 0,
+      "normalized_questions": 0,
+      "normalized_bodies": 0,
+      "normalized_title_body": 0
+    },
+    "train": {
+      "questions": 10000,
+      "candidates": 100000,
+      "types": {
+        "comparison": 8864,
+        "compositional": 1060,
+        "inference": 76
+      },
+      "ids_sha256": "893f869df5e070a742eb83bd8274c137ee8631a8548549be2b6f6e47b294014b"
+    },
+    "test": {
+      "questions": 2500,
+      "candidates": 25000,
+      "types": {
+        "comparison": 713,
+        "inference": 390,
+        "compositional": 1397
+      },
+      "ids_sha256": "d0e4e11e35e37c9810fe3a874ef07de227aa85cb1c68c1b65d463433a13944a1"
+    },
+    "train_graph": {
+      "questions": 10000,
+      "candidates": 100000,
+      "input_sha256": "5ec9f40b71e1c362d92bd178d22f31880724a5153e1f43f658d035467db8f525"
+    },
+    "holdout_graph": {
+      "questions": 2500,
+      "candidates": 25000,
+      "input_sha256": "548295465cc3ae2ae42153400425b2982653d6d4af4edab4725f0354d766e85a"
+    },
+    "holdout_vs_train": {
+      "unseen_pools": 2500,
+      "unseen_support_pairs": 2500,
+      "matched_candidate_slots": 0
+    }
+  },
+  "encoders": {
+    "max_tokens": 256,
+    "query_prefix": "Represent this sentence for searching relevant passages: ",
+    "tokenizer_blob": "688882a79f44442ddc1f60d70334a7ff5df0fb47",
+    "bge": {
+      "repo": "BAAI/bge-small-en-v1.5",
+      "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+      "weights_sha256": "3c9f31665447c8911517620762200d2245a2518d6e7208acc78cd9db317e21ad",
+      "rows": 96141,
+      "truncated": 4500,
+      "tokens": 7015408
+    }
+  },
+  "packed": {
+    "seconds": 6.976078993990086,
+    "shape": [
+      32,
+      2500,
+      2
+    ],
+    "unique": 6424
+  },
+  "reader": {
+    "model": "distilbert/distilbert-base-cased-distilled-squad",
+    "revision": "564e9b582944a57a3e586bbb98fd6f0a4118db7f",
+    "sha256": {
+      "model.safetensors": "f198de8ef6e40aeccd6eaa86e34dde73c3bb4bf0e54003cd182a18c29a1811db",
+      "tokenizer.json": "a17c4dbf7a87e1789a01d3e17ad6cb6dd716c883d0e82fcd11eb525ece122e3e"
+    },
+    "width": 384,
+    "max_span": 30,
+    "metrics": [
+      "exact_match",
+      "token_f1"
+    ],
+    "units": "percent",
+    "input": "Question then two title-body passages in retrieval order. Truncate context only.",
+    "decoding": "Highest start + end sum on a context span, then earliest start and end. No abstention.",
+    "unique": 6424,
+    "truncated": 2027,
+    "methods": 32,
+    "questions": 2500,
+    "yesno": 182
+  },
+  "archive_sha256": "fe176eec1f8f960bb934cfd602844aa21bc74daef5f9f698fe253dbb06f0c0d0",
+  "scores_sha256": "7a892ace836fa7493751b23c4e7bf1d524e8616de73e65079c70b5a51541830f",
+  "checks": {
+    "verified_zip_members": 101,
+    "exact_source_matches": 39,
+    "completed_fits": 30,
+    "verified_score_files": 30,
+    "verified_checkpoints": 30,
+    "reader_layout_matches": true,
+    "independent_split_fields_matched": [
+      "dev_skipped_before_limit",
+      "files",
+      "normalization",
+      "overlap",
+      "revision",
+      "salt",
+      "source",
+      "source_counts",
+      "test",
+      "train",
+      "train_skipped_before_limit"
+    ]
+  },
+  "timings_seconds": {
+    "cpu_preparation": 119.9328234049899,
+    "cpu_pack": 6.976078993990086,
+    "gpu_calls_total": 133.49710181503906,
+    "reader_gpu_calls": 2.665050086012343,
+    "fit_total_within_calls": 109.26648049696814,
+    "eval_save_total_within_calls": 1.5819868660764769,
+    "scope": "Elapsed times in recorded calls exclude queueing and CPU-only export. Fit, evaluation and reader times are components of the total."
+  }
+}

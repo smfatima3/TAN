@@ -28,7 +28,22 @@ Two passages might both favor a biography over a book review. One might prefer i
 1. **Change the order.** Assign each source’s original probabilities to its neighbors in the order given by Weighted. We found no clear change in complete retrieval at either cutoff.
 2. **Change the probabilities.** Keep that common order and recompute the probabilities from shared scores. Two-slot coverage falls by 0.58 points with MiniLM and 0.60 with BGE.
 
-This [exploratory intervention](../results/retrieval/holdout/README.md#does-the-ordering-itself-explain-the-gain) suggests preference strength matters. It leaves open how a model trained to use that common order would perform.
+This [exploratory intervention](../results/retrieval/holdout/README.md#does-the-ordering-itself-explain-the-gain) suggests preference strength matters. We followed up with a model trained to preserve order while learning a temperature for each source.
+
+## What if we train for a shared neighbor order?
+
+Our [new comparison](../results/retrieval/strength/README.md) adds 14 parameters to Weighted. Each source now learns how sharply to favor the top neighbor while keeping the order fixed. We train all three rules on a second benchmark, 2WikiMultiHopQA, excluding any training pool with a matching evaluation passage body. We also repeat training on HotpotQA using the original sample and seeds.
+
+| Dataset | Encoder | Weighted | TAN-1 | Temperature | F1 change vs. TAN-1 |
+| --- | --- | ---: | ---: | ---: | ---: |
+| HotpotQA | MiniLM | 82.77 | 83.54 | 86.07 | +0.76 |
+| HotpotQA | BGE | 86.85 | 87.69 | 88.92 | +0.48 |
+| 2Wiki | MiniLM | 79.30 | 80.90 | 82.34 | +0.34 |
+| 2Wiki | BGE | 83.21 | 84.30 | 85.42 | +0.13 |
+
+The first three scores are Complete@2 in percent. The last column measures answer F1 in points for a fixed extractive reader given the top pair. Both HotpotQA retrieval and F1 gains over TAN-1 survive adjustment. Only the MiniLM retrieval gain clears that threshold on 2Wiki. Lexical trees retrieve both supports in 95.96% of the 2Wiki pools. [Title matches](../results/retrieval/strength/wiki/cues.json) are particularly informative there.
+
+The original HotpotQA sample helped motivate Temperature. Its repeated fits are a diagnostic. The small changes in Weighted between tables come from [refitting](../results/retrieval/strength/hotpot/refits.json). Changing to a single temperature per question after training retains most of the improvement, leaving the value of training with one global scale open.
 
 ## Where the evidence stops
 
@@ -39,4 +54,4 @@ This [exploratory intervention](../results/retrieval/holdout/README.md#does-the-
 
 ## Reproduce the analysis
 
-Start with the [frozen plan](../results/retrieval/holdout/protocol.md), [training and replay commands](../results/retrieval/holdout/README.md#reproduction) and [complete aggregate report](../results/retrieval/holdout/summary.json). The [earlier studies](../results/retrieval/README.md) cover alternative encoders, set scorers, graph controls, propagation depth and timing. The public repository includes code and aggregate outcomes. Per-question archives and checkpoints are separate.
+For the new analyses see [training, replay and diagnostics](../results/retrieval/strength/README.md#reproduce-the-experiments). For the initial holdout start with the [frozen plan](../results/retrieval/holdout/protocol.md), [training and replay commands](../results/retrieval/holdout/README.md#reproduction) and [complete aggregate report](../results/retrieval/holdout/summary.json). The [earlier studies](../results/retrieval/README.md) cover alternative encoders, set scorers, graph controls, propagation depth and timing. The public repository includes code and aggregate outcomes. Per-question archives and checkpoints are separate.

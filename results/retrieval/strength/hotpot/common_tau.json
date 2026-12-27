@@ -1,0 +1,106 @@
+{
+  "questions": 10000,
+  "clusters": 10000,
+  "seeds": [
+    42,
+    73,
+    101,
+    151,
+    211
+  ],
+  "method": "Post hoc, no retraining. Subtract complete retrieval with one geometric mean temperature per question from retrieval with learned temperatures per source in the same frozen model. Both use float64 routing. Percent scores and percentage-point differences. Agreement counts compare the CPU original rule with archived rankings over all question-seed pairs.",
+  "bootstrap": {
+    "draws": 10000,
+    "seed": 7411,
+    "confidence": 0.95,
+    "method": "Marginal percentile intervals, paired normalized question clusters and training seeds. No multiplicity correction."
+  },
+  "scores_sha256": "fe04dc819dc20109111e3b28ba0dba8a67be7967dab08602ad4b8232472a9ba7",
+  "inputs_sha256": "aa587eeaa3acee57bf4b213da97b70033b7835c6c5be4f9057a76eb3d0c8e177",
+  "results": {
+    "mini": {
+      "max_score_error": 1.4672565823437012e-05,
+      "order_changes": 0,
+      "complete2": {
+        "original": 86.066,
+        "common": 86.032,
+        "saved": 86.066,
+        "points": 0.034,
+        "paired_seed_points": [
+          0.04,
+          0.02,
+          0.04,
+          0.08,
+          -0.01
+        ],
+        "better": 49,
+        "worse": 32,
+        "saved_vs_original_changes": 0,
+        "saved_vs_original_set_changes": 0,
+        "low": -0.022,
+        "high": 0.088
+      },
+      "complete4": {
+        "original": 96.258,
+        "common": 96.25,
+        "saved": 96.258,
+        "points": 0.008,
+        "paired_seed_points": [
+          0.0,
+          -0.01,
+          0.01,
+          0.02,
+          0.02
+        ],
+        "better": 16,
+        "worse": 12,
+        "saved_vs_original_changes": 0,
+        "saved_vs_original_set_changes": 0,
+        "low": -0.022,
+        "high": 0.038
+      }
+    },
+    "bge": {
+      "max_score_error": 2.6479995378525523e-05,
+      "order_changes": 2,
+      "complete2": {
+        "original": 88.916,
+        "common": 88.858,
+        "saved": 88.916,
+        "points": 0.058,
+        "paired_seed_points": [
+          0.05,
+          0.1,
+          0.03,
+          0.06,
+          0.05
+        ],
+        "better": 60,
+        "worse": 31,
+        "saved_vs_original_changes": 0,
+        "saved_vs_original_set_changes": 0,
+        "low": 0.004,
+        "high": 0.114
+      },
+      "complete4": {
+        "original": 97.61,
+        "common": 97.622,
+        "saved": 97.61,
+        "points": -0.012,
+        "paired_seed_points": [
+          0.0,
+          -0.05,
+          0.0,
+          -0.04,
+          0.03
+        ],
+        "better": 9,
+        "worse": 15,
+        "saved_vs_original_changes": 0,
+        "saved_vs_original_set_changes": 1,
+        "low": -0.05,
+        "high": 0.024
+      }
+    }
+  }
+}

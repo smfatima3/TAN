@@ -1,0 +1,54 @@
+{
+  "questions": 2500,
+  "supports": 5000,
+  "distractors": 20000,
+  "ids_digest": "d0e4e11e35e37c9810fe3a874ef07de227aa85cb1c68c1b65d463433a13944a1",
+  "inputs_digest": "548295465cc3ae2ae42153400425b2982653d6d4af4edab4725f0354d766e85a",
+  "scores_digest": "7a892ace836fa7493751b23c4e7bf1d524e8616de73e65079c70b5a51541830f",
+  "tree_correct": 2399,
+  "cutoff_ties": 0,
+  "indicators": {
+    "title_in_question": {
+      "positives": 3253,
+      "negatives": 589,
+      "both_supports": 753,
+      "exact_pair": 542
+    },
+    "max_mentions_other_title": {
+      "positives": 2108,
+      "negatives": 3277,
+      "both_supports": 183,
+      "exact_pair": 25
+    },
+    "max_other_mentions_title": {
+      "positives": 2584,
+      "negatives": 1864,
+      "both_supports": 598,
+      "exact_pair": 246
+    },
+    "max_anchor_mentions_other_title": {
+      "positives": 2097,
+      "negatives": 3273,
+      "both_supports": 183,
+      "exact_pair": 25
+    },
+    "max_anchor_other_mentions_title": {
+      "positives": 2584,
+      "negatives": 1864,
+      "both_supports": 598,
+      "exact_pair": 246
+    },
+    "title_in_query_or_other_body": {
+      "positives": 4887,
+      "negatives": 1873,
+      "both_supports": 2387,
+      "exact_pair": 1462
+    },
+    "title_in_query_or_either_direction": {
+      "positives": 4898,
+      "negatives": 3925,
+      "both_supports": 2398,
+      "exact_pair": 1115
+    }
+  }
+}

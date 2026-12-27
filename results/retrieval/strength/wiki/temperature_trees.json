@@ -1,0 +1,188 @@
+{
+  "questions": 2500,
+  "scores_sha256": "7a892ace836fa7493751b23c4e7bf1d524e8616de73e65079c70b5a51541830f",
+  "seeds": [
+    42,
+    73,
+    101,
+    151,
+    211
+  ],
+  "draws": 10000,
+  "rng_seed": 7411,
+  "scope": "Exploratory. Temperature minus a single lexical tree fit, percentage points. Marginal paired 95% intervals over seeds and question clusters, conditional on that tree. No correction for model selection or multiple testing.",
+  "results": {
+    "mini": {
+      "complete2": {
+        "points": -13.624,
+        "low": -15.04,
+        "high": -12.216,
+        "paired_seed_points": [
+          -12.88,
+          -13.08,
+          -13.88,
+          -14.16,
+          -14.12
+        ]
+      },
+      "complete4": {
+        "points": -5.104,
+        "low": -5.936,
+        "high": -4.296,
+        "paired_seed_points": [
+          -4.64,
+          -5.04,
+          -4.92,
+          -5.4,
+          -5.52
+        ]
+      },
+      "recall2": {
+        "points": -6.836,
+        "low": -7.544,
+        "high": -6.127900000000001,
+        "paired_seed_points": [
+          -6.44,
+          -6.58,
+          -6.96,
+          -7.08,
+          -7.12
+        ]
+      },
+      "recall4": {
+        "points": -2.556,
+        "low": -2.972,
+        "high": -2.152,
+        "paired_seed_points": [
+          -2.32,
+          -2.54,
+          -2.46,
+          -2.7,
+          -2.76
+        ]
+      },
+      "mrr": {
+        "points": -0.4090666666666667,
+        "low": -0.6104,
+        "high": -0.24,
+        "paired_seed_points": [
+          -0.28,
+          -0.33866666666666667,
+          -0.4466666666666667,
+          -0.34,
+          -0.64
+        ]
+      },
+      "em": {
+        "points": -1.096,
+        "low": -1.768,
+        "high": -0.44,
+        "paired_seed_points": [
+          -1.04,
+          -1.04,
+          -0.72,
+          -1.44,
+          -1.24
+        ]
+      },
+      "f1": {
+        "points": -1.4099556484985352,
+        "low": -2.229670552196503,
+        "high": -0.5660049283752447,
+        "paired_seed_points": [
+          -1.406521975326538,
+          -1.342638272857666,
+          -0.992723600769043,
+          -1.8684375762939454,
+          -1.4394568172454834
+        ]
+      }
+    },
+    "bge": {
+      "complete2": {
+        "points": -10.536,
+        "low": -12.152,
+        "high": -8.968,
+        "paired_seed_points": [
+          -10.84,
+          -9.64,
+          -10.72,
+          -9.2,
+          -12.28
+        ]
+      },
+      "complete4": {
+        "points": -3.464,
+        "low": -4.232,
+        "high": -2.72,
+        "paired_seed_points": [
+          -3.96,
+          -3.48,
+          -3.4,
+          -2.72,
+          -3.76
+        ]
+      },
+      "recall2": {
+        "points": -5.296,
+        "low": -6.108,
+        "high": -4.5,
+        "paired_seed_points": [
+          -5.48,
+          -4.84,
+          -5.4,
+          -4.6,
+          -6.16
+        ]
+      },
+      "recall4": {
+        "points": -1.732,
+        "low": -2.116,
+        "high": -1.36,
+        "paired_seed_points": [
+          -1.98,
+          -1.74,
+          -1.7,
+          -1.36,
+          -1.88
+        ]
+      },
+      "mrr": {
+        "points": -0.346,
+        "low": -0.544,
+        "high": -0.17465000000000025,
+        "paired_seed_points": [
+          -0.42,
+          -0.2266666666666667,
+          -0.3766666666666667,
+          -0.2,
+          -0.5066666666666667
+        ]
+      },
+      "em": {
+        "points": -1.264,
+        "low": -1.912,
+        "high": -0.608,
+        "paired_seed_points": [
+          -1.12,
+          -1.36,
+          -0.96,
+          -1.6,
+          -1.28
+        ]
+      },
+      "f1": {
+        "points": -1.3552635679626466,
+        "low": -2.1680982371349335,
+        "high": -0.5589688314933782,
+        "paired_seed_points": [
+          -1.1902466827392577,
+          -1.2453098278045653,
+          -1.0712370361328125,
+          -1.8159388195037842,
+          -1.4535854736328124
+        ]
+      }
+    }
+  }
+}

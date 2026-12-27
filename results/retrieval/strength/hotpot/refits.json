@@ -1,0 +1,460 @@
+{
+  "questions": 10000,
+  "candidates": 99776,
+  "clusters": 10000,
+  "clean": 1193,
+  "matching_arrays": {
+    "lengths": true,
+    "y": true,
+    "cluster": true,
+    "clean": true,
+    "seeds": true
+  },
+  "methods": {
+    "trees": {
+      "question_fits": 10000,
+      "exact_scores": true,
+      "max_abs_score_change": 0.0,
+      "mean_abs_score_change": 0.0,
+      "order_changes": 0,
+      "h9": {
+        "complete2": 86.95,
+        "complete4": 97.4,
+        "recall2": 93.15,
+        "recall4": 98.67,
+        "mrr": 98.51925000000006
+      },
+      "h10": {
+        "complete2": 86.95,
+        "complete4": 97.4,
+        "recall2": 93.15,
+        "recall4": 98.67,
+        "mrr": 98.51925000000006
+      },
+      "top2_order_changes": 0,
+      "top2_set_changes": 0,
+      "complete2_changes": 0,
+      "top4_order_changes": 0,
+      "top4_set_changes": 0,
+      "complete4_changes": 0
+    },
+    "mini_tan": {
+      "question_fits": 50000,
+      "exact_scores": true,
+      "max_abs_score_change": 0.0,
+      "mean_abs_score_change": 0.0,
+      "order_changes": 0,
+      "h9": {
+        "complete2": 83.538,
+        "complete4": 95.488,
+        "recall2": 91.268,
+        "recall4": 97.662,
+        "mrr": 98.43839603174604
+      },
+      "h10": {
+        "complete2": 83.538,
+        "complete4": 95.488,
+        "recall2": 91.268,
+        "recall4": 97.662,
+        "mrr": 98.43839603174604
+      },
+      "top2_order_changes": 0,
+      "top2_set_changes": 0,
+      "complete2_changes": 0,
+      "top4_order_changes": 0,
+      "top4_set_changes": 0,
+      "complete4_changes": 0
+    },
+    "mini_weighted": {
+      "question_fits": 50000,
+      "exact_scores": false,
+      "max_abs_score_change": 1.2512190341949463,
+      "mean_abs_score_change": 0.026619807407004793,
+      "order_changes": 4562,
+      "h9": {
+        "complete2": 82.748,
+        "complete4": 95.252,
+        "recall2": 90.88,
+        "recall4": 97.546,
+        "mrr": 98.19933730158733
+      },
+      "h10": {
+        "complete2": 82.774,
+        "complete4": 95.252,
+        "recall2": 90.894,
+        "recall4": 97.545,
+        "mrr": 98.191803968254
+      },
+      "top2_order_changes": 286,
+      "top2_set_changes": 124,
+      "complete2_changes": 83,
+      "top4_order_changes": 1363,
+      "top4_set_changes": 718,
+      "complete4_changes": 44
+    },
+    "bge_tan": {
+      "question_fits": 50000,
+      "exact_scores": true,
+      "max_abs_score_change": 0.0,
+      "mean_abs_score_change": 0.0,
+      "order_changes": 0,
+      "h9": {
+        "complete2": 87.686,
+        "complete4": 97.198,
+        "recall2": 93.585,
+        "recall4": 98.553,
+        "mrr": 98.93062857142858
+      },
+      "h10": {
+        "complete2": 87.686,
+        "complete4": 97.198,
+        "recall2": 93.585,
+        "recall4": 98.553,
+        "mrr": 98.93062857142858
+      },
+      "top2_order_changes": 0,
+      "top2_set_changes": 0,
+      "complete2_changes": 0,
+      "top4_order_changes": 0,
+      "top4_set_changes": 0,
+      "complete4_changes": 0
+    },
+    "bge_weighted": {
+      "question_fits": 50000,
+      "exact_scores": false,
+      "max_abs_score_change": 0.6880161762237549,
+      "mean_abs_score_change": 0.043602121542925316,
+      "order_changes": 6177,
+      "h9": {
+        "complete2": 86.84,
+        "complete4": 97.112,
+        "recall2": 93.157,
+        "recall4": 98.512,
+        "mrr": 98.72213888888886
+      },
+      "h10": {
+        "complete2": 86.854,
+        "complete4": 97.126,
+        "recall2": 93.164,
+        "recall4": 98.519,
+        "mrr": 98.72001984126983
+      },
+      "top2_order_changes": 467,
+      "top2_set_changes": 138,
+      "complete2_changes": 101,
+      "top4_order_changes": 1686,
+      "top4_set_changes": 785,
+      "complete4_changes": 31
+    }
+  },
+  "effects": {
+    "mini": {
+      "complete2": {
+        "h9": {
+          "points": 0.7899999999999999,
+          "paired_seed_points": [
+            1.31,
+            0.66,
+            0.69,
+            0.97,
+            0.32
+          ],
+          "ci95": [
+            0.436,
+            1.178
+          ],
+          "ci98_75": [
+            0.326,
+            1.2870125000000008
+          ]
+        },
+        "h10": {
+          "points": 0.764,
+          "paired_seed_points": [
+            1.23,
+            0.66,
+            0.69,
+            0.97,
+            0.27
+          ],
+          "ci95": [
+            0.41,
+            1.1360499999999991
+          ],
+          "ci98_75": [
+            0.3,
+            1.252
+          ]
+        },
+        "h10_minus_h9": {
+          "points": -0.026000000000000002,
+          "paired_seed_points": [
+            -0.08,
+            0.0,
+            0.0,
+            0.0,
+            -0.05
+          ],
+          "ci95": [
+            -0.096,
+            0.016
+          ],
+          "ci98_75": [
+            -0.13,
+            0.03301250000000073
+          ]
+        }
+      },
+      "complete4": {
+        "h9": {
+          "points": 0.236,
+          "paired_seed_points": [
+            0.18,
+            0.11,
+            0.38,
+            0.31,
+            0.2
+          ],
+          "ci95": [
+            0.084,
+            0.388
+          ],
+          "ci98_75": [
+            0.034,
+            0.43301250000000074
+          ]
+        },
+        "h10": {
+          "points": 0.236,
+          "paired_seed_points": [
+            0.22,
+            0.11,
+            0.38,
+            0.31,
+            0.16
+          ],
+          "ci95": [
+            0.08,
+            0.388
+          ],
+          "ci98_75": [
+            0.036,
+            0.43
+          ]
+        },
+        "h10_minus_h9": {
+          "points": 0.0,
+          "paired_seed_points": [
+            0.04,
+            0.0,
+            0.0,
+            0.0,
+            -0.04
+          ],
+          "ci95": [
+            -0.04,
+            0.048
+          ],
+          "ci98_75": [
+            -0.056,
+            0.072
+          ]
+        }
+      }
+    },
+    "bge": {
+      "complete2": {
+        "h9": {
+          "points": 0.8460000000000001,
+          "paired_seed_points": [
+            0.52,
+            1.03,
+            0.76,
+            0.88,
+            1.04
+          ],
+          "ci95": [
+            0.57,
+            1.108
+          ],
+          "ci98_75": [
+            0.4909875,
+            1.1730125000000007
+          ]
+        },
+        "h10": {
+          "points": 0.8320000000000001,
+          "paired_seed_points": [
+            0.52,
+            0.91,
+            0.76,
+            0.87,
+            1.1
+          ],
+          "ci95": [
+            0.562,
+            1.096
+          ],
+          "ci98_75": [
+            0.482,
+            1.17
+          ]
+        },
+        "h10_minus_h9": {
+          "points": -0.014000000000000002,
+          "paired_seed_points": [
+            0.0,
+            -0.12,
+            0.0,
+            -0.01,
+            0.06
+          ],
+          "ci95": [
+            -0.096,
+            0.056
+          ],
+          "ci98_75": [
+            -0.126,
+            0.088
+          ]
+        }
+      },
+      "complete4": {
+        "h9": {
+          "points": 0.08600000000000001,
+          "paired_seed_points": [
+            0.16,
+            0.05,
+            0.04,
+            0.16,
+            0.02
+          ],
+          "ci95": [
+            -0.024,
+            0.2
+          ],
+          "ci98_75": [
+            -0.06,
+            0.23301250000000073
+          ]
+        },
+        "h10": {
+          "points": 0.07200000000000001,
+          "paired_seed_points": [
+            0.16,
+            0.04,
+            0.04,
+            0.17,
+            -0.05
+          ],
+          "ci95": [
+            -0.048,
+            0.198
+          ],
+          "ci98_75": [
+            -0.08901249999999998,
+            0.23
+          ]
+        },
+        "h10_minus_h9": {
+          "points": -0.014000000000000002,
+          "paired_seed_points": [
+            0.0,
+            -0.01,
+            0.0,
+            0.01,
+            -0.07
+          ],
+          "ci95": [
+            -0.058,
+            0.02
+          ],
+          "ci98_75": [
+            -0.078,
+            0.032
+          ]
+        }
+      }
+    }
+  },
+  "provenance": {
+    "checks": {
+      "h9_scores_digest": true,
+      "holdout.json": true,
+      "holdout.npz": true,
+      "split.source": true,
+      "split.revision": true,
+      "split.files": true,
+      "split.fit_salt": true,
+      "split.holdout_salt": true,
+      "split.source_counts": true,
+      "split.fit_exclusions": true,
+      "split.holdout_eligible": true,
+      "split.additional_fit_question_duplicates_removed": true,
+      "split.shared_ids": true,
+      "split.shared_normalized_questions": true,
+      "split.train": true,
+      "split.holdout": true,
+      "split.holdout_vs_train": true,
+      "split.holdout_vs_dev": true,
+      "split.texts": true,
+      "split.targets_sha256": true,
+      "split.tree_options": true,
+      "split.versions": true,
+      "ready.revision": true,
+      "ready.mini": true,
+      "ready.torch": true,
+      "source.bridge_run.py": true,
+      "source.bridge_model.py": true,
+      "source.bridge_data.py": true,
+      "source.bridge_report.py": true,
+      "source.data.py": true,
+      "source.contextual.py": true,
+      "source.bridge_encoder.py": true,
+      "source.v2_model.py": true,
+      "source.v2_sets.py": true,
+      "source.h3_musique.py": true,
+      "source.h3_sets.py": true,
+      "source.h3_model.py": true,
+      "source.h3_run.py": true,
+      "source.h5_model.py": true,
+      "source.h5_data.py": true,
+      "source.h5_links.py": true,
+      "source.h5_run.py": true,
+      "source.h4_paraset.py": true,
+      "source.h6_hotpot.py": true,
+      "source.h6_setce.py": true,
+      "source.h6_run.py": true,
+      "source.h7_joint.py": true,
+      "source.h7_run.py": true,
+      "source.h8_run.py": true,
+      "source.tree_control.py": true,
+      "source.analyze_h3.py": true,
+      "source.analyze_h4.py": true,
+      "source.analyze_h5.py": true,
+      "source.analyze_h6.py": true,
+      "source.analyze_repeats.py": true,
+      "source.h6_diagnostics.py": true,
+      "source.h9_run.py": true,
+      "source.h9_data.py": true,
+      "source.h9_encoder.py": true,
+      "source.h9_finetune.py": true,
+      "encoders.max_tokens": true,
+      "encoders.query_prefix": true,
+      "encoders.tokenizer_blob": true,
+      "encoders.bge": true
+    },
+    "different": [],
+    "exact_checkpoint_hash_matches": {
+      "mini_tan": 5,
+      "mini_weighted": 0,
+      "bge_tan": 5,
+      "bge_weighted": 0
+    }
+  },
+  "inputs_sha256": {
+    "h9": "b3f908213904b803f43fcf976d75daa4f04f7e847237fdfd8661b9c9a84e5c4e",
+    "h10": "fe04dc819dc20109111e3b28ba0dba8a67be7967dab08602ad4b8232472a9ba7"
+  },
+  "scope": "Same question holdout and five seeds. No independent replication. All metrics in percent. Effects are TAN minus Weighted in points. 10,000 paired cluster and seed draws, RNG 7411, percentile intervals. Refit comparisons are descriptive, including the wider intervals."
+}

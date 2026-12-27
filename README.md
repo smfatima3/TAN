@@ -4,6 +4,8 @@
 
 ## Complete evidence retrieval
 
+**[Shared order and answer quality](results/retrieval/strength/README.md)** · Learning one temperature per source improves on unrestricted TAN-1 by 2.53 and 1.23 points in complete retrieval on the reused HotpotQA holdout, and by 0.76 and 0.48 points in answer F1. On passage-disjoint 2WikiMultiHopQA, only the MiniLM retrieval gain clears the adjusted threshold. Lexical trees lead there. The 60 training runs include 20 repeats of earlier configurations.
+
 The [HotpotQA holdout study](results/retrieval/holdout/README.md) compares source-specific transfer with relevance-weighted sharing on **10,000 held-out training-split questions**. With two slots, TAN-1 gains **0.79 points using MiniLM and 0.85 using BGE**. Both gains survive correction for four comparisons. At four slots, only the MiniLM interval excludes zero. The study also evaluates supervised lexical trees and an end-to-end fine-tuned cross-encoder.
 
 [**Project overview and figure**](docs/evidence-retrieval.md) · [Holdout results](results/retrieval/holdout/README.md) · [MuSiQue budget analysis](results/retrieval/weighted/support_budget.json)
