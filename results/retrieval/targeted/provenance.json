@@ -1,0 +1,248 @@
+{
+  "archive_sha256": "b4dc58495b078cbf2d1702ef97e7df6e8dba0ea92ad06a6d73090134752c9b46",
+  "manifest_sha256": "45f674bbea4ec31ee95ede7e43882d836bec5a0b80e4a39f6477821be9b1b843",
+  "reference_sha256": {
+    "h6diag/provenance.json": "b0754bfad47db5d643af244a50946f2ef1646340a541dfa9e66ac7a0e804471f",
+    "h6diag/audit.json": "e1a83c6ea5f1a24103adf9cb3828a694c30236253187bed3f082ba170bde4103",
+    "diag/musique.npz": "b9fd5aaf82a5929fc4b33870215fc7fff7e176422f338ee8d753e81fbdacd900"
+  },
+  "source": {
+    "bridge_run.py": "2c86a7066c2d9c80fe8d5b9ba133fa22d0d38783f60859894d9b70b0d2b315e4",
+    "bridge_model.py": "b7360500870d34b2cd6944028ee17a62e5ad3d0aee112098455dd2154ae223cb",
+    "bridge_data.py": "e7d59e8c3a80c8693603674711ed19e2f794bc077bce79725148757bd56674e2",
+    "bridge_report.py": "5ed09ea1b82991f59acd24e9c51f10049d150f039595911d5a869a01136e8608",
+    "data.py": "65ba09b14c8548bba3d19976c31086d7ab1cd03271b1783221850d434e94eee5",
+    "contextual.py": "ea62e1c2cd2bd8039daaeb6887ed9a67192e2d4c0b5a74df9b39578d710bf57b",
+    "bridge_encoder.py": "0cc174801b8dc7a8f4874961eb75f82c21f61f4ee71ee18ad8af5f11f488db6a",
+    "v2_model.py": "818e0d9d553cf3520e579f9bfb997ae0a711f67822409981002a7c28302afc1a",
+    "v2_sets.py": "883abe9b81874818bc053d2fe6a78bff08aef30915d1165e4bd3bc0258e2c8ee",
+    "h3_musique.py": "c404303ff6194b740ad436386ef7994267f9df521d6edd3a1e002f7bb7be5414",
+    "h3_sets.py": "2af574dd4409b63d81cc2973acc342952965ecb9ee1db0a35fda126938206a81",
+    "h3_model.py": "924625462bea2e1aca3a1fc26803d30f2c723b6e5fb30f4c48c08f30372fb418",
+    "h3_run.py": "4f2472eea0dd91f72b0a59979449e484639484c3a2216721439e1cc526588398",
+    "h5_model.py": "9d3320511a57156afcdda57c8cdd499f017d79c0f4ec37fc52da5cb8503c0a33",
+    "h5_data.py": "a305aecb303f5f74be6064f091925bdcf3ef457ec368797d87dd28c46d1d6f0e",
+    "h5_links.py": "738504344533eaa2ee1d04c02f683fe7cd4026a531f45afba4df330111405c40",
+    "h5_run.py": "5d87b8f8c4e4c5319a5e36673784e6e5e7efb2c7c5f8408a968aed784509faa3",
+    "h4_paraset.py": "3a0c495a2f0156a6944b17f4a159ab99e9e872de56d1810c059c1bd2f22379c8",
+    "h6_hotpot.py": "7b3ba36a3784c0c759c290fe5d3efe46958092550e912823069553565f9e935b",
+    "h6_setce.py": "8a2e67904ddf78d7465c181e8ac8b4c21091a5381a4488463dfdb69ee658017a",
+    "h6_run.py": "06045a90d609d630b9936ef2696318882c08584517bf2a83af27ea15336a0b10",
+    "h7_joint.py": "19b812582b13436d0f890ebabc93eea635cb07bf2f405a9ad6c9351c12c11c8b",
+    "h7_run.py": "8400ddafa5fa3a5d6ea9c414888d812852d85ea90c995883421c4e9e3c11c624"
+  },
+  "calls": [
+    {
+      "hardware": "NVIDIA RTX PRO 6000 Blackwell Server Edition MIG 2g.48gb",
+      "jobs": [
+        [
+          "hotpot",
+          "lexical",
+          42
+        ],
+        [
+          "hotpot",
+          "lexical",
+          73
+        ],
+        [
+          "hotpot",
+          "lexical",
+          101
+        ],
+        [
+          "hotpot",
+          "lexical",
+          151
+        ],
+        [
+          "hotpot",
+          "lexical",
+          211
+        ],
+        [
+          "hotpot",
+          "pooled",
+          42
+        ]
+      ],
+      "remaining_blocks": 0,
+      "seconds": 95.49764437996782
+    },
+    {
+      "hardware": "NVIDIA RTX PRO 6000 Blackwell Server Edition MIG 2g.48gb",
+      "jobs": [
+        [
+          "hotpot",
+          "pooled",
+          73
+        ],
+        [
+          "hotpot",
+          "pooled",
+          101
+        ],
+        [
+          "hotpot",
+          "pooled",
+          151
+        ],
+        [
+          "hotpot",
+          "pooled",
+          211
+        ],
+        [
+          "musique",
+          "pooled",
+          42
+        ],
+        [
+          "musique",
+          "pooled",
+          73
+        ],
+        [
+          "musique",
+          "pooled",
+          101
+        ],
+        [
+          "musique",
+          "pooled",
+          151
+        ],
+        [
+          "musique",
+          "pooled",
+          211
+        ],
+        [
+          "musique",
+          "joint4",
+          42
+        ],
+        [
+          "musique",
+          "tanjoint",
+          42
+        ],
+        [
+          "musique",
+          "joint4",
+          73
+        ]
+      ],
+      "remaining_blocks": 0,
+      "seconds": 80.03599495894741
+    },
+    {
+      "hardware": "NVIDIA RTX PRO 6000 Blackwell Server Edition MIG 2g.48gb",
+      "jobs": [
+        [
+          "musique",
+          "tanjoint",
+          73
+        ],
+        [
+          "musique",
+          "joint4",
+          101
+        ],
+        [
+          "musique",
+          "tanjoint",
+          101
+        ],
+        [
+          "musique",
+          "joint4",
+          151
+        ],
+        [
+          "musique",
+          "tanjoint",
+          151
+        ],
+        [
+          "musique",
+          "joint4",
+          211
+        ],
+        [
+          "musique",
+          "tanjoint",
+          211
+        ]
+      ],
+      "remaining_blocks": 0,
+      "seconds": 30.364538352994714
+    }
+  ],
+  "datasets": {
+    "musique": {
+      "anonymous_sha256": "25df0fb647d3a1008840184b4b99b5270707552368503557336ba141a67db775",
+      "info": {
+        "train": {
+          "questions": 19938,
+          "candidates": 398724,
+          "input_sha256": "b855c787d9129d258dc112f26a95a2e83832cda748f7545080fcdd599b3e9800",
+          "labels_sha256": "844d6b2f80d1aa66bb9338ce174f9f13971671974141486580e320278c80310d"
+        },
+        "validation": {
+          "questions": 2417,
+          "candidates": 48315,
+          "input_sha256": "4a6b9d597a782273c66a743c0b5f5c8cd6d7b82e8be9d8a8e9ad931c69381976",
+          "labels_sha256": "ab00d3584c19899406e80f292f63f56c37a8d32c152ada7aa8fc75c354c96045"
+        },
+        "texts": 124276
+      },
+      "max_transfer_error": 5.54386460294154e-07
+    },
+    "hotpot": {
+      "anonymous_sha256": "03cc309da00abaaeff35ab8ce87c4e6d75823e96d50d6e300c2cd3ecc7af9efd",
+      "info": {
+        "validation": {
+          "source_rows": 7405,
+          "excluded": {},
+          "trivial_at_four": 37,
+          "sampled_out": 0,
+          "clusters": 7405,
+          "questions": 7405,
+          "candidates": 73700,
+          "input_sha256": "c996c39156bb277344737494f8037e4152f52c9bd6a80147cf190db4c8fb7331",
+          "labels_sha256": "4c53dd1833ff505ba984e65eba431f5d3d605c7133b368331896c49f5d43470f"
+        },
+        "train": {
+          "source_rows": 90447,
+          "excluded": {
+            "short_train_pool": 418
+          },
+          "trivial_at_four": 19,
+          "sampled_out": 70029,
+          "clusters": 19999,
+          "questions": 20000,
+          "candidates": 199648,
+          "input_sha256": "b241298eca9045612ab37eedb7c4ed550f7097e39064bc1d22b27faee59b3855",
+          "labels_sha256": "112081e3f74d56ffa03b6a5573abd70794e1a82236b69e36dbafe2631399a6d7"
+        },
+        "texts": 233403,
+        "revision": "1908d6afbbead072334abe2965f91bd2709910ab",
+        "files": {
+          "train-00000-of-00002.parquet": "76d3bb3048a7cc73c1958107c0c5872a00d7e7d00c105b81e92f6769e7822e68",
+          "train-00001-of-00002.parquet": "713661628434fbb19fff7392e2e321e4ed107e3c7c7784d0690946e5f722763f",
+          "validation-00000-of-00001.parquet": "c20b638ca82b21d04fe12e14ff417ad05153d4d215a65de54497fca4e972f7c6"
+        },
+        "sampling_salt": "TAN-h6-hotpot-1\u0000"
+      },
+      "max_transfer_error": 5.18004696026253e-07
+    }
+  },
+  "tan1_sha256": {
+    "42": "95ef7e81f815a37622340792687638c3893a03f29476535a8e2cc90021176b86",
+    "73": "3beda842c150c522a685c3671a5ed73b17f8d8f16f33b6d40e362436c8ad9af4",
+    "101": "a321e73c41d411d720b55dce0a40f1345510178c48e49fece12638c3a64a50a5",
+    "151": "4d7b532680836131de64fe02de42ad94dfadb3ca0e53f98fbbb1650e7df53c89",
+    "211": "2a88e0fc04e24eedb7be4135b06872645d4532d358574b7a7c23170bb483851e"
+  }
+}

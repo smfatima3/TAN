@@ -1,5 +1,7 @@
 # Paragraph evidence retrieval
 
+The [25 targeted experiments](../results/retrieval/targeted/README.md) test whether a source passage should influence which neighbors receive its relevance. TAN-1 improved Complete@4 over a parameter-matched pooled control by **2.74 points on MuSiQue** and **2.86 on HotpotQA**. Exhaustive joint selection reduced coverage on MuSiQue.
+
 The [one-step transfer study](../results/retrieval/followup/README.md) covers MuSiQue, HotpotQA distractor and QASPER, with [training](h6_run.py), [paired analysis](analyze_h6.py) and [checkpoint verification](verify_h6.py).
 
 For the earlier QASPER and MuSiQue study, see [complete evidence set experiments](evidence/README.md), including hybrid TAN, matched controls and the recent baseline adaptations.

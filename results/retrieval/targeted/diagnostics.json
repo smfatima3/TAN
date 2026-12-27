@@ -1,0 +1,85 @@
+{
+  "archive_sha256": "b4dc58495b078cbf2d1702ef97e7df6e8dba0ea92ad06a6d73090134752c9b46",
+  "pooled_42": {
+    "rank_orders_changed": 1,
+    "selected_sets_changed": 1,
+    "complete_changed": 0,
+    "complete_delta_points": 0.0
+  },
+  "singleton_check": {
+    "joint4": [
+      {
+        "seed": 42,
+        "individual": 30.988829127016963,
+        "exhaustive": 9.888291270169631,
+        "gained": 79,
+        "lost": 589
+      },
+      {
+        "seed": 73,
+        "individual": 31.816301199834506,
+        "exhaustive": 7.6127430699213905,
+        "gained": 57,
+        "lost": 642
+      },
+      {
+        "seed": 101,
+        "individual": 31.60943318163012,
+        "exhaustive": 10.384774513860156,
+        "gained": 76,
+        "lost": 589
+      },
+      {
+        "seed": 151,
+        "individual": 32.436905254447666,
+        "exhaustive": 6.868018204385602,
+        "gained": 51,
+        "lost": 669
+      },
+      {
+        "seed": 211,
+        "individual": 32.76789408357468,
+        "exhaustive": 5.378568473314026,
+        "gained": 57,
+        "lost": 719
+      }
+    ],
+    "tanjoint": [
+      {
+        "seed": 42,
+        "individual": 44.145635084815886,
+        "exhaustive": 13.570541994207696,
+        "gained": 55,
+        "lost": 794
+      },
+      {
+        "seed": 73,
+        "individual": 44.26975589573852,
+        "exhaustive": 13.818783616052958,
+        "gained": 47,
+        "lost": 783
+      },
+      {
+        "seed": 101,
+        "individual": 44.10426148117501,
+        "exhaustive": 18.990484071162598,
+        "gained": 79,
+        "lost": 686
+      },
+      {
+        "seed": 151,
+        "individual": 44.352503103020275,
+        "exhaustive": 12.453454695904012,
+        "gained": 55,
+        "lost": 826
+      },
+      {
+        "seed": 211,
+        "individual": 45.717832023169215,
+        "exhaustive": 10.384774513860156,
+        "gained": 59,
+        "lost": 913
+      }
+    ]
+  }
+}
