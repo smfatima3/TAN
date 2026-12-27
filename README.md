@@ -4,7 +4,11 @@
 
 ## Complete evidence retrieval
 
-The [HotpotQA holdout study](results/retrieval/holdout/README.md) compares source-specific transfer with relevance-weighted sharing on **10,000 new questions**. With two slots, TAN-1 gains **0.79 points using MiniLM and 0.85 using BGE**. Both gains survive correction for four comparisons. At four slots, only the MiniLM interval excludes zero. The study also evaluates supervised lexical trees and an end-to-end fine-tuned cross-encoder.
+The [HotpotQA holdout study](results/retrieval/holdout/README.md) compares source-specific transfer with relevance-weighted sharing on **10,000 held-out training-split questions**. With two slots, TAN-1 gains **0.79 points using MiniLM and 0.85 using BGE**. Both gains survive correction for four comparisons. At four slots, only the MiniLM interval excludes zero. The study also evaluates supervised lexical trees and an end-to-end fine-tuned cross-encoder.
+
+[**Project overview and figure**](docs/evidence-retrieval.md) · [Holdout results](results/retrieval/holdout/README.md) · [MuSiQue budget analysis](results/retrieval/weighted/support_budget.json)
+
+Does a source need to reverse its neighbors’ order? In an exploratory test on ten frozen models, imposing a common order while keeping each source’s probability values had no clear cost. With the order fixed, keeping those values improved two-slot coverage by 0.58 and 0.60 points over recomputing probabilities from shared scores.
 
 The [10 weighted pooling experiments](results/retrieval/weighted/README.md) compare TAN-1 with a model trained from scratch to share destination scores in proportion to source relevance. On development Complete@4, TAN-1 leads the weighted model by **0.21 percentage points on HotpotQA** (95% paired interval 0.03 to 0.40). On MuSiQue the difference is **−0.17 points** (−0.73 to 0.39). Weighting improves the shared model over simple averaging by 2.65 points on HotpotQA and 2.91 on MuSiQue.
 

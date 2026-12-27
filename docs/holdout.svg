@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 388" width="880" height="388" role="img" aria-labelledby="title desc">
+<title id="title">Complete evidence retrieval on held-out HotpotQA questions</title>
+<desc id="desc">TAN-1 minus relevance-weighted sharing, percentage points. The adjusted intervals are positive with both encoders at two slots. The BGE interval crosses zero at four slots.</desc>
+<rect width="880" height="388" fill="#f6f8fa" rx="14"/>
+<g font-family="Segoe UI, Arial, sans-serif" fill="#192e40">
+<text x="28" y="36" font-size="21" font-weight="700">Complete retrieval gain over Weighted</text>
+<text x="852" y="35" font-size="15" text-anchor="end" fill="#476174">HotpotQA  /  10,000 questions</text>
+<path d="M28 58H852" stroke="#cbd6dd"/>
+<text x="28" y="86" font-size="15" fill="#4a6274">Budget</text>
+<text x="133" y="86" font-size="15" fill="#4a6274">Encoder</text>
+<text x="246" y="86" font-size="15" fill="#4a6274">Difference in percentage points</text>
+<text x="850" y="86" font-size="15" fill="#4a6274" text-anchor="end">Gain [98.75% interval]</text>
+<rect x="17" y="99" width="846" height="96" rx="7" fill="#e5f2f1"/>
+<text x="28" y="152" font-size="18" font-weight="700">2 slots</text>
+<text x="28" y="259" font-size="18" font-weight="700">4 slots</text>
+<path stroke="#58717b" d="M281 99V303" stroke-width="1.6"/>
+<text x="281" y="325" font-size="14" text-anchor="middle" fill="#456070">0</text>
+<path stroke="#c0d0d7" d="M400.0 99V303" stroke-width="1"/>
+<text x="400.0" y="325" font-size="14" text-anchor="middle" fill="#456070">0.5</text>
+<path stroke="#c0d0d7" d="M519.0 99V303" stroke-width="1"/>
+<text x="519.0" y="325" font-size="14" text-anchor="middle" fill="#456070">1.0</text>
+<path stroke="#c0d0d7" d="M638.0 99V303" stroke-width="1"/>
+<text x="638.0" y="325" font-size="14" text-anchor="middle" fill="#456070">1.5</text>
+<text x="133" y="131" font-size="17" fill="#006b60" font-weight="600">MiniLM</text>
+<path d="M358.59 119v12 M358.59 125H587.31 M587.31 119v12" fill="none" stroke="#006b60" stroke-width="2.5"/>
+<circle cx="469.02" cy="125" r="6.5" fill="#006b60"/>
+<text x="850" y="131" font-size="17" text-anchor="end" fill="#006b60" font-weight="600">+0.79 [0.33, 1.29]</text>
+<text x="133" y="175" font-size="17" fill="#334e9a" font-weight="600">BGE-small</text>
+<path d="M397.86 163v12 M397.86 169H560.18 M560.18 163v12" fill="none" stroke="#334e9a" stroke-width="2.5"/>
+<rect x="476.35" y="163" width="12" height="12" fill="#334e9a"/>
+<text x="850" y="175" font-size="17" text-anchor="end" fill="#334e9a" font-weight="600">+0.85 [0.49, 1.17]</text>
+<text x="133" y="238" font-size="17" fill="#006b60" font-weight="600">MiniLM</text>
+<path d="M289.09 226v12 M289.09 232H384.06 M384.06 226v12" fill="none" stroke="#006b60" stroke-width="2.5"/>
+<circle cx="337.17" cy="232" r="6.5" fill="#006b60"/>
+<text x="850" y="238" font-size="17" text-anchor="end" fill="#006b60" font-weight="600">+0.24 [0.03, 0.43]</text>
+<text x="133" y="282" font-size="17" fill="#334e9a" font-weight="600">BGE-small</text>
+<path d="M266.72 270v12 M266.72 276H336.46 M336.46 270v12" fill="none" stroke="#334e9a" stroke-width="2.5"/>
+<rect x="295.47" y="270" width="12" height="12" fill="#334e9a"/>
+<text x="850" y="282" font-size="17" text-anchor="end" fill="#334e9a" font-weight="600">+0.09 [−0.06, 0.23]</text>
+<path d="M28 341H852" stroke="#cbd6dd"/>
+<text x="28" y="369" font-size="15" fill="#425869">Five paired seeds per encoder. Intervals adjust for four planned comparisons.</text>
+</g>
+</svg>

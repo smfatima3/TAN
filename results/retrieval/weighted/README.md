@@ -52,3 +52,15 @@ Two GPU calls took 133.4 measured seconds excluding CPU preparation, queueing an
 - Run `python -m unittest discover -s retrieval -p "test_h8.py"` from the repository root. To retrain on CUDA, run `python retrieval/h8_run.py --work runs/h8` in a fresh directory with the retrieval dependencies installed.
 
 The public repository contains source and aggregate records. Exact question-level replay uses the companion anonymous arrays including prior predictions. Checkpoint verification requires the original raw export. These files are stored separately. None of these development comparisons establish open-corpus retrieval or answer accuracy.
+
+## Matching the cutoff to the number of supports
+
+We reused the original five paired rankings with the same four-slot training objective. This post hoc breakdown uses annotations to select analysis groups only. The estimates below are TAN-1 minus Weighted on MuSiQue-Ans development questions in percentage points, with marginal 95% intervals across paired seeds and first-component clusters.
+
+| Supports | Questions | At minimum cutoff | At four | Minimum effect minus four-slot effect |
+| ---: | ---: | ---: | ---: | ---: |
+| 2 | 1,252 | +0.91 [0.10, 1.82] | −0.08 | +0.99 [−0.03, 2.08] |
+| 3 | 760 | +0.18 [−1.12, 1.41] | −0.37 | +0.55 [−1.00, 2.11] |
+| 4 | 405 | −0.10 [−1.21, 1.11] | −0.10 | Same cutoff |
+
+At two slots coverage was 45.27% versus 44.36% on the two-support group. Both differences between cutoff effects are uncertain. These are development data. [Full results](support_budget.json) · [Recompute from archived H7 and H8 score files](../../../retrieval/support_budget.py)

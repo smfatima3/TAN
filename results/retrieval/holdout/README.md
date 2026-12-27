@@ -1,4 +1,4 @@
-# When do separate neighbor rankings help?
+# When do source-specific neighbor scores help?
 
 On a new internal HotpotQA holdout, TAN-1 improves complete retrieval at two passages with both encoders. The gain is about 79 or 85 additional complete sets per 10,000 questions. At four passages the BGE estimate is uncertain. This is a within-pool experiment on HotpotQA distractors. The official test set was never used.
 
@@ -50,3 +50,24 @@ python retrieval/crossover_h9.py --replay work/report
 ~~~
 
 The [summary](summary.json) contains all means, uncertainty estimates and per-seed values. The [audit](audit.json) checks 200,000 question–model pairs with saved embeddings. CPU replay preserved every passage order, both top sets and every complete-set decision. The fitted logistic head also replayed from saved pair features. [Provenance](provenance.json) includes exact input digests, versions, source code hashes and timing. Four GPU calls totaled 267.64 measured seconds, excluding CPU preparation, head fitting, queueing and export. The raw study archive remains private.
+
+## Does the ordering itself explain the gain?
+
+We tested a third inference rule on the ten existing TAN-1 fits. Sort each source's original outgoing probabilities and assign the largest to its highest-ranked neighbor under the relevance-weighted shared order. Continue down that order without changing the values. This holds the entropy of each row fixed. Each fitted model changed between 90,280 and 92,735 of 99,776 source rows. Native CPU inference preserved the original ranking on every question.
+
+| Encoder | K | Native | Reordered | Weighted inference | Native − reordered [95%] | Reordered − weighted [95%] |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| MiniLM | 2 | 83.538 | 83.612 | 83.030 | −0.074 [−0.210, 0.066] | +0.582 [0.398, 0.772] |
+| BGE | 2 | 87.686 | 87.690 | 87.094 | −0.004 [−0.134, 0.126] | +0.596 [0.434, 0.760] |
+| MiniLM | 4 | 95.488 | 95.550 | 95.544 | −0.062 [−0.160, 0.034] | +0.006 [−0.088, 0.102] |
+| BGE | 4 | 97.198 | 97.212 | 97.182 | −0.014 [−0.082, 0.052] | +0.030 [−0.040, 0.104] |
+
+The three means are complete retrieval percentages **within TAN-trained models**. The last two columns show point differences with marginal paired intervals. Shared order alone has no clear cost. When the order is fixed, retaining source-specific probability values helps at two slots. This is exploratory and tests one order. The original four primary comparisons, trained models and decision rule remain unchanged. [Per-seed differences](order.json) · [Code](../../../retrieval/order_h9.py)
+
+Run after the crossover commands above, using their output directory.
+
+~~~sh
+python retrieval/order_h9.py --folder work/h9-extracted --out work/report --threads 2
+python -c "import shutil; shutil.copyfile('work/h9-extracted/scores.npz', 'work/report/scores.npz')"
+python retrieval/order_h9.py --replay work/report
+~~~

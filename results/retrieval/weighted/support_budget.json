@@ -1,0 +1,149 @@
+{
+  "dataset": "MuSiQue-Ans development",
+  "seeds": [
+    42,
+    73,
+    101,
+    151,
+    211
+  ],
+  "inputs_sha256": {
+    "h7diag/musique.npz": "25df0fb647d3a1008840184b4b99b5270707552368503557336ba141a67db775",
+    "h8diag/musique.npz": "37feb5bfd8cf3c7ce7c1a2900734ba689ae5a7e556d073157cf647fe43910e7d"
+  },
+  "analysis": "Post hoc. TAN-1 minus Weighted in percentage points. Means are percentages. Both cutoffs use the same rankings trained at four slots. Gold support counts define analysis subsets only. No refitting or model selection.",
+  "bootstrap": {
+    "draws": 10000,
+    "seed": 7411,
+    "method": "Marginal 95% paired percentile intervals. Independently resample first-component clusters and matched seeds within each subset. No multiplicity or development reuse correction."
+  },
+  "by_support": {
+    "2": {
+      "questions": 1252,
+      "clusters": 1114,
+      "complete2": {
+        "points": 0.9105431309904155,
+        "ci95": [
+          0.09677029764687549,
+          1.8167815596725545
+        ],
+        "paired_seed_points": [
+          0.5591054313099042,
+          1.038338658146965,
+          1.597444089456869,
+          0.5591054313099042,
+          0.7987220447284346
+        ],
+        "wins": 5,
+        "tan": 45.27156549520767,
+        "weighted": 44.361022364217256
+      },
+      "complete4": {
+        "points": -0.07987220447284346,
+        "ci95": [
+          -0.8753049424317919,
+          0.6986277195742239
+        ],
+        "paired_seed_points": [
+          -0.7987220447284346,
+          0.1597444089456869,
+          0.23961661341853036,
+          -0.1597444089456869,
+          0.1597444089456869
+        ],
+        "wins": 3,
+        "tan": 67.15654952076677,
+        "weighted": 67.23642172523962
+      },
+      "effect_at_minimum_minus_effect_at_four": {
+        "points": 0.9904153354632589,
+        "ci95": [
+          -0.03257595111877541,
+          2.077716098334655
+        ],
+        "paired_seed_points": [
+          1.3578274760383386,
+          0.8785942492012779,
+          1.3578274760383386,
+          0.7188498402555911,
+          0.6389776357827476
+        ],
+        "wins": 5
+      }
+    },
+    "3": {
+      "questions": 760,
+      "clusters": 445,
+      "complete3": {
+        "points": 0.18421052631578944,
+        "ci95": [
+          -1.1236441461160562,
+          1.4080459770114941
+        ],
+        "paired_seed_points": [
+          -0.5263157894736842,
+          -1.0526315789473684,
+          0.5263157894736842,
+          1.0526315789473684,
+          0.9210526315789473
+        ],
+        "wins": 3,
+        "tan": 22.973684210526315,
+        "weighted": 22.789473684210527
+      },
+      "complete4": {
+        "points": -0.36842105263157887,
+        "ci95": [
+          -1.5621420253658125,
+          0.811477574323285
+        ],
+        "paired_seed_points": [
+          -0.13157894736842105,
+          -0.5263157894736842,
+          -0.7894736842105263,
+          0.39473684210526316,
+          -0.7894736842105263
+        ],
+        "wins": 1,
+        "tan": 36.78947368421053,
+        "weighted": 37.1578947368421
+      },
+      "effect_at_minimum_minus_effect_at_four": {
+        "points": 0.5526315789473685,
+        "ci95": [
+          -1.0028854955406774,
+          2.1136117107538315
+        ],
+        "paired_seed_points": [
+          -0.39473684210526316,
+          -0.5263157894736842,
+          1.3157894736842106,
+          0.6578947368421053,
+          1.7105263157894737
+        ],
+        "wins": 3
+      }
+    },
+    "4": {
+      "questions": 405,
+      "clusters": 216,
+      "complete4": {
+        "points": -0.09876543209876543,
+        "ci95": [
+          -1.2106904395039988,
+          1.1078757581386334
+        ],
+        "paired_seed_points": [
+          0.49382716049382713,
+          0.24691358024691357,
+          -0.49382716049382713,
+          0.49382716049382713,
+          -1.2345679012345678
+        ],
+        "wins": 3,
+        "tan": 13.432098765432098,
+        "weighted": 13.530864197530864
+      }
+    }
+  }
+}

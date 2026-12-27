@@ -1,33 +1,42 @@
-# Learning to transfer relevance for complete evidence retrieval
+# How much does each passage help its neighbors?
 
-[New controls and HotpotQA](../results/retrieval/followup/README.md) · [Initial evidence and uncertainty](../results/retrieval/transfer/README.md) · [Study design](../results/retrieval/transfer/protocol.md) · [Earlier baselines](../results/retrieval/comparisons/README.md)
+[Study design](../results/retrieval/holdout/protocol.md) · [Full results](../results/retrieval/holdout/README.md) · [Model](../retrieval/h5_model.py) · [Reproduction](../results/retrieval/holdout/README.md#reproduction)
 
-## Overview
+Suppose a question asks where a novelist was born. A passage about the book may identify the writer. A biography may give the birthplace without mentioning the book. **If only two passages fit, the retriever needs both.** Complete@K counts questions for which the first K passages contain an entire annotated evidence set.
 
-A passage that matches a question can point to another passage that supplies a missing fact. TAN learns how to distribute relevance among the neighbors of each passage. The study asks whether knowing the sending passage changes which neighbor should receive the most relevance.
+A Topological Attention Network (TAN) reads a fixed pool, estimates the relevance of each passage and sends some of that relevance along a graph. TAN-1 learns how strongly each source favors each neighbor. Its matched control, Weighted, averages incoming scores in proportion to source relevance. Two sources must then agree on the odds between shared neighbors. Each system has 29,505 trainable parameters in addition to its frozen encoder.
 
-In the [initial 40 fits](../results/retrieval/transfer/README.md), learning the weights improved complete retrieval on MuSiQue-Ans under both a single step and a three-step mixture. The one-step model had the highest average. We kept that recipe for [40 additional fits](../results/retrieval/followup/protocol.md), including a control that gives each destination a score shared by all sources. Both systems still read the context of the full pool and use the same links. The control has four extra parameters.
+## Two passages or four?
 
-| Dataset | Budget | TAN-1 | Destination | Difference in points [paired 95% interval] |
-| --- | ---: | ---: | ---: | ---: |
-| MuSiQue-Ans development | 4 | 48.61% | 43.24% | +5.37 [4.31, 6.44] |
-| HotpotQA distractor development | 4 | 94.93% | 90.46% | +4.46 [4.06, 4.88] |
-| QASPER eligible validation | 3 | 20.55% | 19.26% | +1.29 [−1.20, 3.84] |
+![TAN-1 gains over Weighted in percentage points. On 10,000 HotpotQA questions, MiniLM gains 0.79 and BGE 0.85 at two slots. At four slots the gains are 0.24 and 0.09. The BGE interval crosses zero at four.](holdout.svg)
 
-All differences are computed before rounding. On MuSiQue a fixed lexical rule also performs well at 46.19%, leaving a smaller gain of 2.42 points [1.21, 3.58] for learning. Separately, shuffling the initial relevance while preserving the trained transitions reduces TAN-1 to 41.33%. Both the starting passage and the choice of recipient matter.
+The same ranking is evaluated twice. The chart shows paired 98.75% intervals for four planned contrasts. Five matched seeds per encoder and rule give 20 fits. Both encoders use the same 10,000 held-out questions from the HotpotQA distractor training split.
 
-## Contribution and evaluation
+| Slots | Encoder | Weighted | TAN-1 | Gain in points [adjusted interval] |
+| ---: | --- | ---: | ---: | ---: |
+| 2 | MiniLM | 82.75% | 83.54% | +0.79 [0.33, 1.29] |
+| 2 | BGE-small | 86.84% | 87.69% | +0.85 [0.49, 1.17] |
+| 4 | MiniLM | 95.25% | 95.49% | +0.24 [0.03, 0.43] |
+| 4 | BGE-small | 97.11% | 97.20% | +0.09 [−0.06, 0.23] |
 
-The model separates two choices that are easy to confound. The first is which neighboring passages to read. The second is how much relevance each neighboring passage should receive. Matched training controls use the same reader architecture. In a separate intervention, replacing the learned transitions with uniform weights in the same three-step checkpoints costs 5.54 points on MuSiQue. The effect persists when the reader parameters cannot change.
+At two slots this amounts to about 79 or 85 additional complete sets per 10,000 questions, net of losses. At four slots even the lower control mean exceeds 95%. Lexical trees reach 86.95% at two and 97.40% at four. The BGE model's two-slot lead over trees is uncertain.
 
-The task is ranking a supplied pool of passages. Complete@K requires a full reference set within the first K results. Paragraph recall is complementary because a method can find more individual supports while completing fewer sets. Each matched comparison uses five seeds. The exploratory intervals resample question clusters and seeds and do not correct for model selection.
+## Can sources agree on order and still differ?
 
-## Limitations
+Two passages might both favor a biography over a book review. One might prefer it nine to one and the other only two to one. We tested this distinction in ten frozen TAN-1 fits.
 
-On QASPER, only 217 of 888 questions meet the multi-paragraph alignment criterion. The three-step learned model reaches 20.65% Complete@3, compared with 19.45% for equal weights. The paired difference of +1.20 points has a 95% interval of −0.98 to +3.46. The study does not establish an advantage across domains.
+1. **Change the order.** Assign each source’s original probabilities to its neighbors in the order given by Weighted. We found no clear change in complete retrieval at either cutoff.
+2. **Change the probabilities.** Keep that common order and recompute the probabilities from shared scores. Two-slot coverage falls by 0.58 points with MiniLM and 0.60 with BGE.
 
-The retrieval budget is most restrictive when every slot must contain a supporting passage. On the 405 MuSiQue questions with four supports, the initial three-step model reaches 12.40% Complete@4, compared with 11.16% for the earlier hybrid and 20.05% for the SetCE adaptation. The difference from the earlier hybrid is uncertain. This breakdown concerns passage coverage. The experiment never generates an answer or evaluates a sequence of reasoning steps.
+This [exploratory intervention](../results/retrieval/holdout/README.md#does-the-ordering-itself-explain-the-gain) suggests preference strength matters. It leaves open how a model trained to use that common order would perform.
 
-MuSiQue and QASPER informed design. The HotpotQA study tested the fixed recipe with its own 20,000 training questions and all 7,405 distractor development questions. Some passages recur across splits. Among 916 questions with no exact candidate match in the training pools, TAN-1 still leads Destination by 3.93 points [2.75, 5.13]. That subgroup was selected after training. The study leaves hidden-test performance open.
+## Where the evidence stops
 
-The new joint passage model shares TAN’s frozen inputs and searches every four-passage set. It differs in architecture and loss from the earlier token-level SetCE adaptation. A useful next comparison would apply the same set selection rule to candidates proposed by frozen TAN-1 and Equal-1 models. This would help distinguish proposal quality from selection errors.
+- **Passage reuse.** All holdout questions were excluded from fitting and development. Only 1,193 of their pools avoid every exact fitting passage match. External pretraining exposure is unknown.
+- **MuSiQue-Ans.** Across all development questions the four-slot difference from Weighted is −0.17 points. On 1,252 two-support questions, [two-slot coverage](../results/retrieval/weighted/README.md#matching-the-cutoff-to-the-number-of-supports) rises from 44.36% to 45.27%. The difference between the two budget effects is uncertain.
+- **Scientific documents.** On the 217 eligible QASPER validation questions, the [comparison with a destination-only scorer](../results/retrieval/followup/README.md) is inconclusive. Weighted was not evaluated there.
+- **Scope.** The study covers supplied passage pools. It does not evaluate open-corpus search, generated answers or multi-step reasoning.
+
+## Reproduce the analysis
+
+Start with the [frozen plan](../results/retrieval/holdout/protocol.md), [training and replay commands](../results/retrieval/holdout/README.md#reproduction) and [complete aggregate report](../results/retrieval/holdout/summary.json). The [earlier studies](../results/retrieval/README.md) cover alternative encoders, set scorers, graph controls, propagation depth and timing. The public repository includes code and aggregate outcomes. Per-question archives and checkpoints are separate.

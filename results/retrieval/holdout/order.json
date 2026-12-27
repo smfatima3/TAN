@@ -1,0 +1,130 @@
+{
+  "analysis": "Exploratory. TAN checkpoints only. Native minus reordered and reordered minus weighted, in points.",
+  "bootstrap": "Marginal 95% intervals. Resample paired seeds and question clusters.",
+  "draws": 10000,
+  "questions": 10000,
+  "sources": 99776,
+  "seeds": [
+    42,
+    73,
+    101,
+    151,
+    211
+  ],
+  "encoders": {
+    "mini": {
+      "rows_changed_per_fit": [
+        92311,
+        91498,
+        91518,
+        91543,
+        92735
+      ],
+      "complete2": {
+        "native": 83.538,
+        "reordered": 83.612,
+        "points": -0.074,
+        "seed_points": [
+          -0.05,
+          -0.11,
+          -0.07,
+          -0.11,
+          -0.03
+        ],
+        "ci95": [
+          -0.21,
+          0.066
+        ],
+        "weighted_inference": 83.03,
+        "reordered_minus_weighted": {
+          "points": 0.582,
+          "ci95": [
+            0.398,
+            0.772
+          ]
+        }
+      },
+      "complete4": {
+        "native": 95.488,
+        "reordered": 95.55,
+        "points": -0.062,
+        "seed_points": [
+          -0.1,
+          -0.09,
+          -0.04,
+          0.03,
+          -0.11
+        ],
+        "ci95": [
+          -0.16,
+          0.034
+        ],
+        "weighted_inference": 95.544,
+        "reordered_minus_weighted": {
+          "points": 0.006,
+          "ci95": [
+            -0.08804999999999995,
+            0.102
+          ]
+        }
+      }
+    },
+    "bge": {
+      "rows_changed_per_fit": [
+        91122,
+        90280,
+        90418,
+        92046,
+        92045
+      ],
+      "complete2": {
+        "native": 87.686,
+        "reordered": 87.69,
+        "points": -0.004,
+        "seed_points": [
+          -0.03,
+          0.01,
+          -0.05,
+          -0.03,
+          0.08
+        ],
+        "ci95": [
+          -0.134,
+          0.126
+        ],
+        "weighted_inference": 87.094,
+        "reordered_minus_weighted": {
+          "points": 0.596,
+          "ci95": [
+            0.434,
+            0.76
+          ]
+        }
+      },
+      "complete4": {
+        "native": 97.198,
+        "reordered": 97.212,
+        "points": -0.014,
+        "seed_points": [
+          0.01,
+          0.0,
+          0.03,
+          -0.04,
+          -0.07
+        ],
+        "ci95": [
+          -0.082,
+          0.052
+        ],
+        "weighted_inference": 97.182,
+        "reordered_minus_weighted": {
+          "points": 0.03,
+          "ci95": [
+            -0.04,
+            0.104
+          ]
+        }
+      }
+    }
+  }
+}
