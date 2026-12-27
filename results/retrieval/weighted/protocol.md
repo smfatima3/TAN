@@ -1,0 +1,11 @@
+# Training with relevance-weighted shared scores
+
+This plan was written before the ten new fits. The comparison follows exploratory interventions on the same development sets. It is a follow-up experiment on reused data.
+
+For each live edge from passage i to j, take the same bounded logit as in the one-step TAN. For each destination, average these incoming logits with weights proportional to the initial softmax mass of the source over its question. Normalize by the sum of the incoming source masses. Broadcast the resulting logit back to the live incoming edges. Apply the existing per-source masked softmax. Both partner supervision on these edges and ranking use the shared scores. Stop gradients through the weights *inside pooling* to preserve the reader's gradient paths. The actual transfer step still differentiates through initial mass.
+
+Train from random initialization, six epochs, using the existing fixed MiniLM revision, graph, batches, pool order, train splits, budget four, losses and optimizer of the earlier unweighted pooling experiment. Fit the final epoch with seeds 42, 73, 101, 151 and 211 on both HotpotQA distractor and MuSiQue-Ans. Keep all seeds. Archive every finished fit, the sources' digests and the exact validation inputs.
+
+Primary comparison on each dataset is TAN-1 minus Weighted on complete retrieval at four passages, in percentage points. Pair seeds and questions with the existing validated anchors. Use 10,000 draws independently resampling fitted seeds and question clusters, with the same draws for both arms. Use first decomposition components on MuSiQue and normalized questions on HotpotQA. Report 95% intervals and two 97.5% marginal intervals for a Bonferroni sensitivity check. No equivalence or noninferiority claim is planned. Secondary comparisons include Weighted minus unweighted pooling, lexical transfer and a separately fitted supervised lexical tree. Inspect seed variation, support counts and question types descriptively. Do not tune after seeing results.
+
+Verify source hashes, data alignment, gradients, transition probabilities, saved predictions and checkpoint reconstruction before interpreting the results. Separate the new training experiment from inference-only interventions on already trained TAN models.
