@@ -1,0 +1,560 @@
+{
+  "questions": 10000,
+  "clusters": 10000,
+  "seeds": [
+    42,
+    73,
+    101,
+    151,
+    211
+  ],
+  "scores_sha256": "b3f908213904b803f43fcf976d75daa4f04f7e847237fdfd8661b9c9a84e5c4e",
+  "analysis": "Exploratory intervention on fitted models. F is unrestricted TAN-1. S is relevance-weighted sharing. Training is first, inference second. Means are percentages. Contrasts are percentage points.",
+  "contrasts": "FS minus SS and FF minus SF change training with inference held fixed. FF minus FS and SS minus SF each favor the native inference rule when positive. Interaction is (FF minus FS) minus (SF minus SS).",
+  "caveat": "Post hoc comparisons with unadjusted intervals. No new fits. All cells use float64 transfer from CPU float32 logits. Stored native checks count changes from original predictions over question-seed pairs.",
+  "bootstrap": {
+    "draws": 10000,
+    "seed": 7411,
+    "confidence": 0.95,
+    "method": "Paired percentile. Independently resample normalized-question clusters and matched seeds. Use common draws across cells."
+  },
+  "results": {
+    "mini": {
+      "native_replay": {
+        "FF": {
+          "max_score_error": 1.1602292289136784e-05,
+          "order_changes": 0,
+          "top2_set_changes": 0,
+          "top4_set_changes": 0,
+          "complete2_changes": 0,
+          "complete4_changes": 0
+        },
+        "SS": {
+          "max_score_error": 1.0652440367131533e-05,
+          "order_changes": 0,
+          "top2_set_changes": 0,
+          "top4_set_changes": 0,
+          "complete2_changes": 0,
+          "complete4_changes": 0
+        }
+      },
+      "complete2": {
+        "means": {
+          "FF": 83.538,
+          "FS": 83.03,
+          "SF": 83.208,
+          "SS": 82.748
+        },
+        "by_seed": {
+          "FF": [
+            84.14,
+            83.6,
+            83.52,
+            83.55,
+            82.88
+          ],
+          "FS": [
+            83.54,
+            83.06,
+            83.12,
+            83.16,
+            82.27
+          ],
+          "SF": [
+            83.49,
+            83.36,
+            83.28,
+            83.05,
+            82.86
+          ],
+          "SS": [
+            82.83,
+            82.94,
+            82.83,
+            82.58,
+            82.56
+          ]
+        },
+        "contrasts": {
+          "FS_minus_SS": {
+            "points": 0.282,
+            "ci95": [
+              -0.09,
+              0.65
+            ],
+            "seed_points": [
+              0.71,
+              0.12,
+              0.29,
+              0.58,
+              -0.29
+            ]
+          },
+          "FF_minus_SF": {
+            "points": 0.33,
+            "ci95": [
+              0.06,
+              0.616
+            ],
+            "seed_points": [
+              0.65,
+              0.24,
+              0.24,
+              0.5,
+              0.02
+            ]
+          },
+          "FF_minus_FS": {
+            "points": 0.508,
+            "ci95": [
+              0.318,
+              0.704
+            ],
+            "seed_points": [
+              0.6,
+              0.54,
+              0.4,
+              0.39,
+              0.61
+            ]
+          },
+          "SS_minus_SF": {
+            "points": -0.46,
+            "ci95": [
+              -0.694,
+              -0.248
+            ],
+            "seed_points": [
+              -0.66,
+              -0.42,
+              -0.45,
+              -0.47,
+              -0.3
+            ]
+          },
+          "FF_minus_SS": {
+            "points": 0.79,
+            "ci95": [
+              0.436,
+              1.178
+            ],
+            "seed_points": [
+              1.31,
+              0.66,
+              0.69,
+              0.97,
+              0.32
+            ]
+          },
+          "interaction": {
+            "points": 0.048,
+            "ci95": [
+              -0.184,
+              0.286
+            ],
+            "seed_points": [
+              -0.06,
+              0.12,
+              -0.05,
+              -0.08,
+              0.31
+            ]
+          }
+        }
+      },
+      "complete4": {
+        "means": {
+          "FF": 95.488,
+          "FS": 95.544,
+          "SF": 95.406,
+          "SS": 95.252
+        },
+        "by_seed": {
+          "FF": [
+            95.52,
+            95.39,
+            95.5,
+            95.51,
+            95.52
+          ],
+          "FS": [
+            95.57,
+            95.54,
+            95.55,
+            95.51,
+            95.55
+          ],
+          "SF": [
+            95.52,
+            95.46,
+            95.34,
+            95.28,
+            95.43
+          ],
+          "SS": [
+            95.34,
+            95.28,
+            95.12,
+            95.2,
+            95.32
+          ]
+        },
+        "contrasts": {
+          "FS_minus_SS": {
+            "points": 0.292,
+            "ci95": [
+              0.162,
+              0.426
+            ],
+            "seed_points": [
+              0.23,
+              0.26,
+              0.43,
+              0.31,
+              0.23
+            ]
+          },
+          "FF_minus_SF": {
+            "points": 0.082,
+            "ci95": [
+              -0.06,
+              0.224
+            ],
+            "seed_points": [
+              0.0,
+              -0.07,
+              0.16,
+              0.23,
+              0.09
+            ]
+          },
+          "FF_minus_FS": {
+            "points": -0.056,
+            "ci95": [
+              -0.152,
+              0.04
+            ],
+            "seed_points": [
+              -0.05,
+              -0.15,
+              -0.05,
+              0.0,
+              -0.03
+            ]
+          },
+          "SS_minus_SF": {
+            "points": -0.154,
+            "ci95": [
+              -0.26,
+              -0.046
+            ],
+            "seed_points": [
+              -0.18,
+              -0.18,
+              -0.22,
+              -0.08,
+              -0.11
+            ]
+          },
+          "FF_minus_SS": {
+            "points": 0.236,
+            "ci95": [
+              0.084,
+              0.388
+            ],
+            "seed_points": [
+              0.18,
+              0.11,
+              0.38,
+              0.31,
+              0.2
+            ]
+          },
+          "interaction": {
+            "points": -0.21,
+            "ci95": [
+              -0.338,
+              -0.078
+            ],
+            "seed_points": [
+              -0.23,
+              -0.33,
+              -0.27,
+              -0.08,
+              -0.14
+            ]
+          }
+        }
+      }
+    },
+    "bge": {
+      "native_replay": {
+        "FF": {
+          "max_score_error": 2.731489232893347e-05,
+          "order_changes": 0,
+          "top2_set_changes": 0,
+          "top4_set_changes": 0,
+          "complete2_changes": 0,
+          "complete4_changes": 0
+        },
+        "SS": {
+          "max_score_error": 2.401473120827724e-05,
+          "order_changes": 0,
+          "top2_set_changes": 0,
+          "top4_set_changes": 0,
+          "complete2_changes": 0,
+          "complete4_changes": 0
+        }
+      },
+      "complete2": {
+        "means": {
+          "FF": 87.686,
+          "FS": 87.094,
+          "SF": 87.432,
+          "SS": 86.84
+        },
+        "by_seed": {
+          "FF": [
+            88.24,
+            87.87,
+            87.22,
+            87.7,
+            87.4
+          ],
+          "FS": [
+            87.66,
+            87.26,
+            86.73,
+            87.12,
+            86.7
+          ],
+          "SF": [
+            88.23,
+            87.64,
+            86.87,
+            87.54,
+            86.88
+          ],
+          "SS": [
+            87.72,
+            86.84,
+            86.46,
+            86.82,
+            86.36
+          ]
+        },
+        "contrasts": {
+          "FS_minus_SS": {
+            "points": 0.254,
+            "ci95": [
+              0.03,
+              0.472
+            ],
+            "seed_points": [
+              -0.06,
+              0.42,
+              0.27,
+              0.3,
+              0.34
+            ]
+          },
+          "FF_minus_SF": {
+            "points": 0.254,
+            "ci95": [
+              0.032,
+              0.478
+            ],
+            "seed_points": [
+              0.01,
+              0.23,
+              0.35,
+              0.16,
+              0.52
+            ]
+          },
+          "FF_minus_FS": {
+            "points": 0.592,
+            "ci95": [
+              0.414,
+              0.77
+            ],
+            "seed_points": [
+              0.58,
+              0.61,
+              0.49,
+              0.58,
+              0.7
+            ]
+          },
+          "SS_minus_SF": {
+            "points": -0.592,
+            "ci95": [
+              -0.822,
+              -0.356
+            ],
+            "seed_points": [
+              -0.51,
+              -0.8,
+              -0.41,
+              -0.72,
+              -0.52
+            ]
+          },
+          "FF_minus_SS": {
+            "points": 0.846,
+            "ci95": [
+              0.57,
+              1.108
+            ],
+            "seed_points": [
+              0.52,
+              1.03,
+              0.76,
+              0.88,
+              1.04
+            ]
+          },
+          "interaction": {
+            "points": 0.0,
+            "ci95": [
+              -0.222,
+              0.22
+            ],
+            "seed_points": [
+              0.07,
+              -0.19,
+              0.08,
+              -0.14,
+              0.18
+            ]
+          }
+        }
+      },
+      "complete4": {
+        "means": {
+          "FF": 97.198,
+          "FS": 97.182,
+          "SF": 97.21,
+          "SS": 97.112
+        },
+        "by_seed": {
+          "FF": [
+            97.45,
+            97.35,
+            96.98,
+            97.18,
+            97.03
+          ],
+          "FS": [
+            97.4,
+            97.37,
+            96.9,
+            97.22,
+            97.02
+          ],
+          "SF": [
+            97.43,
+            97.34,
+            97.08,
+            97.11,
+            97.09
+          ],
+          "SS": [
+            97.29,
+            97.3,
+            96.94,
+            97.02,
+            97.01
+          ]
+        },
+        "contrasts": {
+          "FS_minus_SS": {
+            "points": 0.07,
+            "ci95": [
+              -0.042,
+              0.186
+            ],
+            "seed_points": [
+              0.11,
+              0.07,
+              -0.04,
+              0.2,
+              0.01
+            ]
+          },
+          "FF_minus_SF": {
+            "points": -0.012,
+            "ci95": [
+              -0.106,
+              0.084
+            ],
+            "seed_points": [
+              0.02,
+              0.01,
+              -0.1,
+              0.07,
+              -0.06
+            ]
+          },
+          "FF_minus_FS": {
+            "points": 0.016,
+            "ci95": [
+              -0.06,
+              0.094
+            ],
+            "seed_points": [
+              0.05,
+              -0.02,
+              0.08,
+              -0.04,
+              0.01
+            ]
+          },
+          "SS_minus_SF": {
+            "points": -0.098,
+            "ci95": [
+              -0.184,
+              -0.012
+            ],
+            "seed_points": [
+              -0.14,
+              -0.04,
+              -0.14,
+              -0.09,
+              -0.08
+            ]
+          },
+          "FF_minus_SS": {
+            "points": 0.086,
+            "ci95": [
+              -0.024,
+              0.2
+            ],
+            "seed_points": [
+              0.16,
+              0.05,
+              0.04,
+              0.16,
+              0.02
+            ]
+          },
+          "interaction": {
+            "points": -0.082,
+            "ci95": [
+              -0.164,
+              -0.006
+            ],
+            "seed_points": [
+              -0.09,
+              -0.06,
+              -0.06,
+              -0.13,
+              -0.07
+            ]
+          }
+        }
+      }
+    }
+  },
+  "crossover_sha256": "d903750190d344b53c6a3a5e889b4675a4accc5284a7f3154503d19fd5092a7f"
+}

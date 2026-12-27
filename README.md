@@ -4,7 +4,9 @@
 
 ## Complete evidence retrieval
 
-The [10 weighted pooling experiments](results/retrieval/weighted/README.md) compare TAN-1 with a model trained from scratch to share destination scores in proportion to source relevance. On Complete@4, TAN-1 leads the weighted model by **0.21 percentage points on HotpotQA** (95% paired interval 0.03 to 0.40). On MuSiQue the difference is **−0.17 points** (−0.73 to 0.39). Weighting improves the shared model over simple averaging by 2.65 points on HotpotQA and 2.91 on MuSiQue.
+The [HotpotQA holdout study](results/retrieval/holdout/README.md) compares source-specific transfer with relevance-weighted sharing on **10,000 new questions**. With two slots, TAN-1 gains **0.79 points using MiniLM and 0.85 using BGE**. Both gains survive correction for four comparisons. At four slots, only the MiniLM interval excludes zero. The study also evaluates supervised lexical trees and an end-to-end fine-tuned cross-encoder.
+
+The [10 weighted pooling experiments](results/retrieval/weighted/README.md) compare TAN-1 with a model trained from scratch to share destination scores in proportion to source relevance. On development Complete@4, TAN-1 leads the weighted model by **0.21 percentage points on HotpotQA** (95% paired interval 0.03 to 0.40). On MuSiQue the difference is **−0.17 points** (−0.73 to 0.39). Weighting improves the shared model over simple averaging by 2.65 points on HotpotQA and 2.91 on MuSiQue.
 
 The [25 targeted experiments](results/retrieval/targeted/README.md) test whether a source passage should influence which neighbors receive its relevance. TAN-1 improved Complete@4 over a parameter-matched pooled control by **2.74 points on MuSiQue** and **2.86 on HotpotQA**. Exhaustive joint selection reduced coverage on MuSiQue.
 

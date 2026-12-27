@@ -1,0 +1,238 @@
+{
+  "source": {
+    "cpu_seconds": 359.12506643502275,
+    "mini": "sentence-transformers/all-MiniLM-L6-v2",
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "weights": {
+      "config.json": "953f9c0d463486b10a6871cc2fd59f223b2c70184f49815e7efbcab5d8908b41",
+      "vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+      "tokenizer.json": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037",
+      "tokenizer_config.json": "acb92769e8195aabd29b7b2137a9e6d6e25c476a4f15aa4355c233426c61576b",
+      "special_tokens_map.json": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+      "model.safetensors": "53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db"
+    },
+    "source": {
+      "bridge_run.py": "2c86a7066c2d9c80fe8d5b9ba133fa22d0d38783f60859894d9b70b0d2b315e4",
+      "bridge_model.py": "b7360500870d34b2cd6944028ee17a62e5ad3d0aee112098455dd2154ae223cb",
+      "bridge_data.py": "e7d59e8c3a80c8693603674711ed19e2f794bc077bce79725148757bd56674e2",
+      "bridge_report.py": "5ed09ea1b82991f59acd24e9c51f10049d150f039595911d5a869a01136e8608",
+      "data.py": "65ba09b14c8548bba3d19976c31086d7ab1cd03271b1783221850d434e94eee5",
+      "contextual.py": "ea62e1c2cd2bd8039daaeb6887ed9a67192e2d4c0b5a74df9b39578d710bf57b",
+      "bridge_encoder.py": "0cc174801b8dc7a8f4874961eb75f82c21f61f4ee71ee18ad8af5f11f488db6a",
+      "v2_model.py": "818e0d9d553cf3520e579f9bfb997ae0a711f67822409981002a7c28302afc1a",
+      "v2_sets.py": "883abe9b81874818bc053d2fe6a78bff08aef30915d1165e4bd3bc0258e2c8ee",
+      "h3_musique.py": "c404303ff6194b740ad436386ef7994267f9df521d6edd3a1e002f7bb7be5414",
+      "h3_sets.py": "2af574dd4409b63d81cc2973acc342952965ecb9ee1db0a35fda126938206a81",
+      "h3_model.py": "924625462bea2e1aca3a1fc26803d30f2c723b6e5fb30f4c48c08f30372fb418",
+      "h3_run.py": "4f2472eea0dd91f72b0a59979449e484639484c3a2216721439e1cc526588398",
+      "h5_model.py": "9d3320511a57156afcdda57c8cdd499f017d79c0f4ec37fc52da5cb8503c0a33",
+      "h5_data.py": "a305aecb303f5f74be6064f091925bdcf3ef457ec368797d87dd28c46d1d6f0e",
+      "h5_links.py": "738504344533eaa2ee1d04c02f683fe7cd4026a531f45afba4df330111405c40",
+      "h5_run.py": "5d87b8f8c4e4c5319a5e36673784e6e5e7efb2c7c5f8408a968aed784509faa3",
+      "h4_paraset.py": "3a0c495a2f0156a6944b17f4a159ab99e9e872de56d1810c059c1bd2f22379c8",
+      "h6_hotpot.py": "7b3ba36a3784c0c759c290fe5d3efe46958092550e912823069553565f9e935b",
+      "h6_setce.py": "8a2e67904ddf78d7465c181e8ac8b4c21091a5381a4488463dfdb69ee658017a",
+      "h6_run.py": "06045a90d609d630b9936ef2696318882c08584517bf2a83af27ea15336a0b10",
+      "h7_joint.py": "19b812582b13436d0f890ebabc93eea635cb07bf2f405a9ad6c9351c12c11c8b",
+      "h7_run.py": "8400ddafa5fa3a5d6ea9c414888d812852d85ea90c995883421c4e9e3c11c624",
+      "h8_run.py": "f4134da979a2b4545f8dfcb3f378245064b759808e388a9c20d28f9ca34d8dbe",
+      "tree_control.py": "90faeb74d52ca6cbc38bbf42793db2274ac06a64020a14c0b2d0a1567d16555d",
+      "analyze_h3.py": "d4b698a4791dc6b1861b5ab108edee68d7401f3ca32d4bb7b445192c3157dfe0",
+      "analyze_h4.py": "9df135e501ed6bceba3d4dc16f670fbc292a12f4bf4a012f89324966bd7c59b6",
+      "analyze_h5.py": "dad8fa128f44c314163d15e43bcc757b18375b43055b76100929de83fcab4976",
+      "analyze_h6.py": "a612f84c5bca4852d9b872e34742fa6881aad952039d1ec06522c03e0dcc1cd5",
+      "analyze_repeats.py": "43295db04eed97ab183456e441ec98b983d875e687cd4d1f68dd66b5d06d3578",
+      "h6_diagnostics.py": "c34bb09c63bef217dda7473a974bdeca604f3850a1b399fa7c3b19ce4739b4ef",
+      "h9_run.py": "6086afd1aaeea19888dab53d65a4dfc90921dcd1329d9ac654ae4a1e47d0599c",
+      "h9_data.py": "3208db8962b1eacce025ff512d50ec9f8b663860fd4f57f071a5bb3154cd7e1d",
+      "h9_encoder.py": "4bf9cee634abee323fef1021730705174bc884aa622539264ab9c60ee4f4d2be",
+      "h9_finetune.py": "adf00f4ef075d03ae880e08e5b4b897df3f0fe818aa9383b229614a547b00745"
+    },
+    "torch": "2.9.1+cu128"
+  },
+  "split": {
+    "source": "hotpotqa/hotpot_qa",
+    "revision": "1908d6afbbead072334abe2965f91bd2709910ab",
+    "files": {
+      "train-00000-of-00002.parquet": "76d3bb3048a7cc73c1958107c0c5872a00d7e7d00c105b81e92f6769e7822e68",
+      "train-00001-of-00002.parquet": "713661628434fbb19fff7392e2e321e4ed107e3c7c7784d0690946e5f722763f",
+      "validation-00000-of-00001.parquet": "c20b638ca82b21d04fe12e14ff417ad05153d4d215a65de54497fca4e972f7c6"
+    },
+    "fit_salt": "TAN-h6-hotpot-1\u0000",
+    "holdout_salt": "TAN-h9-holdout-1\u0000",
+    "source_counts": {
+      "validation": 7405,
+      "train": 90447
+    },
+    "fit_exclusions": {
+      "short_train_pool": 418
+    },
+    "holdout_eligible": 70025,
+    "additional_fit_question_duplicates_removed": 4,
+    "shared_ids": {
+      "train_dev": 0,
+      "holdout_dev": 0,
+      "train_holdout": 0
+    },
+    "shared_normalized_questions": {
+      "train_dev": 0,
+      "holdout_dev": 0,
+      "train_holdout": 0
+    },
+    "train": {
+      "questions": 20000,
+      "candidates": 199648,
+      "trivial_at_four": 19,
+      "input_sha256": "b241298eca9045612ab37eedb7c4ed550f7097e39064bc1d22b27faee59b3855",
+      "labels_sha256": "112081e3f74d56ffa03b6a5573abd70794e1a82236b69e36dbafe2631399a6d7",
+      "clusters": 19999
+    },
+    "holdout": {
+      "questions": 10000,
+      "candidates": 99776,
+      "trivial_at_four": 11,
+      "input_sha256": "a5a23e043c9881611dc45861cadcf226ea969c93f4563f0a64ad565d9032bc6b",
+      "labels_sha256": "3a5c4a6408f87f1044952fc5a6bbe558631507e4a9829b14184d14cfb8bf4fad",
+      "clusters": 10000
+    },
+    "holdout_vs_train": {
+      "unseen_pools": 1193,
+      "unseen_support_pairs": 4472,
+      "matched_candidate_slots": 33614
+    },
+    "holdout_vs_dev": {
+      "unseen_pools": 3411,
+      "unseen_support_pairs": 6984,
+      "matched_candidate_slots": 17038
+    },
+    "texts": 250919,
+    "targets_sha256": "4e09d4c889ca9cb5b159f1501843bc7889de00c0d8090bda68fcf8b325a0e01f",
+    "tree_options": {
+      "loss": "log_loss",
+      "learning_rate": 0.1,
+      "min_samples_leaf": 20,
+      "l2_regularization": 1.0,
+      "early_stopping": false,
+      "random_state": 42,
+      "max_bins": 255,
+      "max_leaf_nodes": 15,
+      "max_iter": 160
+    },
+    "versions": {
+      "sklearn": "1.10.0",
+      "pyarrow": "25.0.1",
+      "numpy": "1.26.4"
+    }
+  },
+  "calls": [
+    {
+      "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition MIG 2g.48gb",
+      "seconds": 90.89689112501219,
+      "completed": [
+        "mini_tan_42",
+        "mini_weighted_42",
+        "mini_tan_73"
+      ],
+      "optional": false,
+      "blocks": 0
+    },
+    {
+      "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition MIG 2g.48gb",
+      "seconds": 92.6504507070058,
+      "completed": [
+        "mini_weighted_73",
+        "mini_tan_101",
+        "mini_weighted_101",
+        "mini_tan_151",
+        "mini_weighted_151",
+        "mini_tan_211",
+        "mini_weighted_211",
+        "bge_tan_42",
+        "bge_weighted_42",
+        "bge_tan_73",
+        "bge_weighted_73",
+        "bge_tan_101",
+        "bge_weighted_101"
+      ],
+      "optional": false,
+      "blocks": 0
+    },
+    {
+      "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition MIG 2g.48gb",
+      "seconds": 32.5618884699943,
+      "completed": [
+        "bge_tan_151",
+        "bge_weighted_151",
+        "bge_tan_211",
+        "bge_weighted_211"
+      ],
+      "optional": false,
+      "blocks": 0
+    },
+    {
+      "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition MIG 2g.48gb",
+      "seconds": 51.529935566009954,
+      "completed": [
+        "tuned"
+      ],
+      "optional": true,
+      "blocks": 0
+    }
+  ],
+  "models": {
+    "max_tokens": 256,
+    "query_prefix": "Represent this sentence for searching relevant passages: ",
+    "tokenizer_blob": "688882a79f44442ddc1f60d70334a7ff5df0fb47",
+    "bge": {
+      "repo": "BAAI/bge-small-en-v1.5",
+      "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+      "weights_sha256": "3c9f31665447c8911517620762200d2245a2518d6e7208acc78cd9db317e21ad",
+      "rows": 250919,
+      "truncated": 6599,
+      "tokens": 26367842
+    },
+    "ce": {
+      "repo": "cross-encoder/ms-marco-MiniLM-L6-v2",
+      "revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+      "weights_sha256": "821d1aa69520101d6e0737f78a042ae25b19e5cb9160701909d10434f4aeb0ae",
+      "rows": 299424,
+      "truncated": 20288,
+      "tokens": 43071487
+    }
+  },
+  "head_iterations": 90,
+  "head_seconds": 12.469494272983866,
+  "full_tuning": {
+    "model": "cross-encoder/ms-marco-MiniLM-L6-v2",
+    "revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+    "initial_sha256": "821d1aa69520101d6e0737f78a042ae25b19e5cb9160701909d10434f4aeb0ae",
+    "grid_sha256": "a701665eadc7201f766f084a1aefea4ebd35a0ce77cdfdfff8f470fe5f7fdcf0",
+    "train_pairs": 199648,
+    "epochs": 1,
+    "seed": 42,
+    "batch": 256,
+    "dropout": 0.0,
+    "training_order": "Shuffled length-sorted batches",
+    "loss": "unweighted BCE with logits",
+    "parameters": 22713601,
+    "optimizer": "AdamW",
+    "learning_rate": 2e-05,
+    "weight_decay": 0.01,
+    "gradient_clip": 1.0,
+    "training_calls": [
+      {
+        "first_step": 1,
+        "last_step": 780,
+        "seconds": 46.098097228998085
+      }
+    ],
+    "train_precision": "bf16 autocast",
+    "scoring_precision": "fp16, fp32 classifier",
+    "steps": 780,
+    "mean_train_bce": 0.18664737045048407,
+    "weights_sha256": "124c03606259a42115538fab4a806e263bed52308091e907618106973104d6d6",
+    "scores_sha256": "5e79d514fa92e0c0421be0f66f2735b31baae61acde06b7958bf692f066ec28a",
+    "holdout_pairs": 99776,
+    "holdout_queries": 10000
+  }
+}
