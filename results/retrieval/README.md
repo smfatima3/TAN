@@ -1,5 +1,7 @@
 # Retrieval results
 
+The [10 weighted pooling experiments](weighted/README.md) compare TAN-1 with a model trained from scratch to share destination scores in proportion to source relevance. On Complete@4, TAN-1 leads the weighted model by **0.21 percentage points on HotpotQA** (95% paired interval 0.03 to 0.40). On MuSiQue the difference is **−0.17 points** (−0.73 to 0.39). Weighting improves the shared model over simple averaging by 2.65 points on HotpotQA and 2.91 on MuSiQue.
+
 The [25 targeted experiments](targeted/README.md) test whether a source passage should influence which neighbors receive its relevance. TAN-1 improved Complete@4 over a parameter-matched pooled control by **2.74 points on MuSiQue** and **2.86 on HotpotQA**. Exhaustive joint selection reduced coverage on MuSiQue.
 
 On HotpotQA distractor, one learned transfer step retrieved both supporting passages in the first four for **94.93%** of development questions. The gain over assigning each destination a score shared by all sources was **4.46 percentage points** (paired 95% interval +4.06 to +4.88). The corresponding gain was **5.37** on MuSiQue-Ans and **1.29** on QASPER, where the interval included zero. [Follow-up results and controls](followup/README.md).

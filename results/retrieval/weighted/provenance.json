@@ -1,0 +1,116 @@
+{
+  "archive_sha256": "a8076b3294650507b99385a5f4f6e648e68347a592b5649cea04e9a657edb801",
+  "manifest_sha256": "284fff03bccfa78a004da578aa647287348c6a35a7ca29dadfc19a62b3495f67",
+  "h7_reference_sha256": {
+    "provenance.json": "96667aed65136d7c35ca97268bb987d13386b81a48e39d81ad069b865b541b45",
+    "audit.json": "d5803278b52b658d4056e28e4d4207673212a491d8b7b675bbb9041379260dcd",
+    "tree/metadata.json": "c7d674d1b8d28127a92f76ff3f2e94cfc737d35f5dd4682e2a3152354e527782",
+    "tree_musique/metadata.json": "c89b1500ac42ce147d938c35c018e165c01f18a0e0e7f9eb3d316de5cb44882b"
+  },
+  "source": {
+    "bridge_run.py": "2c86a7066c2d9c80fe8d5b9ba133fa22d0d38783f60859894d9b70b0d2b315e4",
+    "bridge_model.py": "b7360500870d34b2cd6944028ee17a62e5ad3d0aee112098455dd2154ae223cb",
+    "bridge_data.py": "e7d59e8c3a80c8693603674711ed19e2f794bc077bce79725148757bd56674e2",
+    "bridge_report.py": "5ed09ea1b82991f59acd24e9c51f10049d150f039595911d5a869a01136e8608",
+    "data.py": "65ba09b14c8548bba3d19976c31086d7ab1cd03271b1783221850d434e94eee5",
+    "contextual.py": "ea62e1c2cd2bd8039daaeb6887ed9a67192e2d4c0b5a74df9b39578d710bf57b",
+    "bridge_encoder.py": "0cc174801b8dc7a8f4874961eb75f82c21f61f4ee71ee18ad8af5f11f488db6a",
+    "v2_model.py": "818e0d9d553cf3520e579f9bfb997ae0a711f67822409981002a7c28302afc1a",
+    "v2_sets.py": "883abe9b81874818bc053d2fe6a78bff08aef30915d1165e4bd3bc0258e2c8ee",
+    "h3_musique.py": "c404303ff6194b740ad436386ef7994267f9df521d6edd3a1e002f7bb7be5414",
+    "h3_sets.py": "2af574dd4409b63d81cc2973acc342952965ecb9ee1db0a35fda126938206a81",
+    "h3_model.py": "924625462bea2e1aca3a1fc26803d30f2c723b6e5fb30f4c48c08f30372fb418",
+    "h3_run.py": "4f2472eea0dd91f72b0a59979449e484639484c3a2216721439e1cc526588398",
+    "h5_model.py": "9d3320511a57156afcdda57c8cdd499f017d79c0f4ec37fc52da5cb8503c0a33",
+    "h5_data.py": "a305aecb303f5f74be6064f091925bdcf3ef457ec368797d87dd28c46d1d6f0e",
+    "h5_links.py": "738504344533eaa2ee1d04c02f683fe7cd4026a531f45afba4df330111405c40",
+    "h5_run.py": "5d87b8f8c4e4c5319a5e36673784e6e5e7efb2c7c5f8408a968aed784509faa3",
+    "h4_paraset.py": "3a0c495a2f0156a6944b17f4a159ab99e9e872de56d1810c059c1bd2f22379c8",
+    "h6_hotpot.py": "7b3ba36a3784c0c759c290fe5d3efe46958092550e912823069553565f9e935b",
+    "h6_setce.py": "8a2e67904ddf78d7465c181e8ac8b4c21091a5381a4488463dfdb69ee658017a",
+    "h6_run.py": "06045a90d609d630b9936ef2696318882c08584517bf2a83af27ea15336a0b10",
+    "h7_joint.py": "19b812582b13436d0f890ebabc93eea635cb07bf2f405a9ad6c9351c12c11c8b",
+    "h7_run.py": "8400ddafa5fa3a5d6ea9c414888d812852d85ea90c995883421c4e9e3c11c624",
+    "h8_run.py": "f4134da979a2b4545f8dfcb3f378245064b759808e388a9c20d28f9ca34d8dbe"
+  },
+  "calls": [
+    {
+      "hardware": "NVIDIA RTX PRO 6000 Blackwell Server Edition MIG 2g.48gb",
+      "jobs": [
+        [
+          "hotpot",
+          "weighted",
+          42
+        ],
+        [
+          "hotpot",
+          "weighted",
+          73
+        ],
+        [
+          "hotpot",
+          "weighted",
+          101
+        ],
+        [
+          "hotpot",
+          "weighted",
+          151
+        ],
+        [
+          "hotpot",
+          "weighted",
+          211
+        ]
+      ],
+      "remaining_blocks": 0,
+      "seconds": 92.09381417097757
+    },
+    {
+      "hardware": "NVIDIA RTX PRO 6000 Blackwell Server Edition MIG 2g.48gb",
+      "jobs": [
+        [
+          "musique",
+          "weighted",
+          42
+        ],
+        [
+          "musique",
+          "weighted",
+          73
+        ],
+        [
+          "musique",
+          "weighted",
+          101
+        ],
+        [
+          "musique",
+          "weighted",
+          151
+        ],
+        [
+          "musique",
+          "weighted",
+          211
+        ]
+      ],
+      "remaining_blocks": 0,
+      "seconds": 41.32906664197799
+    }
+  ],
+  "datasets": {
+    "musique": {
+      "anonymous_sha256": "37feb5bfd8cf3c7ce7c1a2900734ba689ae5a7e556d073157cf647fe43910e7d",
+      "max_transfer_error": 5.228423223258005e-07,
+      "graph_sha256": "a752e614a2d38fa9dba814ccef045ae3aa085672665cf07c578de81b9c27aeeb",
+      "labels_sha256": "ab00d3584c19899406e80f292f63f56c37a8d32c152ada7aa8fc75c354c96045"
+    },
+    "hotpot": {
+      "anonymous_sha256": "5eba313ef986ced4a9f67369e9e92dbea6da9fd66d83ff60e8086d1ced344057",
+      "max_transfer_error": 5.224671175696471e-07,
+      "graph_sha256": "fd0fb162880b63c5991508982c35c04b1a17976e9e7d37b826ff15a2e3c4f510",
+      "labels_sha256": "4c53dd1833ff505ba984e65eba431f5d3d605c7133b368331896c49f5d43470f"
+    }
+  }
+}

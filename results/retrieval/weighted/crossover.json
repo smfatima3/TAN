@@ -1,0 +1,433 @@
+{
+  "analysis": "Exploratory Complete@4 in percentage points. First letter is training, second is inference. F = unrestricted TAN-1, S = relevance-weighted shared logits.",
+  "interaction": "(FF-FS)-(SF-SS). A positive value means a larger relative benefit of unrestricted inference under unrestricted training than under shared training.",
+  "caveat": "No multiple comparison or model selection correction. These are reused development pools. Native replay compares the CPU-derived double-precision outcome to GPU scores for FF and SS. Counts sum over question-seed pairs.",
+  "archive_sha256": "a8076b3294650507b99385a5f4f6e648e68347a592b5649cea04e9a657edb801",
+  "seeds": [
+    42,
+    73,
+    101,
+    151,
+    211
+  ],
+  "bootstrap": {
+    "draws": 10000,
+    "seed": 7411,
+    "confidence": 0.95,
+    "method": "Paired percentile. Independently resample clusters and fitted seed pairs with identical draws across all four cells."
+  },
+  "datasets": {
+    "musique": {
+      "questions": 2417,
+      "clusters": 1749,
+      "means": {
+        "FF": 48.597434836574266,
+        "FS": 48.74637980968142,
+        "SF": 48.431940422010754,
+        "SS": 48.779478692594125
+      },
+      "by_seed": {
+        "FF": [
+          49.06909391808026,
+          49.06909391808026,
+          47.662391394290445,
+          48.24162184526272,
+          48.94497310715764
+        ],
+        "FS": [
+          49.648324369052546,
+          49.35870914356641,
+          47.910633016135705,
+          47.99338022341746,
+          48.820852296235
+        ],
+        "SF": [
+          48.531237070748865,
+          48.531237070748865,
+          47.62101779064957,
+          47.95200661977658,
+          49.52420355812991
+        ],
+        "SS": [
+          49.482829954489034,
+          49.11046752172114,
+          47.86925941249483,
+          48.117501034340094,
+          49.31733553992553
+        ]
+      },
+      "contrasts": {
+        "FS_minus_SS": {
+          "points": -0.033098882912701695,
+          "ci95": [
+            -0.5548711707585667,
+            0.4943301452660807
+          ],
+          "seed_points": [
+            0.16549441456350847,
+            0.24824162184526272,
+            0.04137360364087712,
+            -0.12412081092263136,
+            -0.49648324369052543
+          ]
+        },
+        "SS_minus_SF": {
+          "points": 0.34753827058336784,
+          "ci95": [
+            -0.21550214832800696,
+            0.9219593402544632
+          ],
+          "seed_points": [
+            0.9515928837401738,
+            0.5792304509722797,
+            0.24824162184526272,
+            0.16549441456350847,
+            -0.2068680182043856
+          ]
+        },
+        "interaction": {
+          "points": 0.19859329747621018,
+          "ci95": [
+            -0.32326910202129366,
+            0.718966003667654
+          ],
+          "seed_points": [
+            0.3723624327678941,
+            0.2896152254861398,
+            0.0,
+            0.4137360364087712,
+            -0.08274720728175423
+          ]
+        },
+        "FF_minus_FS": {
+          "points": -0.14894497310715762,
+          "ci95": [
+            -0.6588848065315275,
+            0.3272169188435266
+          ],
+          "seed_points": [
+            -0.5792304509722797,
+            -0.2896152254861398,
+            -0.24824162184526272,
+            0.24824162184526272,
+            0.12412081092263136
+          ]
+        },
+        "FF_minus_SF": {
+          "points": 0.16549441456350847,
+          "ci95": [
+            -0.4376846098895033,
+            0.767001353620156
+          ],
+          "seed_points": [
+            0.5378568473314026,
+            0.5378568473314026,
+            0.04137360364087712,
+            0.2896152254861398,
+            -0.5792304509722797
+          ]
+        },
+        "FF_minus_SS": {
+          "points": -0.18204385601985934,
+          "ci95": [
+            -0.7465422860779097,
+            0.39099854064686224
+          ],
+          "seed_points": [
+            -0.4137360364087712,
+            -0.04137360364087712,
+            -0.2068680182043856,
+            0.12412081092263136,
+            -0.3723624327678941
+          ]
+        }
+      },
+      "native_replay": {
+        "F": {
+          "rank_orders_changed": 1,
+          "top_four_changed": 1,
+          "completion_changed": 1,
+          "max_score_error": 8.212970306953338e-06,
+          "by_seed": {
+            "42": {
+              "max_score_error": 6.465290070756247e-06,
+              "rank_orders_changed": 1,
+              "top_four_changed": 1,
+              "completion_changed": 1
+            },
+            "73": {
+              "max_score_error": 6.011442475584161e-06,
+              "rank_orders_changed": 0,
+              "top_four_changed": 0,
+              "completion_changed": 0
+            },
+            "101": {
+              "max_score_error": 6.658410934612391e-06,
+              "rank_orders_changed": 0,
+              "top_four_changed": 0,
+              "completion_changed": 0
+            },
+            "151": {
+              "max_score_error": 8.212970306953338e-06,
+              "rank_orders_changed": 0,
+              "top_four_changed": 0,
+              "completion_changed": 0
+            },
+            "211": {
+              "max_score_error": 5.697809145388533e-06,
+              "rank_orders_changed": 0,
+              "top_four_changed": 0,
+              "completion_changed": 0
+            }
+          }
+        },
+        "S": {
+          "rank_orders_changed": 1,
+          "top_four_changed": 0,
+          "completion_changed": 0,
+          "max_score_error": 8.016519807751976e-06,
+          "by_seed": {
+            "42": {
+              "max_score_error": 6.003508615903819e-06,
+              "rank_orders_changed": 0,
+              "top_four_changed": 0,
+              "completion_changed": 0
+            },
+            "73": {
+              "max_score_error": 5.774018147719495e-06,
+              "rank_orders_changed": 0,
+              "top_four_changed": 0,
+              "completion_changed": 0
+            },
+            "101": {
+              "max_score_error": 6.547703898074353e-06,
+              "rank_orders_changed": 1,
+              "top_four_changed": 0,
+              "completion_changed": 0
+            },
+            "151": {
+              "max_score_error": 8.016519807751976e-06,
+              "rank_orders_changed": 0,
+              "top_four_changed": 0,
+              "completion_changed": 0
+            },
+            "211": {
+              "max_score_error": 6.905412441415848e-06,
+              "rank_orders_changed": 0,
+              "top_four_changed": 0,
+              "completion_changed": 0
+            }
+          }
+        }
+      },
+      "free_sha256": "f0b9014a71b99d865ea0fe576b022cb1f0d474299b5db1545a82dd568d81f4ff",
+      "shared_sha256": "b1c34aad0b2c8428e733f71e67893a3e44c6964ebc8d6f935b7942b2f1d00c62"
+    },
+    "hotpot": {
+      "questions": 7405,
+      "clusters": 7405,
+      "means": {
+        "FF": 94.92505064145847,
+        "FS": 94.98176907494936,
+        "SF": 94.79270762997974,
+        "SS": 94.71438217420662
+      },
+      "by_seed": {
+        "FF": [
+          94.73328831870357,
+          94.8953409858204,
+          95.08440243079,
+          95.08440243079,
+          94.82781904118839
+        ],
+        "FS": [
+          94.80081026333558,
+          94.9628629304524,
+          95.1384199864956,
+          95.1114112086428,
+          94.8953409858204
+        ],
+        "SF": [
+          94.65226198514517,
+          94.88183659689399,
+          94.73328831870357,
+          94.9628629304524,
+          94.73328831870357
+        ],
+        "SS": [
+          94.46320054017556,
+          94.81431465226198,
+          94.67927076299797,
+          94.86833220796758,
+          94.74679270762998
+        ]
+      },
+      "contrasts": {
+        "FS_minus_SS": {
+          "points": 0.2673869007427414,
+          "ci95": [
+            0.10256583389601627,
+            0.4483457123565159
+          ],
+          "seed_points": [
+            0.337609723160027,
+            0.1485482781904119,
+            0.4591492234976367,
+            0.24307900067521945,
+            0.1485482781904119
+          ]
+        },
+        "SS_minus_SF": {
+          "points": -0.07832545577312626,
+          "ci95": [
+            -0.21066846725185687,
+            0.04591492234976367
+          ],
+          "seed_points": [
+            -0.18906144496961513,
+            -0.0675219446320054,
+            -0.05401755570560432,
+            -0.09453072248480757,
+            0.01350438892640108
+          ]
+        },
+        "interaction": {
+          "points": -0.1350438892640108,
+          "ci95": [
+            -0.27819041188386223,
+            0.0
+          ],
+          "seed_points": [
+            -0.2565833896016205,
+            -0.1350438892640108,
+            -0.10803511141120864,
+            -0.12153950033760973,
+            -0.05401755570560432
+          ]
+        },
+        "FF_minus_FS": {
+          "points": -0.05671843349088454,
+          "ci95": [
+            -0.1485482781904119,
+            0.035111411208642807
+          ],
+          "seed_points": [
+            -0.0675219446320054,
+            -0.0675219446320054,
+            -0.05401755570560432,
+            -0.02700877785280216,
+            -0.0675219446320054
+          ]
+        },
+        "FF_minus_SF": {
+          "points": 0.1323430114787306,
+          "ci95": [
+            -0.035111411208642807,
+            0.30519918973666443
+          ],
+          "seed_points": [
+            0.08102633355840648,
+            0.01350438892640108,
+            0.35111411208642807,
+            0.12153950033760973,
+            0.09453072248480757
+          ]
+        },
+        "FF_minus_SS": {
+          "points": 0.21066846725185687,
+          "ci95": [
+            0.03241053342336259,
+            0.39702903443619175
+          ],
+          "seed_points": [
+            0.2700877785280216,
+            0.08102633355840648,
+            0.4051316677920324,
+            0.21607022282241728,
+            0.08102633355840648
+          ]
+        }
+      },
+      "native_replay": {
+        "F": {
+          "rank_orders_changed": 0,
+          "top_four_changed": 0,
+          "completion_changed": 0,
+          "max_score_error": 9.603109059508341e-06,
+          "by_seed": {
+            "42": {
+              "max_score_error": 6.4265324313250716e-06,
+              "rank_orders_changed": 0,
+              "top_four_changed": 0,
+              "completion_changed": 0
+            },
+            "73": {
+              "max_score_error": 7.109349025924416e-06,
+              "rank_orders_changed": 0,
+              "top_four_changed": 0,
+              "completion_changed": 0
+            },
+            "101": {
+              "max_score_error": 9.603109059508341e-06,
+              "rank_orders_changed": 0,
+              "top_four_changed": 0,
+              "completion_changed": 0
+            },
+            "151": {
+              "max_score_error": 6.423429155355542e-06,
+              "rank_orders_changed": 0,
+              "top_four_changed": 0,
+              "completion_changed": 0
+            },
+            "211": {
+              "max_score_error": 8.033435512366793e-06,
+              "rank_orders_changed": 0,
+              "top_four_changed": 0,
+              "completion_changed": 0
+            }
+          }
+        },
+        "S": {
+          "rank_orders_changed": 0,
+          "top_four_changed": 0,
+          "completion_changed": 0,
+          "max_score_error": 1.0304419535422937e-05,
+          "by_seed": {
+            "42": {
+              "max_score_error": 1.0304419535422937e-05,
+              "rank_orders_changed": 0,
+              "top_four_changed": 0,
+              "completion_changed": 0
+            },
+            "73": {
+              "max_score_error": 8.982890501552099e-06,
+              "rank_orders_changed": 0,
+              "top_four_changed": 0,
+              "completion_changed": 0
+            },
+            "101": {
+              "max_score_error": 7.837798430776477e-06,
+              "rank_orders_changed": 0,
+              "top_four_changed": 0,
+              "completion_changed": 0
+            },
+            "151": {
+              "max_score_error": 6.9227442476282874e-06,
+              "rank_orders_changed": 0,
+              "top_four_changed": 0,
+              "completion_changed": 0
+            },
+            "211": {
+              "max_score_error": 6.1543247834583426e-06,
+              "rank_orders_changed": 0,
+              "top_four_changed": 0,
+              "completion_changed": 0
+            }
+          }
+        }
+      },
+      "free_sha256": "c9909d92d97f26d43e53781a39ce2aec7101231454bce36e3dea61a5da896f10",
+      "shared_sha256": "ecf82cf12ce2c91aa06563afdca3c0e1c5551a0add47d53f7b2eb5648a14dc90"
+    }
+  }
+}
