@@ -1,0 +1,32 @@
+{
+  "dataset": "wiki",
+  "questions": 2000,
+  "positive_questions": 120,
+  "negative_questions": 41,
+  "tied_questions": 1839,
+  "leave_one_seed_out_pp": [
+    1.55,
+    1.65,
+    1.4125,
+    1.7,
+    1.3375
+  ],
+  "qa_fields": [
+    "EM",
+    "token F1"
+  ],
+  "qa_total_pp": [
+    0.26,
+    0.3197065
+  ],
+  "qa_order_only_pp": [
+    0.21,
+    0.2494672
+  ],
+  "qa_changed_pairs_pp": [
+    0.05,
+    0.0702393
+  ],
+  "qa_reversed_rows": 1047,
+  "qa_changed_pair_rows": 335
+}

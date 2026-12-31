@@ -5,3 +5,6 @@ legacy/submission/** -text
 *.csv text eol=lf
 *.ipynb text eol=lf
 *.txt text eol=lf
+
+# The source audit hashes the exact bytes of this training runner.
+retrieval/p3_run.py -text

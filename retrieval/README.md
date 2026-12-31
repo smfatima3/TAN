@@ -1,5 +1,9 @@
 # Paragraph evidence retrieval
 
+**[Choosing the second supporting passage](../results/retrieval/conditional/README.md)** · On fresh supplied pools, revised TAN retrieved both supports on **97.05%** of 2,000 2WikiMultiHopQA questions and **92.28%** of 3,000 HotpotQA questions. The matched control scored 95.52% and 91.43%. The revision improved all five seeds on each dataset. A separate hybrid still achieved higher means, and reader gains remain uncertain.
+
+[Temperature controls and development studies](../results/retrieval/conditional/development.md) · [Offline checks and training](../results/retrieval/conditional/reproduce.md)
+
 **[Shared order and answer quality](../results/retrieval/strength/README.md)** · Learning one temperature per source improves on unrestricted TAN-1 by 2.53 and 1.23 points in complete retrieval on the reused HotpotQA holdout, and by 0.76 and 0.48 points in answer F1. On passage-disjoint 2WikiMultiHopQA, only the MiniLM retrieval gain clears the adjusted threshold. Lexical trees lead there. The 60 training runs include 20 repeats of earlier configurations.
 
 Start with the [project overview](../docs/evidence-retrieval.md) and [HotpotQA holdout instructions](../results/retrieval/holdout/README.md). The [order intervention](order_h9.py) works with the saved checkpoints and crossover. The [MuSiQue cutoff analysis](support_budget.py) reads the archived H7 and H8 score arrays.

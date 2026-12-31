@@ -1,0 +1,86 @@
+{
+  "all": {
+    "same_correct_count": 8922,
+    "control": {
+      "first_errors": 27,
+      "second_errors": 421,
+      "runner_up": 237,
+      "same_correct_accuracy": 95.35978480161398,
+      "same_correct_nll": 0.20218037548167953
+    },
+    "revised": {
+      "first_errors": 23,
+      "second_errors": 272,
+      "runner_up": 188,
+      "same_correct_accuracy": 97.09706343869088,
+      "same_correct_nll": 0.09469790490860958
+    },
+    "gains": 212,
+    "losses": 57,
+    "rescued_runner_up": 144,
+    "new_runner_up_error": 57
+  },
+  "comparison": {
+    "same_correct_count": 2067,
+    "control": {
+      "first_errors": 1,
+      "second_errors": 7,
+      "runner_up": 7,
+      "same_correct_accuracy": 99.70972423802613,
+      "same_correct_nll": 0.007006926390164548
+    },
+    "revised": {
+      "first_errors": 1,
+      "second_errors": 8,
+      "runner_up": 8,
+      "same_correct_accuracy": 99.70972423802613,
+      "same_correct_nll": 0.007996465796720253
+    },
+    "gains": 4,
+    "losses": 4,
+    "rescued_runner_up": 4,
+    "new_runner_up_error": 4
+  },
+  "compositional": {
+    "same_correct_count": 5221,
+    "control": {
+      "first_errors": 22,
+      "second_errors": 281,
+      "runner_up": 163,
+      "same_correct_accuracy": 94.7136563876652,
+      "same_correct_nll": 0.2300888937069346
+    },
+    "revised": {
+      "first_errors": 18,
+      "second_errors": 175,
+      "runner_up": 116,
+      "same_correct_accuracy": 96.80137904615974,
+      "same_correct_nll": 0.10503491538705445
+    },
+    "gains": 138,
+    "losses": 29,
+    "rescued_runner_up": 100,
+    "new_runner_up_error": 29
+  },
+  "inference": {
+    "same_correct_count": 1634,
+    "control": {
+      "first_errors": 4,
+      "second_errors": 133,
+      "runner_up": 67,
+      "same_correct_accuracy": 91.92166462668298,
+      "same_correct_nll": 0.35989955884649266
+    },
+    "revised": {
+      "first_errors": 4,
+      "second_errors": 89,
+      "runner_up": 64,
+      "same_correct_accuracy": 94.73684210526315,
+      "same_correct_nll": 0.17134560560402848
+    },
+    "gains": 70,
+    "losses": 24,
+    "rescued_runner_up": 40,
+    "new_runner_up_error": 24
+  }
+}

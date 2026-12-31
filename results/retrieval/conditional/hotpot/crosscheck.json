@@ -1,0 +1,32 @@
+{
+  "dataset": "hotpot",
+  "questions": 3000,
+  "positive_questions": 202,
+  "negative_questions": 127,
+  "tied_questions": 2671,
+  "leave_one_seed_out_pp": [
+    0.925,
+    0.7583333,
+    0.8833333,
+    0.8583333,
+    0.8083333
+  ],
+  "qa_fields": [
+    "EM",
+    "token F1"
+  ],
+  "qa_total_pp": [
+    0.18,
+    0.1512974
+  ],
+  "qa_order_only_pp": [
+    0.0,
+    -0.0105614
+  ],
+  "qa_changed_pairs_pp": [
+    0.18,
+    0.1618588
+  ],
+  "qa_reversed_rows": 1913,
+  "qa_changed_pair_rows": 746
+}

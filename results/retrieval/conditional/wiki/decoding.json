@@ -1,0 +1,99 @@
+{
+  "means": {
+    "independent": {
+      "control": 92.66,
+      "revised": 93.52
+    },
+    "joint": {
+      "control": 95.52,
+      "revised": 97.05
+    },
+    "set": {
+      "control": 95.53,
+      "revised": 97.39
+    }
+  },
+  "revision": {
+    "independent": {
+      "points": 0.86,
+      "paired_seed_points": [
+        1.35,
+        0.9,
+        -0.7,
+        0.3,
+        2.45
+      ],
+      "wins": 4,
+      "losses": 1,
+      "tied_seeds": 0,
+      "better": 253,
+      "worse": 167,
+      "tied_rows": 9580,
+      "ci95": [
+        -0.22,
+        1.96
+      ]
+    },
+    "joint": {
+      "points": 1.53,
+      "paired_seed_points": [
+        1.45,
+        1.05,
+        2.0,
+        0.85,
+        2.3
+      ],
+      "wins": 5,
+      "losses": 0,
+      "tied_seeds": 0,
+      "better": 222,
+      "worse": 69,
+      "tied_rows": 9709,
+      "ci95": [
+        0.85,
+        2.28
+      ]
+    },
+    "set": {
+      "points": 1.86,
+      "paired_seed_points": [
+        1.3,
+        1.4,
+        2.1,
+        1.45,
+        3.05
+      ],
+      "wins": 5,
+      "losses": 0,
+      "tied_seeds": 0,
+      "better": 238,
+      "worse": 52,
+      "tied_rows": 9710,
+      "ci95": [
+        1.15,
+        2.71
+      ]
+    }
+  },
+  "conditional_minus_independent": {
+    "points": 0.67,
+    "paired_seed_points": [
+      0.1,
+      0.15,
+      2.7,
+      0.55,
+      -0.15
+    ],
+    "wins": 4,
+    "losses": 1,
+    "tied_seeds": 0,
+    "better": 259,
+    "worse": 192,
+    "tied_rows": 9549,
+    "ci95": [
+      -0.3,
+      1.85
+    ]
+  },
+  "note": "Exploratory. Joint denotes the conditional second choice. Set maximizes the unordered pair score. Units are percentage points. Paired marginal 95% intervals resample both questions and seeds."
+}

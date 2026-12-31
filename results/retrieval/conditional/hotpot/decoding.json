@@ -1,0 +1,99 @@
+{
+  "means": {
+    "independent": {
+      "control": 89.11333333333333,
+      "revised": 89.20666666666666
+    },
+    "joint": {
+      "control": 91.43333333333334,
+      "revised": 92.28
+    },
+    "set": {
+      "control": 91.7,
+      "revised": 92.62
+    }
+  },
+  "revision": {
+    "independent": {
+      "points": 0.09333333333333334,
+      "paired_seed_points": [
+        -0.03333333333333333,
+        -0.23333333333333334,
+        0.16666666666666666,
+        -0.13333333333333333,
+        0.7
+      ],
+      "wins": 2,
+      "losses": 3,
+      "tied_seeds": 0,
+      "better": 348,
+      "worse": 334,
+      "tied_rows": 14318,
+      "ci95": [
+        -0.4533333333333333,
+        0.66
+      ]
+    },
+    "joint": {
+      "points": 0.8466666666666667,
+      "paired_seed_points": [
+        0.5333333333333333,
+        1.2,
+        0.7,
+        0.8,
+        1.0
+      ],
+      "wins": 5,
+      "losses": 0,
+      "tied_seeds": 0,
+      "better": 348,
+      "worse": 221,
+      "tied_rows": 14431,
+      "ci95": [
+        0.35333333333333333,
+        1.3533333333333333
+      ]
+    },
+    "set": {
+      "points": 0.92,
+      "paired_seed_points": [
+        0.1,
+        1.8666666666666667,
+        0.6,
+        0.7,
+        1.3333333333333333
+      ],
+      "wins": 5,
+      "losses": 0,
+      "tied_seeds": 0,
+      "better": 333,
+      "worse": 195,
+      "tied_rows": 14472,
+      "ci95": [
+        0.24666666666666667,
+        1.62
+      ]
+    }
+  },
+  "conditional_minus_independent": {
+    "points": 0.7533333333333333,
+    "paired_seed_points": [
+      0.5666666666666667,
+      1.4333333333333333,
+      0.5333333333333333,
+      0.9333333333333333,
+      0.3
+    ],
+    "wins": 5,
+    "losses": 0,
+    "tied_seeds": 0,
+    "better": 413,
+    "worse": 301,
+    "tied_rows": 14286,
+    "ci95": [
+      0.15333333333333332,
+      1.36
+    ]
+  },
+  "note": "Exploratory. Joint denotes the conditional second choice. Set maximizes the unordered pair score. Units are percentage points. Paired marginal 95% intervals resample both questions and seeds."
+}
